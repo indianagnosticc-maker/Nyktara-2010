@@ -1,0 +1,152 @@
+/* Message requests: header dot, dim layer and card. Opens like the three-dot menu. */
+
+#requestsDot {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+#requestsDot[hidden] {
+  display: none;
+}
+
+#requestsScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 69;
+  background: rgba(15, 23, 42, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ny-scrim-dur) ease-out, visibility 0s linear var(--ny-scrim-dur);
+}
+
+#requestsScrim.open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--ny-scrim-dur) ease-out, visibility 0s;
+}
+
+:root[data-theme=dark] #requestsScrim {
+  background: rgba(0, 0, 0, 0.54);
+}
+
+#requestsCard {
+  position: absolute;
+  top: 58px;
+  right: 26px;
+  width: min(316px, calc(100% - 52px));
+  max-height: min(440px, calc(100% - 76px));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text-main);
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.04);
+  transform-origin: 70% 0;
+  transform: scale(0.96) translate3d(0, -4px, 0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 160ms var(--ny-ease-exit), opacity 150ms ease-out, visibility 0s linear 160ms;
+}
+
+#requestsCard.open {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 210ms var(--ny-ease-enter), opacity 160ms ease-out, visibility 0s;
+}
+
+:root[data-theme=dark] #requestsCard {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+:root[data-theme=dark][data-p-amoled="1"] #requestsCard {
+  background: #181818;
+}
+
+.requests-title {
+  flex: none;
+  padding: 13px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+#requestsList {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.request-handle {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.request-when {
+  margin-left: auto;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+#requestsEmpty {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+#requestsEmpty[hidden] {
+  display: none;
+}
+
+:root[data-p-rm="1"] #requestsCard,
+:root[data-p-rm="1"] #requestsScrim {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #requestsCard,
+  #requestsScrim {
+    transition: none;
+  }
+}
+
+/* rows take the card's surface instead of the page's */
+#requestsList .chat-card {
+  gap: 10px;
+  padding-inline: 12px;
+  background: transparent;
+}
+
+#requestsList .chat-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* long names and messages end in dots instead of moving the row around */
+#requestsList .chat-card-name,
+#requestsList .chat-card-preview {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

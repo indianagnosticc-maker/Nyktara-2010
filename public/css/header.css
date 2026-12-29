@@ -1,0 +1,1248 @@
+:root { --search-shadow: 0 2px 10px rgba(15, 23, 42, .08); }
+:root[data-theme=dark] { --search-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn-circle:active {
+  background: var(--card-hover);
+}
+
+.action-btn-circle.unread-dot:after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--card-bg);
+}
+
+.header-profile-btn .av {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-weight: 400;
+  color: #fff;
+}
+
+.search-container:focus-within {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb),0.15);
+}
+
+.search-container input {
+  flex: 1;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  color: var(--text-main);
+  outline: 0;
+  min-width: 0;
+}
+
+.search-container svg {
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.search-container.has-value #searchClear {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.inbox-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  position: relative;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 4px;
+}
+
+.inbox-tab.active {
+  color: var(--primary-blue);
+}
+
+#searchResultsView {
+  display: none;
+  background: var(--app-bg);
+  padding-bottom: 24px;
+  margin: 0 -16px;
+}
+
+.inbox-tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 50%;
+  height: 2.5px;
+  background: var(--primary-blue);
+  border-radius: 2px;
+  transition: transform 0.36s cubic-bezier(0.22,1,0.36,1);
+  will-change: transform;
+}
+
+.header-profile-btn:active {
+  transform: scale(.9975);
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 0 14px;
+  height: 44px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 14px;
+  transition: none;
+}
+
+.header-profile-btn {
+  transform: scale(0.94);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--primary-blue);
+  padding: 1px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--smooth);
+}
+
+@media (min-width: 900px) {
+  @media (hover: hover) and (pointer: fine) {
+    .action-btn-circle:hover {
+      background: var(--card-hover);
+    }
+
+    .inbox-tab:hover {
+      color: var(--primary-blue);
+    }
+  }
+}
+
+@media (min-width: 900px) {
+  .inbox-tab-indicator {
+    will-change: auto;
+    backface-visibility: visible;
+  }
+}
+
+#btnOpenSettings:active,
+#btnToggleSearch:active {
+  background: transparent;
+}
+
+#btnToggleSearch.active {
+  color: var(--primary-blue);
+}
+
+#inboxTabBar .inbox-tab {
+  position: relative;
+  z-index: 1;
+  padding: 9px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.3s ease,transform 0.2s cubic-bezier(0.22,1,0.36,1);
+}
+
+#inboxTabBar .inbox-tab.active,
+#inboxTabBar .inbox-tab:hover {
+  color: var(--text-main);
+}
+
+#inboxTabBar .inbox-tab-indicator {
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  height: auto;
+  width: calc((100% - 8px) / 2);
+  border-radius: var(--radius-full);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm),0 0 0 1px var(--border-subtle);
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+
+:root[data-theme=dark] #inboxTabBar .inbox-tab.active {
+  color: #ffffff;
+}
+
+:root[data-theme=dark]:not([data-p-amoled="1"]) #inboxTabBar .inbox-tab-indicator {
+  box-shadow: none;
+}
+
+:root[data-theme=dark]:not([data-p-amoled="1"]) #inboxTabBar .inbox-tab {
+  color: #8e9bb3;
+}
+
+:root[data-theme=dark]:not([data-p-amoled="1"]) #inboxTabBar .inbox-tab.active {
+  color: #e6ecf8;
+}
+
+#searchBoxWrap {
+  height: 44px;
+  margin-bottom: 0;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  filter: blur(6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease,transform 0.3s cubic-bezier(0.4,0,1,1),filter 0.25s ease,visibility 0s linear 0.3s;
+}
+
+#searchBoxWrap.search-open {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.32s ease 0.12s,transform 0.45s cubic-bezier(0.22,1,0.36,1) 0.1s,filter 0.32s ease 0.1s,visibility 0s;
+}
+
+#searchResultsView.active ~ .panes-wrapper #homeEmptyState {
+  display: none;
+}
+
+#screenInbox #appHeader .header-actions > #btnGroupAdd {
+  display: none;
+}
+
+#screenInbox:has(.inbox-scroll-body.gv-on) #appHeader .header-actions > #btnGroupAdd {
+  display: grid;
+  place-items: center;
+}
+
+#screenInbox #inboxTabBar .inbox-tab-indicator {
+  transition: transform var(--ny-pane-dur) var(--ny-ease-enter);
+}
+
+.chat-card-time .tab-badge {
+  position: static;
+  transform: none;
+  min-width: 20px;
+  width: auto;
+  height: 20px;
+  margin: 0 1px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 999px;
+}
+
+.pinned-badge svg {
+  width: 11px;
+  height: 11px;
+  transition: none;
+  animation: none;
+}
+
+#screenInbox #appHeader {
+  height: auto;
+  min-height: 60px;
+  align-content: flex-start;
+  background: transparent;
+}
+
+#screenInbox:has(#panesTrack[data-active="1"]):not(:has(.inbox-scroll-body.gv-on)) #appHeader {
+  background: transparent;
+}
+
+#screenInbox #appHeader::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: calc(100% + var(--pin-h, 0px));
+  z-index: -2;
+  pointer-events: none;
+  background: var(--header-glass);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  transform: translateZ(0);
+}
+
+#screenInbox:has(.inbox-scroll-body.gv-on, #searchResultsView.active) #appHeader::before {
+  height: 100%;
+}
+
+#screenInbox:has(#panesTrack[data-active="1"]):not(:has(.inbox-scroll-body.gv-on)) #appHeader::before {
+  height: 100%;
+}
+
+#screenInbox #appHeader > :not(#pinnedRow):not(#pinnedLabel):not(.hdr-layer):not(script):not(.header-profile-btn) {
+  margin-top: auto;
+  margin-bottom: auto;
+}
+
+#screenInbox #appHeader > .header-actions {
+  min-height: 60px;
+  align-self: flex-start;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+#screenInbox #appHeader > .header-profile-btn {
+  align-self: flex-start;
+  min-height: 0;
+  margin: 10px 0 0;
+}
+
+#screenInbox:has(.inbox-scroll-body.gv-on, #searchResultsView.active) #appHeader > #pinnedRow,
+#screenInbox:has(.inbox-scroll-body.gv-on, #searchResultsView.active) #appHeader > #pinnedLabel,
+#screenInbox:has(#panesTrack[data-active="1"]):not(:has(.inbox-scroll-body.gv-on)) #appHeader > #pinnedRow,
+#screenInbox:has(#panesTrack[data-active="1"]):not(:has(.inbox-scroll-body.gv-on)) #appHeader > #pinnedLabel {
+  display: none !important;
+  visibility: hidden;
+  opacity: 0;
+  transform: none;
+  transition: none;
+}
+
+#screenInbox:has(.inbox-scroll-body.gv-on, #searchResultsView.active) #appHeader > #hdrAmbient,
+#screenInbox:has(#panesTrack[data-active="1"]) #appHeader > #hdrAmbient {
+  transform: none;
+  height: 100%;
+}
+
+#screenInbox:has(.inbox-scroll-body.gv-on, #searchResultsView.active) #appHeader > #hdrAmbient > canvas,
+#screenInbox:has(#panesTrack[data-active="1"]) #appHeader > #hdrAmbient > canvas,
+#screenInbox #appHeader > #hdrAmbient.no-pins > canvas {
+  visibility: hidden;
+}
+
+.inbox-tab:active,
+.action-btn-circle:active {
+  transform: scale(var(--press-scale));
+}
+
+.action-btn-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: transform 0.12s ease-out, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease, filter 0.2s ease, color 0.2s ease;
+}
+
+#btnHeaderProfile .av {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-weight: 400;
+  font-size: 16px;
+  color: #fff;
+}
+
+.app-header > .header-profile-btn,
+.app-header > .header-actions {
+  transition: opacity 0.32s ease 0.12s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, filter 0.32s ease 0.1s, visibility 0s;
+}
+
+.app-header.mode-search > .header-profile-btn,
+.app-header.mode-search > .header-actions,
+.app-header.mode-slide > .header-profile-btn,
+.app-header.mode-slide > .header-actions {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  filter: blur(6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.4, 0, 1, 1), filter 0.25s ease, visibility 0s linear 0.3s;
+}
+
+.hdr-layer {
+  position: absolute;
+  inset: 0;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  filter: blur(6px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.4, 0, 1, 1), filter 0.25s ease, visibility 0s linear 0.3s;
+}
+
+.hdr-layer #searchBoxWrap {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  opacity: 1;
+  visibility: inherit;
+  pointer-events: inherit;
+}
+
+.hdr-layer .action-btn-circle {
+  flex: none;
+}
+
+.hdr-layer #inboxTabBar {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  height: 38px;
+  padding: 3px;
+  border-radius: 999px;
+  gap: 0;
+  border: 0;
+  position: relative;
+  overflow: hidden;
+  background: #eaeff6;
+  box-shadow: none;
+}
+
+.hdr-layer #inboxTabBar .inbox-tab {
+  height: 100%;
+  padding: 0;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  color: #7b879b;
+  border-radius: 999px;
+  transition: color 0.3s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hdr-layer #inboxTabBar .inbox-tab-indicator {
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  height: auto;
+  width: calc((100% - 6px) / 2);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hdr-layer #inboxTabBar .tab-badge {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 5px;
+  margin: 0;
+  font-size: 10px;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 999px;
+}
+
+:root[data-p-amoled="1"]:not([data-theme=dark]) .hdr-layer #inboxTabBar {
+  background: #e5e8ee;
+}
+
+:root[data-theme=dark] .hdr-layer #inboxTabBar .inbox-tab-indicator {
+  box-shadow: none;
+}
+
+:root[data-theme=dark][data-p-amoled="1"] .hdr-layer #inboxTabBar .inbox-tab {
+  color: #8b8b8b;
+}
+
+:is(#btnToggleTheme, #btnChatTheme) .theme-sky {
+  display: block;
+  position: relative;
+}
+
+:is(#btnToggleTheme, #btnChatTheme) svg.tgi {
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: none;
+  transition: none;
+}
+
+:is(#btnToggleTheme, #btnChatTheme) .tgi-sun {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.55s cubic-bezier(0.34, 1.3, 0.5, 1), opacity 0.3s ease;
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+:is(#btnToggleTheme, #btnChatTheme) .tgi-moon {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.55s cubic-bezier(0.34, 1.3, 0.5, 1), opacity 0.3s ease;
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.4);
+}
+
+:root[data-theme=dark] :is(#btnToggleTheme, #btnChatTheme) .tgi-sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+:root[data-theme=dark] :is(#btnToggleTheme, #btnChatTheme) .tgi-moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.app-header .header-actions {
+  position: relative;
+}
+
+.app-header > .hdr-title {
+  transition: opacity .25s ease, visibility 0s;
+}
+
+.app-header.mode-search > .hdr-title,
+.app-header.mode-slide > .hdr-title {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#appHeader .header-actions > button:is(#btnToggleTheme, #btnChatTheme) .theme-sky {
+  width: 20px;
+  height: 20px;
+}
+
+.tab-badge.badge-muted {
+  background: var(--text-muted);
+  box-shadow: none;
+}
+
+#appHeader > .hdr-sep,
+.inbox-scroll-body:has( > #searchResultsView.active) > .panes-wrapper {
+  display: none !important;
+}
+
+#searchResultsView.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+  padding: 2px 0 24px;
+  background: var(--app-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: geometricPrecision;
+}
+
+#searchResultsView > p {
+  padding: 28px 16px !important;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text-muted) !important;
+}
+
+#searchResultsView .chat-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#searchResultsView .chat-card-name {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+  line-height: 20px;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#searchResultsView .chat-card-preview {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 17px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-container textarea#searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  line-height: 20px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  outline: 0;
+  font-size: 15px;
+  color: var(--text-main);
+}
+
+.hdr-layer #searchBoxWrap textarea#searchInput {
+  font-size: 14px;
+}
+
+#btnToggleSearch {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  display: none !important;
+}
+
+#btnToggleSlide,
+.hdr-ind {
+  display: none !important;
+}
+
+#btnHeaderProfile {
+  display: block;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
+  flex: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+:root[data-theme=dark] #inboxTabBar .inbox-tab-indicator {
+  box-shadow: none;
+  background: rgba(255,255,255,.18) !important;
+}
+
+:root[data-theme=dark]:not([data-p-amoled="1"]) #inboxTabBar .inbox-tab-indicator {
+  background: rgba(124,146,186,.28) !important;
+}
+
+#screenInbox #appHeader {
+  padding: 0 16px;
+  background: transparent;
+  justify-content: flex-start;
+}
+
+#screenInbox #appHeader > .hdr-sep,
+#screenInbox #appHeader > .hdr-title > span {
+  display: none;
+}
+
+#screenInbox #appHeader > .hdr-title::after {
+  content: "Chats";
+}
+
+#screenInbox:has(#panesTrack[data-active="1"]) #appHeader > .hdr-title::after {
+  content: "Channels";
+}
+
+#screenInbox #btnHeaderProfile {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  box-shadow: none;
+}
+
+#screenInbox #appHeader .header-actions {
+  margin-left: auto;
+  margin-right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#screenInbox #appHeader .header-actions > button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transform-origin: center center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface-subtle) 45%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  border: 0;
+  box-shadow: none;
+  color: var(--text-main);
+  transition: background-color var(--ny-tap-dur) ease,transform var(--ny-tap-dur) var(--ny-ease-enter);
+}
+
+#screenInbox #appHeader .header-actions > button:hover {
+  background: var(--card-hover);
+}
+
+#screenInbox #appHeader .header-actions > button:active {
+  background: var(--border-subtle);
+  transform: scale(.9975);
+}
+
+#screenInbox #appHeader .header-actions > button:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: -2px;
+}
+
+#screenInbox .hdr-layer,
+#screenInbox .app-header > .header-profile-btn,
+#screenInbox .app-header > .header-actions {
+  filter: none !important;
+}
+
+#screenInbox .hdr-layer #searchBoxWrap,
+#screenInbox .search-container {
+  height: 40px;
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 999px;
+  box-shadow: var(--search-shadow) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  transition: opacity var(--ny-scrim-dur) ease,transform 220ms var(--ny-ease-enter),border-color 160ms ease,box-shadow 160ms ease,visibility 0s linear var(--ny-scrim-dur) !important;
+}
+
+#screenInbox .hdr-layer #searchBoxWrap.search-open,
+#screenInbox #searchBoxWrap.search-open {
+  filter: none !important;
+  transform: translate3d(0,0,0) !important;
+  transition: opacity var(--ny-scrim-dur) ease,transform 220ms var(--ny-ease-enter),border-color 160ms ease,box-shadow 160ms ease,visibility 0s !important;
+}
+
+#screenInbox .hdr-layer #searchBoxWrap:not(.search-open) {
+  transform: translate3d(0,-4px,0) !important;
+}
+
+#screenInbox .hdr-layer #searchBoxWrap:focus-within,
+#screenInbox .search-container:focus-within {
+  background: var(--surface-subtle) !important;
+  border-color: var(--border-subtle) !important;
+  box-shadow: var(--search-shadow) !important;
+}
+
+#searchResultsView .chat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 68px;
+  margin: 0 !important;
+  padding: 10px 16px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: background-color var(--ny-tap-dur) ease,transform var(--ny-tap-dur) var(--ny-ease-enter) !important;
+}
+
+#searchResultsView .chat-card::before,
+#searchResultsView .chat-card::after {
+  display: none !important;
+}
+
+#searchResultsView .chat-card:hover {
+  background: var(--card-hover) !important;
+}
+
+#searchResultsView .chat-card:active {
+  background: var(--surface-subtle) !important;
+  transform: scale(.9975) !important;
+  box-shadow: none !important;
+}
+
+#searchResultsView .chat-card:focus-visible {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: -2px;
+}
+
+#searchResultsView .chat-card-avatar {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  flex: none;
+}
+
+.hdr-pop {
+  background: var(--card-bg) !important;
+  border-radius: 16px !important;
+  filter: none !important;
+  transform: scale(0.96) translate3d(0,-4px,0) !important;
+  opacity: 0;
+  transition: transform 160ms var(--ny-ease-exit),opacity 140ms ease-out,visibility 0s linear 160ms !important;
+}
+
+.hdr-pop.open {
+  transform: scale(1) translate3d(0,0,0) !important;
+  opacity: 1;
+  transition: transform 200ms var(--ny-ease-enter),opacity 160ms ease-out,visibility 0s !important;
+}
+
+#screenChat > .chat-top-header .action-btn-circle {
+  background: rgba(128, 128, 128, .14) !important;
+  border: 0 !important;
+  border-radius: 50%;
+  box-shadow: none !important;
+  color: var(--text-main) !important;
+  transition: background-color var(--ny-tap-dur) ease,transform var(--ny-tap-dur) var(--ny-ease-enter) !important;
+}
+
+#screenChat > .chat-top-header .action-btn-circle:hover {
+  background: var(--card-hover) !important;
+}
+
+#screenChat > .chat-top-header .action-btn-circle:active {
+  background: var(--surface-subtle) !important;
+  transform: scale(.9975);
+}
+
+:root[data-theme=dark] .search-container {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #screenInbox #appHeader .header-actions > button,
+  #screenInbox .hdr-layer #searchBoxWrap,
+  #searchResultsView .chat-card,
+  #screenChat > .chat-top-header .action-btn-circle,
+  .hdr-pop {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
+
+  #screenInbox #appHeader .header-actions > button:active,
+  #searchResultsView .chat-card:active,
+  #screenChat > .chat-top-header .action-btn-circle:active {
+    transform: none !important;
+  }
+}
+
+:root[data-p-rm="1"] #screenInbox #appHeader .header-actions > button,
+:root[data-p-rm="1"] #screenInbox .hdr-layer #searchBoxWrap,
+:root[data-p-rm="1"] #searchResultsView .chat-card,
+:root[data-p-rm="1"] #screenChat > .chat-top-header .action-btn-circle,
+:root[data-p-rm="1"] .hdr-pop {
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+}
+
+:root[data-p-rm="1"] #screenInbox #appHeader .header-actions > button:active,
+:root[data-p-rm="1"] #searchResultsView .chat-card:active,
+:root[data-p-rm="1"] #screenChat > .chat-top-header .action-btn-circle:active {
+  transform: none !important;
+}
+
+@media (max-width: 899px) {
+  .device-wrapper.in-chat #screenInbox .hdr-layer,
+  .device-wrapper.in-chat #screenInbox .hdr-layer #searchBoxWrap {
+    transition: none !important;
+  }
+
+  #searchResultsView.active {
+    animation: none !important;
+  }
+}
+
+#screenInbox #appHeader .action-btn-circle svg,
+#screenInbox #appHeader .tgi,
+#screenChat > .chat-top-header .action-btn-circle svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+  display: block;
+}
+
+svg.hdr-dots {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: none;
+  stroke-width: 0;
+}
+
+#screenInbox #searchBoxWrap > svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke-width: 1.9 !important;
+}
+
+:root[data-theme=dark] #screenInbox .hdr-layer #searchBoxWrap,
+:root[data-theme=dark] #screenInbox .search-container {
+  border: 0 !important;
+  border-color: transparent !important;
+  background: var(--surface-subtle) !important;
+}
+
+:root[data-theme=dark] #screenInbox .hdr-layer #searchBoxWrap:focus-within,
+:root[data-theme=dark] #screenInbox .search-container:focus-within {
+  border: 0 !important;
+  border-color: transparent !important;
+  background: var(--card-hover) !important;
+}
+
+.hdr-pop {
+  border: 0 !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 22px rgba(15,23,42,0.08),0 1px 4px rgba(15,23,42,0.04) !important;
+}
+
+:root[data-theme=dark] .hdr-pop {
+  border: 0 !important;
+  border-color: transparent !important;
+  background: var(--card-bg) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28) !important;
+}
+
+:root[data-theme=dark][data-p-amoled="1"] .hdr-pop {
+  border-color: #242428 !important;
+  background: #181818 !important;
+  box-shadow: 0 8px 26px rgba(0,0,0,0.42) !important;
+}
+
+#btnHeaderProfile img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-weight: 400;
+  font-size: 16px;
+  color: #fff;
+  filter: none !important;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1 !important;
+}
+
+.header-profile-btn img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  font-weight: 400;
+  color: #fff;
+  filter: none !important;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1 !important;
+}
+
+.hdr-title {
+  gap: 6px;
+  flex: none;
+  font-weight: 400;
+}
+
+#screenInbox #appHeader > .hdr-title {
+  min-height: 60px;
+  align-self: flex-start;
+  margin-top: 0;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--text-main);
+  font-weight: 400;
+}
+
+.inbox-tab {
+  touch-action: manipulation;
+  font-size: 14px;
+  transition: transform 0.2s var(--smooth);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0;
+  color: var(--text-muted);
+  position: relative;
+  font-weight: 400 !important;
+}
+
+.inbox-tab.active,
+#inboxTabBar .inbox-tab.active {
+  font-weight: 400 !important;
+}
+
+.hdr-layer #inboxTabBar .inbox-tab.active {
+  color: #111113;
+  font-weight: 400 !important;
+}
+
+.tab-badge {
+  display: inline-block;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 9px;
+  background: var(--accent-red);
+  color: #fff;
+  font-size: 10.5px;
+  text-align: center;
+  padding: 0 5px;
+  font-weight: 400 !important;
+}
+
+.hdr-pop .hdr-pop-item {
+  font-weight: 400 !important;
+}
+
+:root:not([data-theme=dark]) .hdr-title,
+:root:not([data-theme=dark]) .hdr-pop .hdr-pop-item {
+  color: #111113 !important;
+}
+
+:root:not([data-theme=dark]) .hdr-pop .hdr-pop-item svg {
+  color: #222222 !important;
+  stroke-width: 1.65 !important;
+}
+
+:root[data-theme=dark] .hdr-layer #inboxTabBar .inbox-tab {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+:root[data-theme=dark] .hdr-layer #inboxTabBar .inbox-tab.active {
+  color: #ffffff;
+}
+
+:root[data-theme=dark] .hdr-title,
+:root[data-theme=dark] .hdr-pop .hdr-pop-item,
+:root[data-theme=dark][data-p-amoled="1"] .hdr-title {
+  color: #ffffff !important;
+}
+
+:root[data-theme=dark] .hdr-pop .hdr-pop-item svg {
+  stroke-width: 1.65 !important;
+  color: #ffffff !important;
+}
+
+#screenInbox:has(.inbox-scroll-body.gv-on) #appHeader > .hdr-title::after {
+  content: "Groups" !important;
+}
+
+#searchResultsView .chat-card:active,
+#searchResultsView .chat-card:focus {
+  background-color: transparent !important;
+  outline: none !important;
+}
+
+:root[data-theme=dark] #searchResultsView .chat-card:hover {
+  background-color: transparent;
+}
+
+@media (hover: none) {
+  html:root:root #searchResultsView .chat-card:hover,
+  .hdr-pop .hdr-pop-item:hover {
+    background: transparent !important;
+    filter: none !important;
+  }
+}
+
+#pinnedLabel {
+  display: none !important;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px 16px 2px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#pinnedLabel[hidden] {
+  display: none;
+}
+
+#pinnedRow {
+  display: none !important;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 6px 16px 12px;
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+#pinnedRow::-webkit-scrollbar {
+  display: none;
+}
+
+.pinned-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  width: 62px;
+}
+
+.pinned-avatar {
+  position: relative;
+  flex: none;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-subtle);
+  box-shadow: 0 0 0 1.5px var(--border-subtle);
+  cursor: pointer;
+}
+
+.pinned-avatar > img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.pinned-name {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--text-main);
+  max-width: 62px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.pinned-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 2px solid var(--app-bg);
+  background: #161f2e;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+:root[data-theme=dark] .pinned-badge {
+  background: #273244;
+  color: #f5f5f7;
+}
+
+.pinned-badge.unread {
+  width: 13px;
+  height: 13px;
+  top: 1px;
+  right: 1px;
+  background: #ef4444;
+}
+
+.tab-badge:not(.badge-muted),
+#screenInbox .pinned-badge.unread,
+.action-btn-circle.unread-dot::after {
+  background: #ef4444;
+  color: #fff;
+}
+
+#screenInbox #appHeader {
+  touch-action: none;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  isolation: isolate;
+  margin-bottom: calc(-1 * var(--hdr-h, 60px));
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+#screenInbox:is(:has(#panesTrack[data-active="1"]), :has(.inbox-scroll-body.gv-on), :has(#searchResultsView.active)) #appHeader {
+  border-bottom: 0;
+}
+
+#screenInbox #appHeader > #pinnedRow {
+  position: absolute;
+  top: calc(100% + 23px);
+  left: 0;
+  right: 0;
+  box-sizing: border-box;
+  border: 0;
+  max-height: 104px;
+  padding: 6px 16px 12px;
+  background: transparent;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
+
+#screenInbox #appHeader > #hdrAmbient {
+  transition: none;
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  height: calc(100% + var(--pin-h, 0px));
+  box-sizing: border-box;
+  margin: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  contain: layout style paint;
+  opacity: 1;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+:root[data-theme=dark] #screenInbox #appHeader > #hdrAmbient {
+  border-bottom-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+#screenInbox:has(.inbox-scroll-body.gv-on) #appHeader > #hdrAmbient {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+#screenInbox #appHeader > #hdrAmbient > canvas {
+  display: none;
+}
+
+:root[data-theme=dark] #screenInbox #appHeader > #hdrAmbient > canvas {
+  opacity: 1;
+}

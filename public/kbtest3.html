@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, minimum-scale=1, maximum-scale=1, user-scalable=no, interactive-widget=resizes-visual">
+<style>
+  body { margin: 0; font: 16px/1.5 monospace; background: #fff; color: #000; }
+  textarea { width: 90%; margin: 8px; font: inherit; }
+  pre { margin: 8px; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; height: 24px; background: red; }
+  .probe { position: absolute; visibility: hidden; width: 0; }
+</style>
+<textarea placeholder="Yahan tap karo"></textarea>
+<pre id="out"></pre>
+<div id="bar"></div>
+<div id="blue" style="position:absolute;left:0;right:0;top:401px;height:24px;background:blue"></div>
+<div class="probe" style="height:100dvh"></div>
+<div class="probe" style="height:100svh"></div>
+<div class="probe" style="height:100lvh"></div>
+<script>
+  const probes = document.querySelectorAll(".probe");
+  setInterval(() => {
+    document.getElementById("out").textContent = [
+      "TEST 3",
+      "innerHeight  " + innerHeight,
+      "vv.height    " + Math.round(visualViewport.height),
+      "vv.offsetTop " + Math.round(visualViewport.offsetTop),
+      "clientHeight " + document.documentElement.clientHeight,
+      "dvh          " + probes[0].offsetHeight,
+      "svh          " + probes[1].offsetHeight,
+      "lvh          " + probes[2].offsetHeight,
+      "screen       " + screen.height
+    ].join("\n");
+    const bar = document.getElementById("bar");
+    bar.style.bottom = "auto";
+    bar.style.top = visualViewport.offsetTop + visualViewport.height - 24 + "px";
+  }, 300);
+</script>

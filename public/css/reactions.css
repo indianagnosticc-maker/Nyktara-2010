@@ -1,0 +1,298 @@
+.ny-react {
+  position: absolute;
+  z-index: 92;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: var(--card-bg);
+  box-shadow: 0 6px 22px rgba(15, 23, 42, .08), 0 1px 4px rgba(15, 23, 42, .04);
+}
+
+:root[data-theme=dark] .ny-react {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+}
+
+:root[data-theme=dark][data-p-amoled="1"] .ny-react {
+  background: #181818;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .42);
+}
+
+.ny-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 6px;
+}
+
+.ny-em {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ny-em:active,
+.ny-more:active {
+  transform: scale(1.25);
+}
+
+.ny-more {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .2s ease;
+  -webkit-tap-highlight-color: transparent;
+  width: 38px;
+  height: 38px;
+  background: color-mix(in srgb, var(--text-main) 14%, transparent);
+}
+
+.ny-more svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--text-main);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ny-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  grid-auto-rows: 40px;
+  justify-items: center;
+  align-items: center;
+  height: 100%;
+  padding: 8px 8px 46px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ny-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  clear: both;
+}
+
+.ny-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 4px 0 8px;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  border-radius: 14px;
+  color: inherit;
+  background: rgba(127, 127, 127, .2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ny-chip-em {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.ny-av {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  object-fit: cover;
+  font-size: 10px;
+  background: rgba(127, 127, 127, .45);
+}
+
+.ny-count {
+  font-size: 12px;
+  padding-right: 4px;
+}
+
+:root:not([data-p-bub="1"]) .chat-message-row .ny-chip {
+  border-radius: 8px;
+  padding: 0 5px 0 8px;
+  background: rgba(127, 127, 127, .18);
+  color: inherit;
+}
+
+:root:not([data-p-bub="1"]) .chat-message-row .ny-chip.on {
+  background: rgba(127, 127, 127, .32);
+  color: inherit;
+}
+
+.messages-container .chat-message-row .msg-bubble:has(.ny-chip:active) {
+  transform: none !important;
+}
+
+:root[data-p-bub="1"] .messages-container .chat-message-row.has-react {
+  margin-bottom: 23px !important;
+}
+
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble:has( > .ny-chips) {
+  position: relative;
+  overflow: visible;
+}
+
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble > .ny-chips {
+  position: absolute;
+  bottom: -21px;
+  left: 6px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 3px;
+  margin: 0;
+  width: max-content;
+  clear: none;
+}
+
+:root[data-p-bub="1"] .messages-container .chat-message-row.is-mine .msg-bubble > .ny-chips {
+  left: auto;
+  right: 6px;
+}
+
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble.emo > .ny-chips {
+  position: static;
+  margin: 4px 0 0 auto;
+  transform: none;
+}
+
+:root[data-p-bub="1"] .messages-container .chat-message-row:not(.is-mine) .msg-bubble.emo > .ny-chips {
+  margin: 4px auto 0 0;
+}
+
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble.emo.emo-1 > .ny-chips {
+  margin: 4px auto 0;
+}
+
+:root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble > .ny-chips > .ny-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 24px;
+  min-width: 32px;
+  padding: 0 6px;
+  border-radius: 12px;
+  border: 2px solid var(--app-bg);
+  background: #e9eaed;
+  color: #111;
+  font-size: 11px;
+  box-sizing: border-box;
+  line-height: 1;
+}
+
+:root[data-theme=dark][data-p-bub="1"] .messages-container .chat-message-row .msg-bubble > .ny-chips > .ny-chip {
+  background: #262a31;
+  color: #fff;
+}
+
+:root[data-theme=dark][data-p-amoled="1"][data-p-bub="1"] .messages-container .chat-message-row .msg-bubble > .ny-chips > .ny-chip {
+  background: #24262c;
+  color: #f5f5f7;
+}
+
+:root[data-p-bub="1"] .messages-container .msg-bubble > .ny-chips .ny-chip-em {
+  font-size: 14px;
+  line-height: 1;
+}
+
+:root[data-p-bub="1"] .messages-container .msg-bubble > .ny-chips .ny-chip-em .ny-emoji {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2.5px;
+  margin: 0;
+}
+
+.ny-emoji {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -.2em;
+  object-fit: contain;
+  filter: saturate(1.2) contrast(1.06);
+}
+
+.ny-em .ny-emoji {
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+}
+
+.ny-chip-em .ny-emoji {
+  width: 19px;
+  height: 19px;
+  vertical-align: -4px;
+}
+
+.msg-text .ny-emoji {
+  margin: 0 1.5px;
+}
+
+.msg-bubble.emo > .msg-text .ny-emoji {
+  width: 64px;
+  height: 64px;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+.msg-bubble.emo.emo-2 > .msg-text .ny-emoji,
+.msg-bubble.emo > .msg-text:has(.ny-emoji:nth-of-type(2)) .ny-emoji {
+  width: 42px;
+  height: 42px;
+}
+
+.msg-bubble.emo.emo-3 > .msg-text .ny-emoji,
+.msg-bubble.emo > .msg-text:has(.ny-emoji:nth-of-type(3)) .ny-emoji {
+  width: 32px;
+  height: 32px;
+}
+
+.msg-bubble.emo.emo-n > .msg-text .ny-emoji,
+.msg-bubble.emo > .msg-text:has(.ny-emoji:nth-of-type(4)) .ny-emoji {
+  width: 1.25em;
+  height: 1.25em;
+  margin: 0 1.5px;
+}
+
+:root[data-p-bub="1"] #messagesContainer .chat-message-row .msg-bubble-wrap:has(.msg-text .ny-emoji),
+:root[data-p-bub="1"] #messagesContainer .chat-message-row .msg-bubble:not(.emo):not(.ph):has(.msg-text .ny-emoji) {
+  max-width: min(82vw, 460px);
+}
+
+.emoji-item .ny-emoji {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+}
+
+.emoji-tab .ny-emoji {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+}
