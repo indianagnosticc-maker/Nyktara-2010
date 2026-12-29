@@ -492,6 +492,10 @@
 
 #settingsDrawer .ep-avatar-wrap {
   position: relative;
+  width: 68px;
+  height: 68px;
+  margin: 12px auto;
+  align-self: center;
   padding: 0;
 }
 
