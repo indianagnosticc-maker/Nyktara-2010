@@ -1316,10 +1316,14 @@ span.pc-b[data-plat=reddit] {
 }
 
 #settingsDrawer.dp-ctx #drawerProfileView {
+  width: 100%;
+  box-sizing: border-box;
   padding: 12px 0 0;
+  text-align: center;
 }
 
 #settingsDrawer.dp-ctx #drawerProfileView .ep-avatar-wrap {
+  display: block;
   width: 68px;
   height: 68px;
   margin: 0 auto 12px;

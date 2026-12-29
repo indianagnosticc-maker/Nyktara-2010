@@ -432,18 +432,18 @@
   box-sizing: border-box;
   flex: none;
   position: relative;
-  width: 36px;
-  height: 20px;
+  width: 44px;
+  height: 24px;
   margin: 0 0 0 auto;
   padding: 0;
-  border-radius: 0;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-subtle);
+  border-radius: 12px;
+  border: 1px solid #9aa3ad;
+  background: #c9ced4;
 }
 
 #settingsDrawer .toggle-switch.on {
-  background: var(--primary-blue);
-  border-color: var(--hdr-border);
+  background: #1792e8;
+  border-color: #0066b8;
 }
 
 #settingsDrawer .toggle-switch::after {
@@ -451,16 +451,16 @@
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 14px;
-  height: 14px;
-  border-radius: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
   background: #ffffff;
-  border: 1px solid var(--border-strong);
+  border: 1px solid #8b949e;
 }
 
 #settingsDrawer .toggle-switch.on::after {
-  left: 18px;
-  border-color: var(--hdr-border);
+  left: 22px;
+  border-color: #0066b8;
 }
 
 #settingsDrawer #blockedUsersContainer .settings-row {
