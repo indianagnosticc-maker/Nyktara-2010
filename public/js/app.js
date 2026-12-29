@@ -6454,8 +6454,7 @@ window.__nyChatJump = (function () {
       p.appendChild(T);
       {
         const G = p.getBoundingClientRect(), N = p.querySelector(b ? ".pc-linkbtn" : ".pc-dots").getBoundingClientRect();
-        T.style.right = b ? "auto" : Math.max(10, G.right - N.right) + "px";
-        if (b) T.style.left = Math.max(10, N.left - G.left) + "px";
+        T.style.right = Math.max(10, G.right - N.right) + "px";
         const O = N.top - G.top - 20, le = G.bottom - N.bottom - 20, Z = T.scrollHeight;
         const X = Z <= O || Z > le && O > le;
         T.style.top = X ? "auto" : N.bottom - G.top + 10 + "px";
@@ -9635,7 +9634,8 @@ ${g}
     let K = 0, ae = 0;
     const V = l(p);
     const re = () => {
-      if (!m.isConnected) return;
+      // A hidden sheet has no width, which would centre the photo on the left edge.
+      if (!m.isConnected || !m.clientWidth) return;
       const z = getComputedStyle(m), _ = parseFloat(z.paddingLeft) || 0, oe = parseFloat(z.paddingRight) || 0, be = parseFloat(z.paddingTop) || 0;
       const R = m.clientWidth, Y = R === K ? ae : (K = R, ae = Math.round(Math.min(R * .78, innerHeight * .4)));
       const de = S.p, te = S.p, ge = te <= 1 ? e(Y, r, te) : e(r, s, te - 1);
@@ -9797,8 +9797,8 @@ ${g}
       }, { root: m, threshold: .06 });
       z.forEach(oe => _.observe(oe))
     }
-    re();
-    requestAnimationFrame(re)
+    // Lays out as soon as the sheet becomes visible, and again if it resizes.
+    new ResizeObserver(re).observe(m);
   }
 
   const P = document.getElementById("appShell") || document.body;

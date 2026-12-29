@@ -226,7 +226,6 @@
   color: var(--bubble-incoming-text);
   word-break: break-word;
   font-synthesis: none;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow-sm);
 }
 
 .chat-message-row.is-mine .msg-bubble {
@@ -528,6 +527,7 @@
 }
 
 :root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble:not(.emo):not(.ph) {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow-sm);
   width: fit-content;
   max-width: min(80vw, 420px);
   padding: 5px 8px;
