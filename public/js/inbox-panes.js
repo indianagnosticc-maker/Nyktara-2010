@@ -8,7 +8,6 @@
   if (!directsPane || !roomsPane) return;
 
   var prevActive = null;
-  var collapseTimer = 0;
 
   function sync() {
     var active = track.dataset.active === "1" ? 1 : 0;
@@ -16,26 +15,10 @@
     var hidden = active ? directsPane : roomsPane;
 
     shown.classList.remove("pane-collapsed");
-    clearTimeout(collapseTimer);
+    hidden.classList.add("pane-collapsed");
 
-    var switched = prevActive !== null && active !== prevActive;
-    if (switched && scrollBody) {
-      var prevBehavior = scrollBody.style.scrollBehavior;
-      scrollBody.style.scrollBehavior = "auto";
+    if (prevActive !== null && active !== prevActive && scrollBody) {
       scrollBody.scrollTop = 0;
-      scrollBody.style.scrollBehavior = prevBehavior;
-    }
-
-    function collapseInactive() {
-      if ((track.dataset.active === "1" ? 1 : 0) === active) {
-        hidden.classList.add("pane-collapsed");
-      }
-    }
-
-    if (switched) {
-      collapseTimer = setTimeout(collapseInactive, 380);
-    } else {
-      collapseInactive();
     }
 
     prevActive = active;

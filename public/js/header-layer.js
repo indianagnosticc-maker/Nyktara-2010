@@ -1,35 +1,24 @@
 try {
-  (function () {
-    var root = document.documentElement;
-    var syncing = false;
+  var root = document.documentElement;
+  var syncing = false;
 
-    function sync() {
-      if (syncing) return;
-      syncing = true;
-      var amoled = root.getAttribute("data-theme") === "dark" ? "1" : "0";
-      if (root.getAttribute("data-p-amoled") !== amoled) {
-        root.setAttribute("data-p-amoled", amoled);
-      }
-      var toggle = document.querySelector("#rowPrefAmoled [data-sw]");
-      if (toggle) toggle.classList.toggle("on", amoled === "1");
-      syncing = false;
-    }
+  function syncAmoledToggle() {
+    if (syncing) return;
+    syncing = true;
+    var amoledOn =
+      root.getAttribute("data-theme") === "dark" &&
+      root.getAttribute("data-p-amoled") === "1";
+    var toggle = document.querySelector("#rowPrefAmoled [data-sw]");
+    if (toggle) toggle.classList.toggle("on", amoledOn);
+    syncing = false;
+  }
 
-    new MutationObserver(sync).observe(root, {
-      attributes: true,
-      attributeFilter: ["data-theme", "data-p-amoled"],
-    });
+  new MutationObserver(syncAmoledToggle).observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme", "data-p-amoled"],
+  });
 
-    var amoledRow = document.getElementById("rowPrefAmoled");
-    if (amoledRow) {
-      amoledRow.addEventListener("click", function (event) {
-        event.stopPropagation();
-        event.preventDefault();
-      }, true);
-    }
-
-    sync();
-  })();
+  syncAmoledToggle();
 } catch (err) {
   console.error(err);
 }
@@ -50,18 +39,12 @@ try {
     }
 
     var wasActive = drawer.classList.contains("active");
-    var resetTimer = 0;
 
     new MutationObserver(function () {
       var isActive = drawer.classList.contains("active");
       if (isActive === wasActive) return;
       wasActive = isActive;
-      clearTimeout(resetTimer);
-      if (isActive) {
-        resetMorePage();
-      } else {
-        resetTimer = setTimeout(resetMorePage, 650);
-      }
+      resetMorePage();
     }).observe(drawer, {
       attributes: true,
       attributeFilter: ["class"],

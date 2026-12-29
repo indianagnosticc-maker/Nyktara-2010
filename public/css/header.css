@@ -1,19 +1,15 @@
-:root {
-  --search-shadow: none;
-}
-
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   position: relative;
 }
 
 .action-btn-circle {
   width: 34px;
-  height: 34px;
+  height: 32px;
   border-radius: var(--radius-btn);
-  background: var(--btn-bg);
+  background: var(--btn-grad);
   border: 1px solid var(--btn-border);
   display: grid;
   place-items: center;
@@ -28,20 +24,20 @@
 .action-btn-circle.unread-dot::after {
   content: "";
   position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 0;
-  background: #d92626;
-  border: 1px solid #8a1010;
+  top: 3px;
+  right: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
 }
 
 .header-profile-btn {
   width: 34px;
   height: 34px;
   padding: 1px;
-  border-radius: var(--radius-av);
+  border-radius: var(--radius-av-sm);
   overflow: hidden;
   border: 1px solid var(--hdr-btn-border);
   background: var(--av-frame);
@@ -78,9 +74,9 @@
   gap: 6px;
   background: var(--input-bg);
   border: 1px solid var(--input-border);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   padding: 0 8px;
-  height: 34px;
+  height: 32px;
   margin-bottom: 0;
   color: var(--text-main);
 }
@@ -121,7 +117,7 @@
   gap: 0;
   position: relative;
   border: 1px solid var(--subbar-border);
-  background: var(--subbar-bg);
+  background: var(--subbar-grad);
 }
 
 .inbox-tab {
@@ -131,7 +127,7 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 7px 0;
+  padding: 6px 0;
   font-size: 13px;
   font-weight: 700;
   color: var(--subbar-fg);
@@ -144,7 +140,7 @@
 }
 
 .inbox-tab.active {
-  background: var(--primary-blue);
+  background: var(--primary-grad);
   color: var(--on-primary);
 }
 
@@ -155,7 +151,7 @@
 #searchResultsView {
   display: none;
   background: var(--card-bg);
-  padding-bottom: 16px;
+  padding-bottom: 8px;
   margin: 0;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -172,14 +168,26 @@
   text-align: center;
 }
 
+#searchResultsView .settings-sec-label {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--subbar-fg);
+  background: var(--subbar-grad);
+  border-top: 1px solid var(--subbar-border);
+  border-bottom: 1px solid var(--subbar-border);
+}
+
 #searchResultsView .chat-card {
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 60px;
+  min-height: 58px;
   margin: 0;
-  padding: 8px 10px;
+  padding: 7px 10px;
   background: var(--card-bg);
   border: 0;
   border-bottom: 1px solid var(--border-subtle);
@@ -205,6 +213,8 @@
   height: 42px;
   min-width: 42px;
   flex: none;
+  border-radius: var(--radius-av);
+  border: 1px solid var(--av-border);
 }
 
 #searchResultsView .chat-card-body {
@@ -234,18 +244,37 @@
   text-overflow: ellipsis;
 }
 
+#searchResultsView .chat-card .profile-pill-btn {
+  flex: none;
+  height: 28px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid var(--hdr-border);
+  border-radius: var(--radius-btn);
+  background: var(--primary-grad);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+#searchResultsView .chat-card .profile-pill-btn:active {
+  background: var(--primary-blue-hover);
+}
+
+#searchResultsView .chat-card .profile-pill-btn:disabled {
+  opacity: 0.65;
+}
+
 #searchBoxWrap {
-  height: 34px;
+  height: 32px;
   margin-bottom: 0;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+  display: none;
 }
 
 #searchBoxWrap.search-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+  display: flex;
 }
 
 #searchResultsView.active ~ .panes-wrapper #homeEmptyState {
@@ -254,7 +283,7 @@
 
 #screenInbox #appHeader {
   height: auto;
-  min-height: 50px;
+  min-height: 48px;
   margin-bottom: 0;
   padding: 0 8px;
   background: var(--hdr-grad);
@@ -266,10 +295,7 @@
   touch-action: none;
 }
 
-#screenInbox #appHeader::before {
-  display: none;
-}
-
+#screenInbox #appHeader::before,
 #screenInbox #appHeader > .hdr-sep,
 #screenInbox #appHeader > .hdr-title > span,
 #appHeader > .hdr-sep,
@@ -281,7 +307,9 @@
 #btnSearchToSlide,
 #btnSlideToSearch,
 #hdrPop,
-.hdr-ind {
+.hdr-ind,
+#pinnedLabel,
+#screenInbox #appHeader > #hdrAmbient {
   display: none;
 }
 
@@ -291,14 +319,15 @@
 }
 
 #screenInbox #appHeader > .hdr-title {
-  min-height: 50px;
+  min-height: 48px;
   display: flex;
   align-items: center;
-  margin: 0 0 0 10px;
+  margin: 0 0 0 9px;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
   color: var(--hdr-fg);
+  flex: none;
 }
 
 #screenInbox #appHeader > .hdr-title::after {
@@ -315,20 +344,20 @@
 
 #screenInbox #appHeader > .header-actions {
   margin-left: auto;
-  min-height: 50px;
+  min-height: 48px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 #screenInbox #appHeader .header-actions > button {
   width: 34px;
-  height: 34px;
+  height: 32px;
   padding: 0;
   display: grid;
   place-items: center;
   border-radius: var(--radius-btn);
-  background: var(--hdr-btn-bg);
+  background: var(--hdr-btn-grad);
   border: 1px solid var(--hdr-btn-border);
   color: var(--hdr-fg);
 }
@@ -345,15 +374,15 @@
 #screenInbox #appHeader .action-btn-circle svg,
 #screenInbox #appHeader .tgi,
 #screenChat > .chat-top-header .action-btn-circle svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   stroke-width: 2;
   display: block;
 }
 
 svg.hdr-dots {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   fill: currentColor;
   stroke: none;
 }
@@ -375,9 +404,7 @@ svg.hdr-dots {
   flex: 1;
   min-width: 0;
   margin: 0;
-  opacity: 1;
-  visibility: inherit;
-  pointer-events: inherit;
+  display: flex;
 }
 
 .hdr-layer .action-btn-circle {
@@ -388,17 +415,17 @@ svg.hdr-dots {
   flex: 1;
   min-width: 0;
   margin: 0;
-  height: 34px;
+  height: 32px;
   border: 1px solid var(--subbar-border);
-  background: var(--subbar-bg);
+  background: var(--subbar-grad);
 }
 
 #btnToggleTheme .theme-sky,
 #btnChatTheme .theme-sky {
   display: block;
   position: relative;
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
 }
 
 :is(#btnToggleTheme, #btnChatTheme) svg.tgi {
@@ -423,11 +450,6 @@ svg.hdr-dots {
   opacity: 1;
 }
 
-.app-header > .hdr-title {
-  flex: none;
-  font-weight: 700;
-}
-
 .app-header.mode-search > .header-profile-btn,
 .app-header.mode-search > .header-actions,
 .app-header.mode-search > .hdr-title,
@@ -445,10 +467,10 @@ svg.hdr-dots {
   justify-content: center;
   min-width: 18px;
   height: 18px;
-  padding: 0 5px;
-  border-radius: 2px;
-  background: var(--primary-blue);
-  border: 1px solid var(--hdr-border);
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--unread-badge-bg);
+  border: 1px solid var(--unread-badge-border);
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -470,16 +492,12 @@ svg.hdr-dots {
   background: var(--card-bg);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
+  overflow: hidden;
+  display: none;
 }
 
 .hdr-pop.open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  animation: nyPop 160ms var(--ny-ease-enter);
+  display: block;
 }
 
 .hdr-pop .hdr-pop-item {
@@ -487,23 +505,50 @@ svg.hdr-dots {
   color: var(--text-main);
 }
 
+.hdr-pop .hdr-pop-item svg {
+  box-sizing: border-box;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: var(--radius-tile);
+  color: #ffffff;
+}
+
+.hdr-pop .hdr-pop-item:nth-of-type(5n+1) svg {
+  background: linear-gradient(#2a93e8, #0d6cc4);
+}
+
+.hdr-pop .hdr-pop-item:nth-of-type(5n+2) svg {
+  background: linear-gradient(#fba12e, #e67800);
+}
+
+.hdr-pop .hdr-pop-item:nth-of-type(5n+3) svg {
+  background: linear-gradient(#a45ad6, #7b2fb0);
+}
+
+.hdr-pop .hdr-pop-item:nth-of-type(5n+4) svg {
+  background: linear-gradient(#1aad9c, #00857a);
+}
+
+.hdr-pop .hdr-pop-item:nth-of-type(5n+5) svg {
+  background: linear-gradient(#54b957, #2e8f36);
+}
+
+.hdr-pop .hdr-pop-item.danger svg {
+  background: linear-gradient(#e55353, #bf2626);
+  color: #ffffff;
+}
+
 #screenChat > .chat-top-header .action-btn-circle {
-  background: var(--hdr-btn-bg);
+  background: var(--hdr-btn-grad);
   border: 1px solid var(--hdr-btn-border);
   border-radius: var(--radius-btn);
   color: var(--hdr-fg);
-  border-color: transparent;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-sm);
-  background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.08));
 }
 
 #screenChat > .chat-top-header .action-btn-circle:active {
   background: var(--hdr-btn-bg-active);
-}
-
-#pinnedLabel,
-#screenInbox #appHeader > #hdrAmbient {
-  display: none;
 }
 
 #pinnedRow {
@@ -531,8 +576,8 @@ svg.hdr-dots {
 .pinned-avatar {
   position: relative;
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 46px;
+  height: 46px;
   padding: 1px;
   border: 1px solid var(--av-border);
   border-radius: var(--radius-av);
@@ -565,7 +610,7 @@ svg.hdr-dots {
   right: -2px;
   width: 18px;
   height: 18px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--av-frame);
   background: #222222;
   color: #ffffff;
@@ -582,7 +627,7 @@ svg.hdr-dots {
 #screenInbox .pinned-badge.unread {
   width: 10px;
   height: 10px;
-  background: #d92626;
+  background: var(--badge-bg);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -598,39 +643,4 @@ svg.hdr-dots {
   #searchResultsView .chat-card:hover {
     background: var(--card-hover);
   }
-}
-
-.hdr-pop .hdr-pop-item svg {
-  box-sizing: border-box;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  padding: 4px;
-  border-radius: 3px;
-  color: #ffffff;
-}
-
-.hdr-pop .hdr-pop-item:nth-of-type(5n+1) svg {
-  background: linear-gradient(#2a93e8, #0d6cc4);
-}
-
-.hdr-pop .hdr-pop-item:nth-of-type(5n+2) svg {
-  background: linear-gradient(#fba12e, #e67800);
-}
-
-.hdr-pop .hdr-pop-item:nth-of-type(5n+3) svg {
-  background: linear-gradient(#a45ad6, #7b2fb0);
-}
-
-.hdr-pop .hdr-pop-item:nth-of-type(5n+4) svg {
-  background: linear-gradient(#1aad9c, #00857a);
-}
-
-.hdr-pop .hdr-pop-item:nth-of-type(5n+5) svg {
-  background: linear-gradient(#54b957, #2e8f36);
-}
-
-.hdr-pop .hdr-pop-item.danger svg {
-  background: linear-gradient(#e55353, #bf2626);
-  color: #ffffff;
 }

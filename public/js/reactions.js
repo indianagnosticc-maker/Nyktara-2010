@@ -1,5 +1,6 @@
 (() => {
   const QUICK = ["❤️", "👍", "🔥", "🥰"];
+  const EASE = "cubic-bezier(.22,1,.36,1)";
   let box = null;
 
   const isReduced = () =>
@@ -20,9 +21,9 @@
     hide();
     const placeX = (w) =>
       Math.max(10, Math.min(mine ? left + menu.offsetWidth - w : left, app.clientWidth - w - 10));
-    const width = 216;
+    const width = 204;
     const x = placeX(width);
-    const y = top - 52;
+    const y = Math.max(52, top - 50);
 
     const popup = (box = makeEl("div", "ny-react"));
     Object.assign(popup.style, {
@@ -52,7 +53,6 @@
       height: "44px",
       left: x + "px",
       top: y + "px",
-      borderRadius: "0px",
     };
 
     more.onclick = () => {
@@ -70,13 +70,12 @@
         menu.classList.add("open");
       };
 
-      const w = Math.min(320, app.clientWidth - 20);
+      const w = Math.min(316, app.clientWidth - 20);
       const openStyle = {
         width: w + "px",
-        height: "230px",
+        height: "224px",
         left: placeX(w) + "px",
-        top: Math.max(58, Math.min(y, app.clientHeight - 242)) + "px",
-        borderRadius: "0px",
+        top: Math.max(54, Math.min(y, app.clientHeight - 236)) + "px",
       };
 
       popup.replaceChildren(grid, less);

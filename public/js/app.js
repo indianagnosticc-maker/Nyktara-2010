@@ -1734,20 +1734,6 @@ function enterChatScreen() {
   }
 
   if (!appShell.classList.contains("in-chat")) {
-    if (sc) void sc.offsetWidth;
-    if (!reduced) {
-      appShell.classList.add("chat-sliding");
-      const onOpenEnd = (ev) => {
-        if (ev.target === sc && ev.propertyName === "transform") finishOpen();
-      };
-      const finishOpen = () => {
-        clearTimeout(chatSlideTimer);
-        appShell.classList.remove("chat-sliding");
-        sc?.removeEventListener("transitionend", onOpenEnd);
-      };
-      sc?.addEventListener("transitionend", onOpenEnd);
-      chatSlideTimer = setTimeout(finishOpen, 420);
-    }
     appShell.classList.add("in-chat");
     try {
       if (!history.state || !history.state.nyChat) {
@@ -1781,24 +1767,8 @@ function exitChatScreen(fromPop = false, instant = false) {
   setTimeout(() => off.forEach((fn) => fn && fn()), 480);
 
   clearTimeout(chatSlideTimer);
-  if (!wasIn || reduced) {
-    appShell.classList.remove("in-chat", "chat-closing", "chat-sliding");
-    renderDirectsList();
-  } else {
-    appShell.classList.add("chat-sliding", "chat-closing");
-    appShell.classList.remove("in-chat");
-    const onCloseEnd = (ev) => {
-      if (ev.target === sc && ev.propertyName === "transform") finishClose();
-    };
-    const finishClose = () => {
-      clearTimeout(chatSlideTimer);
-      appShell.classList.remove("chat-closing", "chat-sliding");
-      sc?.removeEventListener("transitionend", onCloseEnd);
-      renderDirectsList();
-    };
-    sc?.addEventListener("transitionend", onCloseEnd);
-    chatSlideTimer = setTimeout(finishClose, 420);
-  }
+  appShell.classList.remove("in-chat", "chat-closing", "chat-sliding");
+  renderDirectsList();
 
   if (!fromPop && chatHistoryPushed) {
     chatHistoryPushed = false;
@@ -6149,7 +6119,7 @@ window.__nyChatJump = (function () {
   function instantTab(idx) {
     if (!track) return clickTab(idx);
     lockPanes();
-    track.style.setProperty("transition", "none", "important");
+    track.style.setProperty("transition", "none");
     clickTab(idx);
     void track.offsetWidth;
     requestAnimationFrame(() => requestAnimationFrame(() => track.style.removeProperty("transition")));
@@ -6237,7 +6207,7 @@ window.__nyChatJump = (function () {
       const next = tab.dataset.tab === "1" ? "square" : "home";
       if (currentTab === "groups" && track) {
         lockPanes();
-        track.style.setProperty("transition", "none", "important");
+        track.style.setProperty("transition", "none");
         requestAnimationFrame(() => requestAnimationFrame(() => track.style.removeProperty("transition")));
       }
       mark(next);
@@ -6515,7 +6485,7 @@ window.__nyChatJump = (function () {
         const k = d.scrollTop, M = h - k;
         if (Math.abs(M) < 2) return;
         const L = performance.now();
-        d.style.setProperty("scroll-behavior", "auto", "important");
+        d.style.setProperty("scroll-behavior", "auto");
         const W = Q => {
           const ee = Math.min(1, (Q - L) / f);
           d.scrollTop = k + M * (1 - Math.pow(1 - ee, 4));
@@ -6826,7 +6796,7 @@ window.__nyChatJump = (function () {
         N.classList.add("on");
         const X = N.querySelector(".pc-sheet"), fe = N.querySelector(".pc-lbox");
         if (X && fe) {
-          X.style.setProperty("height", Math.min(X.scrollHeight, N.clientHeight - 20) + "px", "important")
+          X.style.setProperty("height", Math.min(X.scrollHeight, N.clientHeight - 20) + "px")
         }
       }));
       const le = () => {
@@ -6838,7 +6808,7 @@ window.__nyChatJump = (function () {
         const d = X.scrollTop, h = fe - d;
         if (Math.abs(h) < 2) return;
         const f = performance.now();
-        X.style.setProperty("scroll-behavior", "auto", "important");
+        X.style.setProperty("scroll-behavior", "auto");
         const k = M => {
           const L = Math.min(1, (M - f) / we);
           X.scrollTop = d + h * (1 - Math.pow(1 - L, 4));
@@ -6941,7 +6911,7 @@ window.__nyChatJump = (function () {
             G.dataset.h = G.offsetHeight;
             N.dataset.h = N.offsetHeight
           }
-          G.style.setProperty("transition", "none", "important");
+          G.style.setProperty("transition", "none");
           G.style.height = Math.max(0, G.dataset.h - H) + "px";
           N.style.maxHeight = Math.max(0, N.dataset.h - H) + "px"
         }
@@ -7454,7 +7424,7 @@ window.__nyChatJump = (function () {
       if (d.classList.contains("off")) return;
       d.classList.replace("on", "off");
       document.removeEventListener("keydown", xe);
-      setTimeout(() => d.remove(), 230)
+      d.remove();
     };
     document.addEventListener("keydown", xe);
     d.addEventListener("click", pe => {
@@ -8266,11 +8236,11 @@ window.__nyChatJump = (function () {
     const k = () => {
       const M = !!(activePeer && activePeer.isGroup);
       if (M) h.style.removeProperty("display");
-      else h.style.setProperty("display", "none", "important");
+      else h.style.setProperty("display", "none");
       f.forEach(L => {
         const W = $(L);
         if (!W) return;
-        if (M) W.style.setProperty("display", "none", "important");
+        if (M) W.style.setProperty("display", "none");
         else W.style.removeProperty("display")
       })
     };
@@ -9490,7 +9460,7 @@ ${g}
 (function() {
   const e = (m, v, p) => m + (v - m) * p, n = (m, v, p) => Math.max(v, Math.min(p, m));
   const t = (m, v) => {
-    if (m) for (const p in v) m.style.setProperty(p, v[p], "important")
+    if (m) for (const p in v) m.style.setProperty(p, v[p])
   };
   const a = () => document.documentElement.dataset.pRm === "1" || matchMedia("(prefers-reduced-motion: reduce)").matches;
   const s = 62, i = 88, r = 176;
@@ -9581,7 +9551,7 @@ ${g}
   document.addEventListener("error", m => {
     const v = m.target;
     if (v.tagName === "IMG" && v.closest(".pc-wrap") && !v.getAttribute("onerror")) {
-      v.style.setProperty("visibility", "hidden", "important");
+      v.style.setProperty("visibility", "hidden");
     }
   }, true);
   const w = () => {
@@ -9612,13 +9582,7 @@ ${g}
   }
 
   function g(m) {
-    m.classList.add("hx");
-    const initSheet = () => {
-      const sheet = m.querySelector(".pc-sheet");
-      if (sheet) b(sheet);
-    };
-    initSheet();
-    new MutationObserver(initSheet).observe(m, { childList: true, subtree: true });
+    return;
   }
 
   function b(m) {
@@ -9761,7 +9725,7 @@ ${g}
             const ue = n(-de * 150, -150, 150), H = m.scrollTop, D = m.scrollHeight - m.clientHeight, j = n(H + ue, 0, D);
             if (Math.abs(j - H) < 4) return;
             const ie = performance.now(), Ce = 650;
-            m.style.setProperty("scroll-behavior", "auto", "important");
+            m.style.setProperty("scroll-behavior", "auto");
             const ce = Ae => {
               const Ee = Math.min(1, (Ae - ie) / Ce);
               m.scrollTop = H + (j - H) * (1 - Math.pow(1 - Ee, 3));

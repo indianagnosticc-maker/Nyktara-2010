@@ -18,7 +18,7 @@ const MAINTENANCE_ON = false;
     '<title>Nyktara</title></head>' +
     '<body style="margin:0;min-height:100vh;display:flex;align-items:center;' +
     'justify-content:center;background:#0b0b0f;color:#f2f2f5;' +
-    'font-family:system-ui,sans-serif;text-align:center;padding:24px">' +
+    'font-family:Arial,Helvetica,Verdana,sans-serif;text-align:center;padding:24px">' +
     '<div><h1 style="font-size:28px;margin:0 0 10px">Nyktara</h1>' +
     '<p style="margin:0;opacity:.75">Taking a short break. Back soon.</p></div>' +
     '</body>';

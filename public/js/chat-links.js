@@ -21,10 +21,7 @@
   }
 
   function close() {
-    const wrap = document.querySelector(".cl-wrap");
-    if (!wrap) return;
-    wrap.classList.remove("show");
-    setTimeout(() => wrap.remove(), 180);
+    document.querySelector(".cl-wrap")?.remove();
   }
 
   btn.addEventListener("click", () => {
@@ -64,7 +61,7 @@
         icon.innerHTML =
           '<img src="/socialmedia/' +
           socialIcons[key] +
-          '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px;display:block">';
+          '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:3px;display:block">';
       } else {
         icon.style.background = color;
         icon.innerHTML = '<svg viewBox="0 0 24 24">' + svg + "</svg>";
@@ -85,10 +82,10 @@
     const btnRect = btn.getBoundingClientRect();
     const appRect = app.getBoundingClientRect();
     const actionsRight = btn.parentElement.getBoundingClientRect().right;
-    pop.style.top = btnRect.bottom - appRect.top + 8 + "px";
+    pop.style.top = btnRect.bottom - appRect.top + 6 + "px";
     pop.style.right = appRect.right - actionsRight + "px";
 
-    requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add("show")));
+    wrap.classList.add("show");
   });
 
   document.getElementById("btnChatBack")?.addEventListener("click", () => {

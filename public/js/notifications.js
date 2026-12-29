@@ -293,7 +293,9 @@ try {
         item.count = (prev ? prev.count : 0) + 1;
         item.ms = item.ms || Date.now();
         items[item.chatId] = item;
+        var hadBubble = !!wrap;
         render();
+        /* instant show in early-2010s mode */
         if (window.yukiSysNotify) window.yukiSysNotify(item.name, item.text, item.chatId);
       },
 

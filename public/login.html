@@ -28,24 +28,78 @@
 <style>
 :root {
   color-scheme: dark;
-  --bg: #141414;
-  --card: #1f1f1f;
-  --line: #3a3a3a;
-  --border-strong: #555555;
-  --fg: #e6e6e6;
+  --font-main: Arial, Helvetica, Verdana, sans-serif;
+  --bg: #1e2025;
+  --card: #262930;
+  --fg: #eaedf0;
+  --name: #9ec5ec;
+  --muted: #a0a8b3;
+  --line: #434952;
+  --input-bg: #15171b;
+  --input-bd: #565d68;
+  --hdr-grad: linear-gradient(#384d64, #202d3b);
+  --hdr-bd: #111820;
+  --hdr-fg: #f5f7fa;
+  --btn-grad: linear-gradient(#3f444d, #262a30);
+  --btn-bd: #525964;
+  --btn-fg: #eceff2;
+  --btn-act: #274463;
+  --blue-grad: linear-gradient(#4588c7, #275e91);
+  --blue-bd: #121a24;
+  --blue-fg: #ffffff;
+  --link: #7db4eb;
+  --ok: #5ec255;
+  --err: #ff8585;
+  --hdr-btn-grad: linear-gradient(#445a73, #2b3b4d);
+  --hdr-btn-bd: #15202b;
+}
+:root.amoled {
+  --bg: #000000;
+  --card: #000000;
+  --fg: #f5f5f5;
+  --name: #8cc4ff;
   --muted: #9e9e9e;
-  --accent: #4a7eb5;
-  --accent-hover: #3b6a9c;
-  --hdr-bg: #222222;
-  --hdr-fg: #f5f5f5;
-  --hdr-bd: #484848;
-  --btn-bg: #2e2e2e;
-  --btn-bd: #555555;
-  --btn-fg: #e6e6e6;
-  --btn-act: #404040;
-  --input-bg: #141414;
-  --link: #7eb2e8;
-  --err: #ff7a7a;
+  --line: #383838;
+  --input-bg: #000000;
+  --input-bd: #525252;
+  --hdr-grad: linear-gradient(#0a2238, #000000);
+  --hdr-bd: #1f4f7a;
+  --hdr-fg: #ffffff;
+  --btn-grad: linear-gradient(#1f1f1f, #090909);
+  --btn-bd: #4a4a4a;
+  --btn-fg: #f5f5f5;
+  --btn-act: #0c2f4f;
+  --blue-grad: linear-gradient(#2385d6, #0d5da3);
+  --blue-bd: #1f4f7a;
+  --link: #7db4eb;
+  --hdr-btn-grad: linear-gradient(#242424, #0c0c0c);
+  --hdr-btn-bd: #424242;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #dfe4ea;
+  --card: #ffffff;
+  --fg: #111111;
+  --name: #0f3c6e;
+  --muted: #586069;
+  --line: #b8c0c9;
+  --input-bg: #ffffff;
+  --input-bd: #8c959f;
+  --hdr-grad: linear-gradient(#2792e6, #0a63ab);
+  --hdr-bd: #004378;
+  --hdr-fg: #ffffff;
+  --btn-grad: linear-gradient(#f8f9fa, #d2d7dc);
+  --btn-bd: #8c959f;
+  --btn-fg: #111111;
+  --btn-act: #c2d4e6;
+  --blue-grad: linear-gradient(#2792e6, #0a63ab);
+  --blue-bd: #004378;
+  --blue-fg: #ffffff;
+  --link: #0055aa;
+  --ok: #1b7a1f;
+  --err: #b81f1f;
+  --hdr-btn-grad: linear-gradient(#379ef0, #0d66ad);
+  --hdr-btn-bd: #003e6e;
 }
 :where(*:not(#gbox *)) {
   box-sizing: border-box;
@@ -63,28 +117,18 @@ body {
   min-height: 100svh;
   background: var(--bg);
   color: var(--fg);
-  font-family: Arial, Helvetica, Verdana, sans-serif;
-  padding: 0 0 calc(20px + env(safe-area-inset-bottom, 0px));
+  font-family: var(--font-main);
+  padding: 0;
 }
 .wrap {
-  max-width: 420px;
+  max-width: 440px;
   margin: 0 auto;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: var(--card);
+  background: var(--bg);
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
-}
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 50px;
-  padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 6px;
-  background: var(--hdr-bg);
-  color: var(--hdr-fg);
-  border-bottom: 1px solid var(--hdr-bd);
 }
 button,
 input {
@@ -101,79 +145,129 @@ button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
-#back,
-#theme {
+#back {
+  position: fixed;
+  top: 8px;
+  left: max(8px, calc(50% - 212px));
+  z-index: 12;
   width: 34px;
-  height: 34px;
-  border-radius: 2px;
-  background: var(--btn-bg);
-  border: 1px solid var(--btn-bd);
+  height: 32px;
+  border: 1px solid var(--hdr-btn-bd);
+  border-radius: 7px;
+  background: var(--hdr-btn-grad);
   color: var(--hdr-fg);
   display: grid;
   place-items: center;
 }
-#back:active,
-#theme:active {
-  background: var(--btn-act);
+#back:active {
+  opacity: 0.85;
 }
-#back svg,
+#back svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+#theme {
+  position: fixed;
+  top: 8px;
+  right: max(8px, calc(50% - 212px));
+  z-index: 12;
+  width: 34px;
+  height: 32px;
+  border: 1px solid var(--hdr-btn-bd);
+  border-radius: 7px;
+  background: var(--hdr-btn-grad);
+  color: var(--hdr-fg);
+  display: grid;
+  place-items: center;
+}
 #theme svg {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
-  stroke-linecap: square;
-  stroke-linejoin: miter;
+}
+#theme .sun,
+.light #theme .moon {
+  display: block;
+}
+#theme .moon,
+.light #theme .sun {
+  display: none;
+}
+.boot #theme {
+  display: none;
 }
 main {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 16px;
+  padding: 0 12px 20px;
+}
+main::before {
+  content: "Nyktara";
+  margin: 0 -12px 16px;
+  height: 48px;
+  line-height: 48px;
+  padding: 0 50px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--hdr-fg);
+  background: var(--hdr-grad);
+  border-bottom: 1px solid var(--hdr-bd);
+  order: -1;
 }
 h1 {
   order: 0;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
-  color: var(--fg);
-  margin: 0 0 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
+  color: var(--name);
+  margin: 0 0 12px;
+  padding: 0 2px;
 }
 form {
   display: flex;
   flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
 }
 label {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  margin-bottom: 5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
 }
 label b {
-  color: var(--link);
+  color: var(--err);
   font-weight: 700;
 }
 .field {
   width: 100%;
   height: 38px;
-  border: 1px solid var(--border-strong);
-  border-radius: 0;
+  border: 1px solid var(--input-bd);
+  border-radius: 6px;
   background: var(--input-bg);
   color: var(--fg);
-  padding: 0 10px;
+  padding: 0 9px;
   font-size: 14px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 .field:focus {
-  border-color: var(--accent);
+  border-color: var(--link);
 }
 .pw {
   position: relative;
   display: block;
 }
 .pw input {
-  padding-right: 42px;
+  padding-right: 40px;
 }
 #eye {
   position: absolute;
@@ -188,46 +282,55 @@ label b {
   width: 18px;
   height: 18px;
 }
+#eye path {
+  fill: var(--muted);
+}
+#eye circle {
+  fill: var(--input-bg);
+}
 #forgot {
   align-self: flex-start;
   color: var(--link);
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 0 4px;
   text-decoration: underline;
-  padding: 2px 0;
 }
 #btnAuthSubmit {
-  height: 38px;
-  border-radius: 2px;
-  border: 1px solid var(--hdr-bd);
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 14px;
+  height: 44px;
+  border: 1px solid var(--blue-bd);
+  border-radius: 7px;
+  background: var(--blue-grad);
+  color: var(--blue-fg);
+  font-size: 15px;
   font-weight: 700;
-  margin-top: 14px;
+  margin-top: 10px;
 }
 #btnAuthSubmit:active {
-  background: var(--accent-hover);
+  opacity: 0.9;
 }
 #msg {
   min-height: 18px;
   font-size: 12.5px;
+  font-weight: 700;
   text-align: center;
   color: var(--err);
-  padding-top: 6px;
+  padding-top: 8px;
 }
 #msg.ok {
-  color: var(--link);
+  color: var(--ok);
 }
 .or {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 11.5px;
+  font-weight: 700;
   color: var(--muted);
-  margin: 12px 0;
+  margin: 14px 0;
 }
-.or:before,
-.or:after {
+.or::before,
+.or::after {
   content: "";
   flex: 1;
   height: 1px;
@@ -240,12 +343,12 @@ label b {
 }
 .soc button {
   position: relative;
-  height: 40px;
+  height: 42px;
   border: 1px solid var(--btn-bd);
-  border-radius: 2px;
-  background: var(--btn-bg);
+  border-radius: 7px;
+  background: var(--btn-grad);
   color: var(--btn-fg);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
 }
 .soc button:active {
@@ -255,8 +358,60 @@ label b {
   position: absolute;
   left: 12px;
   top: 10px;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
+}
+#gbox {
+  display: flex;
+  justify-content: center;
+  min-height: 42px;
+  color-scheme: light;
+}
+#cont {
+  height: 48px;
+  border: 1px solid var(--blue-bd);
+  border-radius: 7px;
+  background: var(--blue-grad);
+  color: var(--blue-fg);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 0 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#cont small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  opacity: 0.9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.known .soc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.known #cont,
+.known #btnGoogleAuth {
+  grid-column: 1 / -1;
+}
+.known #btnGoogleAuth {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.known #btnGoogleAuth svg {
+  position: static;
+}
+.known .soc button:not(#cont) {
+  font-size: 13.5px;
+  width: 100%;
+  min-width: 0;
+}
+.known #gbox {
+  overflow: hidden;
 }
 .switch {
   text-align: center;
@@ -266,29 +421,30 @@ label b {
 }
 .switch button {
   color: var(--link);
-  text-decoration: underline;
   font-size: 13px;
-  margin-left: 4px;
+  font-weight: 700;
+  margin-left: 5px;
+  text-decoration: underline;
 }
 footer {
   margin-top: auto;
-  padding: 20px 8px 6px;
+  padding: 18px 8px 6px;
   text-align: center;
-  font-size: 12px;
+  font-size: 11.5px;
   line-height: 1.5;
   color: var(--muted);
 }
 footer button {
   color: var(--link);
+  font-size: 11.5px;
+  font-weight: 700;
   text-decoration: underline;
-  font-size: 12px;
 }
 .signup .soc {
   order: 1;
 }
 .signup .or {
   order: 2;
-  margin: 14px 0;
 }
 .signup form {
   order: 3;
@@ -312,9 +468,7 @@ footer button {
 .login .n,
 .signup .l,
 .signup:not(.step2) .p,
-.setup .nosetup {
-  display: none;
-}
+.setup .nosetup,
 .boot .wrap {
   display: none;
 }
@@ -327,7 +481,7 @@ footer button {
   height: 24px;
   border-radius: 50%;
   border: 3px solid var(--line);
-  border-top-color: var(--accent);
+  border-top-color: var(--link);
   animation: spin 0.8s linear infinite;
 }
 .boot #loader {
@@ -338,129 +492,27 @@ footer button {
     transform: rotate(360deg);
   }
 }
-.hdr-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.brand {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--hdr-fg);
-}
-#theme .sun,
-.light #theme .moon {
-  display: block;
-}
-#theme .moon,
-.light #theme .sun {
-  display: none;
-}
-.boot #theme {
-  display: none;
-}
-.light {
-  color-scheme: light;
-  --bg: #e5e5e5;
-  --card: #ffffff;
-  --line: #c8c8c8;
-  --border-strong: #949494;
-  --fg: #111111;
-  --muted: #5f5f5f;
-  --accent: #0c7cd5;
-  --accent-hover: #005fa8;
-  --hdr-bg: linear-gradient(#1792e8, #0066b8);
-  --hdr-fg: #ffffff;
-  --hdr-bd: #004c8a;
-  --btn-bg: #e8e8e8;
-  --btn-bd: #999999;
-  --btn-fg: #111111;
-  --btn-act: #cfcfcf;
-  --input-bg: #ffffff;
-  --link: #0055aa;
-  --err: #b81f1f;
-}
-.light h1 {
-  color: #0f3c6e;
-}
-.light #eye path {
-  fill: #333333;
-}
-.light #eye circle {
-  fill: #ffffff;
-}
-.light #theme {
-  background: #1175c7;
-  border-color: #004478;
-  color: #ffffff;
-}
-.light #back {
-  background: #1175c7;
-  border-color: #004478;
-  color: #ffffff;
-}
-#gbox {
-  display: flex;
-  justify-content: center;
-  min-height: 44px;
-  color-scheme: light;
-}
-#cont {
-  height: 44px;
-  border-radius: 2px;
-  border: 1px solid var(--hdr-bd);
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.25;
-  padding: 0 12px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#cont small {
-  display: block;
-  font-size: 11px;
-  font-weight: 400;
-  opacity: 0.85;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.known .soc {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-.known #cont {
-  grid-column: 1 / -1;
-}
-.known .soc button:not(#cont) {
-  font-size: 13px;
-  width: 100%;
-  min-width: 0;
-}
-.known #btnGoogleAuth {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-.known #btnGoogleAuth svg {
-  position: static;
-}
-.known #gbox {
-  overflow: hidden;
-}
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+@media (max-width: 440px) {
+  .wrap {
+    border-left: 0;
+    border-right: 0;
+  }
+  #back {
+    left: 8px;
+  }
+  #theme {
+    right: 8px;
+  }
 }
 </style>
 <script>
   try {
-    if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+    var t = localStorage.getItem("theme") || localStorage.getItem("yuki_app_theme");
+    if (t === "light") document.documentElement.classList.add("light");
+    else if (t === "dark") {
+      var prefs = JSON.parse(localStorage.getItem("yukiPrefs") || "{}");
+      if (prefs.amoled === 1) document.documentElement.classList.add("amoled");
+    }
   } catch (error) {
     console.warn(error);
   }
@@ -468,17 +520,12 @@ footer button {
 </head>
 <body>
 <div id="loader" role="status" aria-label="Loading"></div>
+<button type="button" id="theme" aria-label="Change theme">
+<svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+</button>
 <div class="wrap">
-<header>
-  <div class="hdr-left">
-    <button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-    <span class="brand">Nyktara</span>
-  </div>
-  <button type="button" id="theme" aria-label="Change theme">
-    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-  </button>
-</header>
+<button type="button" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
 <main class="signup">
   <h1 id="title">Get your free account</h1>
   <div class="soc nosetup">
@@ -503,9 +550,10 @@ footer button {
 </main>
 </div>
 <script>
-
   document.getElementById("theme").onclick = () => {
-    const light = document.documentElement.classList.toggle("light");
+    const root = document.documentElement;
+    const light = root.classList.toggle("light");
+    if (light) root.classList.remove("amoled");
     try {
       localStorage.setItem("theme", light ? "light" : "dark");
     } catch (error) {

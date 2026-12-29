@@ -116,7 +116,7 @@ try {
     var prefsKey = "yukiPrefs";
     var root = document.documentElement;
     var defaults = {
-      amoled: 1,
+      amoled: 0,
       fs: 1,
       accent: 0,
       rm: 0,
@@ -141,7 +141,6 @@ try {
     } catch (err) {
       console.warn(err);
     }
-    prefs.amoled = 1;
     prefs.ts = 0;
     prefs.cb = 1;
 
@@ -200,7 +199,6 @@ try {
     }
 
     function save() {
-      prefs.amoled = 1;
       prefs.ts = 0;
       prefs.cb = 1;
       try {
@@ -236,14 +234,8 @@ try {
       }
 
       var messages = document.getElementById("messagesContainer");
-      if (
-        name === "bub" &&
-        messages &&
-        messages.animate &&
-        !prefs.rm &&
-        !matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        save();
+      save();
+      if (name === "bub" && messages) {
         var nearBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 90;
         var boxTop = messages.getBoundingClientRect().top;
         var midY = boxTop + messages.clientHeight / 2;
@@ -260,66 +252,21 @@ try {
             }
           }
         }
-
-        function keepAnchor() {
-          var prevBehavior = messages.style.scrollBehavior;
-          messages.style.scrollBehavior = "auto";
-          if (nearBottom) {
-            messages.scrollTop = messages.scrollHeight;
-          } else if (anchor && anchor.isConnected) {
-            var nextTop = anchor.getBoundingClientRect().top - messages.getBoundingClientRect().top;
-            messages.scrollTop += nextTop - anchorOffset;
-          }
-          messages.style.scrollBehavior = prevBehavior;
-          window.__nySyncScrollState && window.__nySyncScrollState();
-        }
-
-        deferRootAttrs = true;
         apply();
-        deferRootAttrs = false;
-
-        if (messages.__bubAnim) {
-          messages.__bubAnim.cancel();
-          messages.__bubAnim = null;
+        window.__rg_bubbleGroupJs && window.__rg_bubbleGroupJs();
+        window.__rg_dcGroupJs && window.__rg_dcGroupJs();
+        window.__nyFit && window.__nyFit(true);
+        var prevBehavior = messages.style.scrollBehavior;
+        messages.style.scrollBehavior = "auto";
+        if (nearBottom) {
+          messages.scrollTop = messages.scrollHeight;
+        } else if (anchor && anchor.isConnected) {
+          var nextTop = anchor.getBoundingClientRect().top - messages.getBoundingClientRect().top;
+          messages.scrollTop += nextTop - anchorOffset;
         }
-        messages.style.willChange = "filter, opacity";
-
-        var fadeOut = messages.animate(
-          [{ filter: "blur(0px)", opacity: 1 }, { filter: "blur(5px)", opacity: 0 }],
-          { duration: 180, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }
-        );
-        messages.__bubAnim = fadeOut;
-
-        fadeOut.onfinish = function () {
-          apply();
-          window.__rg_bubbleGroupJs && window.__rg_bubbleGroupJs();
-          window.__rg_dcGroupJs && window.__rg_dcGroupJs();
-          window.__nyFit && window.__nyFit(true);
-          keepAnchor();
-          requestAnimationFrame(function () {
-            window.__nyFit && window.__nyFit(true);
-            keepAnchor();
-            requestAnimationFrame(function () {
-              keepAnchor();
-              var fadeIn = messages.animate(
-                [
-                  { filter: "blur(5px)", opacity: 0 },
-                  { filter: "blur(0px)", opacity: 1 },
-                ],
-                { duration: 280, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" }
-              );
-              messages.__bubAnim = fadeIn;
-              fadeOut.cancel();
-              fadeIn.onfinish = function () {
-                fadeIn.cancel();
-                messages.__bubAnim = null;
-                messages.style.willChange = "";
-              };
-            });
-          });
-        };
+        messages.style.scrollBehavior = prevBehavior;
+        window.__nySyncScrollState && window.__nySyncScrollState();
       } else {
-        save();
         apply();
       }
     });

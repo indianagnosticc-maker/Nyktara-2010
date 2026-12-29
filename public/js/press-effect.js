@@ -1,3 +1,1 @@
-(() => {
-  // Disabled rubber-band pull scaling for plain early-2010s scrolling on 60Hz phones.
-})();
+/* Early-2010s mode: rubber-band pull/scale overscroll animation disabled. */

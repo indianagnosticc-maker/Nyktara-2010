@@ -61,17 +61,6 @@
     var activeBtn = curTab() === "1" ? slideBtn : homeBtn;
     if (!activeBtn || !activeBtn.offsetWidth) return;
 
-    var x = activeBtn.offsetLeft + (activeBtn.offsetWidth - 20) / 2;
-    if (!indicatorPlaced) {
-      indicator.style.transition = "none";
-      indicator.style.transform = "translateX(" + x + "px)";
-      void indicator.offsetWidth;
-      indicator.style.transition = "";
-      indicatorPlaced = true;
-    } else {
-      indicator.style.transform = "translateX(" + x + "px)";
-    }
-
     indicator.classList.add("on");
     homeBtn.classList.toggle("hdr-sel", activeBtn === homeBtn);
     slideBtn.classList.toggle("hdr-sel", activeBtn === slideBtn);

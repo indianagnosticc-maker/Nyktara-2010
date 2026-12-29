@@ -1,13 +1,761 @@
+#settingsDrawer {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--app-bg);
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+#settingsDrawer.active {
+  display: flex;
+}
+
+#settingsDrawer.chat-context {
+  inset: auto 8px auto auto;
+  top: 50px;
+  width: min(272px, calc(100% - 16px));
+  height: auto;
+  max-height: calc(100% - 62px);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+}
+
+#settingsDrawer > .drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: 48px;
+  padding: 0 8px;
+  gap: 8px;
+  background: var(--hdr-grad);
+  color: var(--hdr-fg);
+  border-bottom: 1px solid var(--hdr-border);
+}
+
+#settingsDrawer.chat-context > .drawer-header {
+  height: 34px;
+  background: var(--subbar-grad);
+  border-bottom-color: var(--subbar-border);
+}
+
+#settingsDrawer .drawer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#settingsDrawer #drawerTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--hdr-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#settingsDrawer.chat-context #drawerTitle {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--subbar-fg);
+}
+
+#settingsDrawer #btnDrawerBack,
+#settingsDrawer #btnDrawerClose {
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--hdr-btn-border);
+  border-radius: var(--radius-btn);
+  background: var(--hdr-btn-grad);
+  color: var(--hdr-fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+#settingsDrawer.chat-context #btnDrawerClose {
+  width: 26px;
+  height: 24px;
+}
+
+#settingsDrawer #btnDrawerBack:active,
+#settingsDrawer #btnDrawerClose:active {
+  background: var(--hdr-btn-bg-active);
+}
+
+#settingsDrawer #btnDrawerBack svg,
+#settingsDrawer #btnDrawerClose svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+  fill: none;
+  stroke: currentColor;
+}
+
+#settingsDrawer #btnProfileSaveAll,
+#drawerMainView.hidden,
+#drawerProfileView,
+#drawerBlockView,
+#settingsDrawer:has(#drawerProfileView.active) #btnDrawerClose,
+#settingsDrawer:has(#drawerBlockView.active) #btnDrawerClose {
+  display: none;
+}
+
+#settingsDrawer.dp-ctx #btnDrawerBack {
+  display: none;
+}
+
+#settingsDrawer.dp-ctx #btnDrawerClose {
+  order: -1;
+}
+
+#settingsDrawer > .drawer-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0;
+  background: var(--app-bg);
+}
+
+#settingsDrawer.chat-context > .drawer-body {
+  background: var(--card-bg);
+}
+
+#drawerMainView,
+#drawerBlockView {
+  padding: 0 0 20px;
+}
+
+#drawerMainView[data-page=more] > :not(#homePrefsCard) {
+  display: none;
+}
+
+#settingsDrawer.chat-context #drawerMainView > :not(#chatContextActions) {
+  display: none;
+}
+
+#settingsDrawer.chat-context #chatContextActions {
+  display: block;
+}
+
+#settingsDrawer.menu-context #chatContextActions {
+  display: none;
+}
+
+#settingsDrawer .settings-sec-label {
+  display: block;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--subbar-fg);
+  background: var(--subbar-grad);
+  border-top: 1px solid var(--subbar-border);
+  border-bottom: 1px solid var(--subbar-border);
+}
+
+#settingsDrawer.chat-context .settings-sec-label {
+  display: none;
+}
+
+#settingsDrawer .settings-card {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: var(--card-bg);
+  border: 0;
+}
+
+#settingsDrawer.chat-context #chatContextActions > .settings-card + .settings-card {
+  border-top: 2px solid var(--border-strong);
+}
+
+#settingsDrawer .settings-row {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding: 7px 10px;
+  gap: 11px;
+  background: var(--card-bg);
+  border: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+}
+
+#settingsDrawer.chat-context .settings-row {
+  min-height: 44px;
+  padding: 6px 10px;
+  gap: 10px;
+}
+
+#settingsDrawer .settings-row:active {
+  background: var(--row-active);
+}
+
+#settingsDrawer .settings-profile-row {
+  min-height: 66px;
+  padding: 9px 10px;
+  gap: 12px;
+}
+
+#settingsDrawer #menuProfileAvatar {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  font-size: 18px;
+}
+
+#settingsDrawer .settings-icon {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-tile);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#settingsDrawer .settings-icon svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+#settingsDrawer .settings-icon.ic-blue {
+  background-image: linear-gradient(#2a93e8, #0b63b8);
+}
+
+#settingsDrawer .settings-icon.ic-orange {
+  background-image: linear-gradient(#fc9d26, #e06d00);
+}
+
+#settingsDrawer .settings-icon.ic-purple {
+  background-image: linear-gradient(#a45ad6, #7326a8);
+}
+
+#settingsDrawer .settings-icon.ic-teal {
+  background-image: linear-gradient(#1cc4b2, #007d73);
+}
+
+#settingsDrawer .settings-icon.ic-red {
+  background-image: linear-gradient(#e84646, #b81a1a);
+}
+
+#settingsDrawer .settings-icon.ic-green {
+  background-image: linear-gradient(#4ec742, #238c1f);
+}
+
+#settingsDrawer .settings-icon.ic-navy {
+  background-image: linear-gradient(#2c6cb0, #123e73);
+}
+
+#settingsDrawer .settings-icon.ic-dark {
+  background-image: linear-gradient(#144278, #061c3d);
+}
+
+#settingsDrawer .settings-icon.ic-grey {
+  background-image: linear-gradient(#8b9299, #575d63);
+}
+
+#settingsDrawer .settings-icon.danger {
+  background-image: linear-gradient(#e84646, #b81a1a);
+  color: #ffffff;
+}
+
+#settingsDrawer #rowPrefAccent .settings-icon,
+#settingsDrawer #rowPrefTextSize .settings-icon,
+#settingsDrawer #rowPrefNotif .settings-icon,
+#settingsDrawer #rowPrefHaptics .settings-icon,
+#settingsDrawer #rowPrefBubbles .settings-icon,
+#settingsDrawer #rowChatBubbles .settings-icon,
+#settingsDrawer #rowChatAvatars .settings-icon,
+#settingsDrawer #rowOpenBlockList .settings-icon,
+#settingsDrawer #btnContextBlock .settings-icon,
+#settingsDrawer #rowPrefReset .settings-icon {
+  border: 0;
+  background-color: transparent;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#settingsDrawer #rowPrefAccent .settings-icon svg,
+#settingsDrawer #rowPrefTextSize .settings-icon svg,
+#settingsDrawer #rowPrefNotif .settings-icon svg,
+#settingsDrawer #rowPrefHaptics .settings-icon svg,
+#settingsDrawer #rowPrefBubbles .settings-icon svg,
+#settingsDrawer #rowChatBubbles .settings-icon svg,
+#settingsDrawer #rowChatAvatars .settings-icon svg,
+#settingsDrawer #rowOpenBlockList .settings-icon svg,
+#settingsDrawer #btnContextBlock .settings-icon svg,
+#settingsDrawer #rowPrefReset .settings-icon svg {
+  display: none;
+}
+
+#settingsDrawer #rowPrefAccent .settings-icon {
+  background-image: url("data:image/webp;base64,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");
+}
+
+#settingsDrawer #rowPrefTextSize .settings-icon {
+  background-image: url("data:image/webp;base64,UklGRvYEAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSJUAAAABcB3btpOcYcBsUzRg1mIoB76hh1eU6b47xxze8duJCLVt2zAuQMaMUU4AgBzAcpvYy6d1HztoWiZ32wxeZBbIaIkdyTB7nHsVacbkNiOrXo4cJfdOiX3PEnk2DS4q6R6mGWoaZTbWyLuoVOzylQlLmq121Iq7rVrb/6/S3+16btBzi56b9Nym50Y5t4q5+Te4Xf43AABWUDggOgQAADAWAJ0BKkAAQAA+PRqLRCIhoRUMzRggA8S2AE6cgBzUWuZQOh85e8AZSP0Ffnukj4lvTV8wH6gfsV2APQA/YDrAPQA/aT0xv2H+CX9mf2K+Ar9aP/qoL8wByAaQKaB5APqn2CukoXdkaiWTlXJhn6W75Zyx8W3AVRlTlpX/Cwf9Eu/m3YN2881TJOvny1iEyR+NuvHKeio8wIKo7+dm3pFQXQ1qWBpqBBZa5moznA2p3+0aKhYtZnw5gAD+84aPJqb+UM/MMbtPR3gV5pce+C/MRhEBp+k0vWv8PjtS+/5PriT1UB/AsAUADYme+f/Nz/IBvANeLb0MK4MGpQ2AzVT4X27DbOWVnSb66R1gbF5kew92t1j+cFBSmdWyM/MEz+0wLxnxulGWWVWJujwKug0pIfrLL0KW8zTuthEMaijQYspR8cuU/t1/my36Z7KmKkowSibkSoRto3Tt792nzwPfys2+zeveP5eqG+gZKOBcQJbQ+TkLQV+GncBST0J3E93wpxauoqTDeHuoziY5uqI4aoTtIEkROOTrrweZ2+kN/PPrzmpcc6LhvvzY679t1vyR0UKLDwzHXqHH3TGyVuB7VAOd/qj/J1yxBlGGejMYpPIiuSBGCdWAtzQd/hJ7wnq45Qe59UpvaRiMBzwONX+r7qJP2t778nTaCMh+YtMN/l5+CUsKsgJJoNOA55dAZjs+vIxtx+M88gQuzBTimPwy5G2LfQTr8eh065FPL2HR/d42n3/ziqVVP/cB3DOE0gCL+mQ2hE+/BgcsjJLJIIZDtf6Y++ck8VfeamZcrpUpxW/AUVrk//dj+X0THvxnuJwjnroVIgFi3zP7Mf09oKLTB3nv9VsrIBKC1+KzQK0kjleVUuglawwEBkB+Y0bk9Dchbha/h4Z5B33OGw+iKNA9fO7IVQOyVa/P+BfniE33G7Qq+Dnzh740sHaPf/6dBNB4h9nhpIsZqVenIdZ6zCi3/6VQMEFxqdfe7i13EeM7zStKk3UJta981oPndvdctOhopqT+QFwvv2foq0/suVA6qSx/lUX4A/7xQ/QyRJ11NQctidrdkL8+7EsniqaFmg8VinZUc63Iv4hM5MtJHJLX9/O6O8Jo+Lf+R5OWIEnyF5ZaQu5OH5j+tsy3CHN9RHulfazDlej3KscPF87I7/ZWqNQKm04aJXTx8PNfEwcwBV3PoqX2O4Oc6Zf2RFuXCY2yzxL+PdqPoIYA2jkYLCCZWnqTum2MD6ic9sG/FF0q3m9mBIZsv0JD9bCQ+4YRmgOHQ7yFaBsyOP04DYrghXAFmf4C6qB2G40VOZMjzJaxfJFFoxsHcFTyJ2O44zaTW2a7QhD/PjIqTFc/9AorP1XCO8FEyO4vJ4sRKjjnc2XpmopI7zgTGMpeqDujqqkC21LNIrh5BSv5OCEzaD83OIeBLxsbXijn2AAA");
+}
+
+#settingsDrawer #rowPrefNotif .settings-icon {
+  background-image: url("data:image/webp;base64,UklGRt4EAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSJUAAAABcB3btpOcYcBsUzRg1mIoB76hh1eU6b47xxze8duJCLVt2zAuQMaMUU4AgBzAcpvYy6d1HztoWiZ32wxeZBbIaIkdyTB7nHsVacbkNiOrXo4cJfdOiX3PEnk2DS4q6R6mGWoaZTbWyLuoVOzylQlLmq121Iq7rVrb/6/S3+16btBzi56b9Nym50Y5t4q5+Te4Xf43AABWUDggIgQAAPAWAJ0BKkAAQAA+PRqLQ6IhoRQMBqggA8S1AFLvsd6r3b8gPZor79x8We8A7M79l9mfaU+2b3AP0r/Tbrb+YD9PN8A/ov9y6wD9lfYA8r/9uvg2/cX9l/gD/jP92/9p+HupMrSGS+Ov6c4AHkVnfYU0C4yzPMklFPuQlsOCN1jBAACbMY2E+ATDIX5AVZN9XN9dd9fq9k9KAwoTyJlOHubMg46rn2ORmM1EMHXVxXVp8UF9+1ZX73epVX3RaMyIAAD+9haQMBx8wFjlSB002EAA3DIHzHjrI1Ks/wnwNl//JJMB8SkcfnY3mu352N/99LnsgRT6UO7GO+BO+uiyLP9h219WZybXgdcDjD3kGMN0Lp1wreV3AdaN+zGEQflKQDV3yzqne++GTcJNjJsfnHZpRtT6WxbUaQsxE6ZZULQaLjBFDv6Bb7DrUxIgnYJiNu+Xp/ZOID2z4shKbVd7T6fCiphFOiATKVdaJ4tjI0EyU3XhAy9unE0kO92dmo3SVt1ANZ8HMdUBDnh5BWBApnHb+nAagS+cmzkoC/+KPBC7Alq9SofCeKvdq5gkQMk6O3w42E1Tm/vzbgYqfpmiwpkz1E6aYMVMnf7Nn9duV3XEFhgq9e6TS84Xgd7oGdqBt6PRuHxZypL9wk0uHJgQFPpufeDmHmDQUDFtEXGBggSWP0jY1ugEo0bQ5Cz00sXAxuWHneqyYOHE1vESONQWHHmh/UD3YLzq7PdyMooE9TmJklbN8PqqlPW5qY8jyGgF79b3GZhvJrbujEcaKitHl6JGgPrzRfJCAS9cqvFrA8D5zRyPZKQTr/vK7+FXPWfJcuszw4BwBg1F4DUB1MzfiyIbLr8GXFu5j8ZsFbJqzB+MHMKjErR8Q0VZPWOTMHFQiL12XO11R4SUCwOZ0GevesMmQLcy0Q19puPbVlnRQKNpVTry3WnpOjQKNrqB9rSvzS2cVzHmUXE1RjD6FdhJJcAjD3/NzmjEaUcGQcpmsrNZ856/bFwMACg//6ABZiBrHth6hQAXb9jElk/+ZvcOOAXpqBgti/Y79WyWwnJl36sQ9DUhqyKVqGLcFFiEc7xsDKf6S+wzddAhQb9tj7o7/qPFYlUw/2D1+Lf4+OZ/9FfIscatoT/+q0UMZ6eIuBoZSIvszR+wYX4f6iFD1mkhp4OejVWWV58Lu0fEqMugn54+UqGrV9yxveGcbcXxyM0v5IH0R2U/wDAMWT/Mb2HpOmUG7Jtbv+Td9Ni8zanU08r7xW2n5i/3H8U/z7YHpKEolLoaQI9iwPOlm/2ddfrvvhYlM84UFF+3H35AqGOPRnovn3y6BCeT/2loLzDL03FAfB/pSMfB0G7csKl/dCdI4OUEnsVWX9kKJf9+pz3xuEufiAP44FV6j4KvFN/PvRsC4QAA");
+}
+
+#settingsDrawer #rowPrefHaptics .settings-icon {
+  background-image: url("data:image/webp;base64,UklGRvgEAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSJUAAAABcB3btpOcYcBsUzRg1mIoB76hh1eU6b47xxze8duJCLVt2zAuQMaMUU4AgBzAcpvYy6d1HztoWiZ32wxeZBbIaIkdyTB7nHsVacbkNiOrXo4cJfdOiX3PEnk2DS4q6R6mGWoaZTbWyLuoVOzylQlLmq121Iq7rVrb/6/S3+16btBzi56b9Nym50Y5t4q5+Te4Xf43AABWUDggPAQAANAXAJ0BKkAAQAA+NRaHQyIhDn52ABABolsALZNgdeeJ35L8leb+3j75/jhmUfLH+q6QG2Y8wH7Dekb6gPQN/on+A6yX0AP2H9Mb9t/g6/bj0fcGEMXfXszFkgXzDRKv8VqKP916e+fz6Z9gn+Vfz3/odeb0Jf2VTHthW3uZkV+KCy3GHNX4yGea1rTCvgQoTKVtk71wWHVjHbEEqntiGD+0yxx0/JssPb7mU3LSQmtKLPE/uSq1ux2d12gaCduA+SYcPWmJdMAA/vK0wX85QRucTaugj3e/Fsdn3UxW+f6m3qm3zD/JV+Smwv/Xtpn6glVMRz7T8+0/PZvxLKC+D4p/9USOr+xflXYlBFQcMBp9qSmmWiYltIc3UsLXorI/IF7uS4bv/+BvtTxYzgIwK0PT79v+8dot3q5tCLH12TjlBzTlaOmgPLyAJTTO5n3yUmo35hWzvzgiqH5Zh37WFGUd1RYO42oZQpiaLIb84iSKGFq0Wa56LMHOhNeQuiVrDF2S8KMovU9+bwjZ2YXx4Q1iLg7+p95/4B98Fi2K/lMYqnducZHXmcXIq6LMnkTnLCkk+lnf878V0D4sXNgWrH81Cmy9kvOSOHHmX5Hx7dFmcvIs4nJ4Mr4r583kel/yTUrdcUmCOATvZi/VIwhaGaPZugHHxgCs0eai12wLj6TehO2DROQRrkdz40j5ZKoxDCyHp3hDVxNzQGVsIJ3VVxGfDYhybaf2efEQssX2UMW/6F65NugTtIny9crFDwLTY1WtX/PUr+KvfiiFmlZN6zvbsR5H5ihrMndT/1dIRvgSXeEX8hQwTZ9zDXSWvx4F0phZsI3lGB276GMG3kmOL3r1mmpYiGFE1aWKkvIUVxfQR/1dJm247nFt9KGpIkHzgBS2D9s93Fs4OVZgEAe0BH8/zEQZRiN8G4pr8RHEeDRBVkHBAh66KXW1x2K2wf3E0ItFx+RQ+XbKawnwKHVHu3BdnL7wCvVxrFFtkUMwE1yto3icK1UB/JnGBZItKIljQIKTxZvXYpphFekCcZr6Rhw/WVK+/7QGiwplU9wpsdO+SeoqPyusTt1SNY9USN7QAJwZctH+1H9rlXI2cQwLZaQNlGfeVuGCxg9WC17TetoOC1eZ/E/3dISZ4GQIdDBdAKBH/iJXQMy0fNG992fy2UVuSjF6Up9C39jESqZjIQE9fSbFt9OoyklV7z7XC4sB5+A9PH8S6WXaXetQflPecPYykhQGtL7GRX5/F/mFySi3tf5Ad/GyKqPx+9gvMrTm7jfqdL+0UmsmBMbfYJ46KDvhmFyMg1r9zgNOqBb11ErvoNsPi+icvGQ79HyDqT0a81QyvdXyyKxdQhoWvhVXYj232tcKanKq81BgZz+/HN9Vxo1vXXggHsWRIU6x0bbLkdfqkbnqGXU/DOu1bY8KXEfq/B/88e7jGi76wAA=");
+}
+
+#settingsDrawer #rowPrefBubbles .settings-icon,
+#settingsDrawer #rowChatBubbles .settings-icon {
+  background-image: url("data:image/webp;base64,UklGRg4EAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSJUAAAABcB3btpOcYcBsUzRg1mIoB76hh1eU6b47xxze8duJCLVt2zAuQMaMUU4AgBzAcpvYy6d1HztoWiZ32wxeZBbIaIkdyTB7nHsVacbkNiOrXo4cJfdOiX3PEnk2DS4q6R6mGWoaZTbWyLuoVOzylQlLmq121Iq7rVrb/6/S3+16btBzi56b9Nym50Y5t4q5+Te4Xf43AABWUDggUgMAALARAJ0BKkAAQAA+PRyKQ6IhoRQMBqggA8SxgF/KyDID7AN0AuVXrAPQA6R6WoZBD+0KoEWHoGZ9/qL2Cv1h60n65ex2e/fc2xPw+vNi8TMKUROohqF82mPLxLDK8aaJ1vtZeFpKwkZN0ThCLiFlbwCureCuaJhpdwfhdFMqoPYsm814bD/QNf/sT4BtmBZO28UOuioFAAD+095DIDCAWzhipVCgYzeUM4dQYqEzImM8Ta+eQZYyXsnel1pEG33cU5jK8YgOLFisnn8shPteUSQ/d3BHfAu18WaoMIk5Jhul9vxmPLqPHjlCIIEUTB/GxZDu/KTrUpao/s/wFrEQvRbC8ajvqO3kGgsnf5qNniHCv4+FyiB/mtlmbe2lTWXYjFvKvuTy/tIOddWZG7z+pxacv/9d/JsRpCjK3hfqdWeei26r7GN6oqL5zmwwk9Yy3Z++gOH5f1Hqti2eF/HXwSX7X49+1Nty00NH/8KF96CSxeUSJj0PWVlPYqnKFtd4z+70qlfG82z1I+L20xY/kfdi3nsauq8yV+5H3Z7O+BzoSnPnWGF7qcSYuI+/51P9w/kpKSmnW/1GDhdlZ97w+9uHum2nGQjn7awgQrDGdraeGUP/V6nq/mLzEYabPvPINdxA9H8SGr43BGiRE5kYzI6+FCiGY5TkEDxk3bB+ieGkBj1tVfPagNOkN7mtabU+MLyqlMCrBKKg4L5nW/5MV9euGmnaaaspCgzrUsUnDMV179NlENgVNmKa0ym9KDjHVEElC4Ziye7Fx05A1pGqXT/fhNSzYWaLCV/kubtdAcWKAo4TE4Zs3evmbo/Q2PIv3aabx2sTLH4kevVOkfbHiy5scZnMv6sqRN/P+pxZhxJFJrMMKzUjnNqPt5p4f2jaHlPHPWuaM7TM+IQqrn/QLoSkkfhu7pS+jbZfmIQYL9PcBUZ3iJOOonxlqn0RkyCbz3KpzN4Pvtx4e7AJW2hqvqf8gYIkA8u3YiyNQtlw2z67dI31m+cfnyF6vhYhzeR8XEf+Xp8vcM+/6AYa2GYfnxqnDEYBkdXajhNu9WgQOkSFUTe2l9ci4vgzla1LeoAYhgRWVyMcoyLJ6lsh1vSdh1F+w0JpAGKoTWNeiubxgkgoAAA=");
+}
+
+#settingsDrawer #rowChatAvatars .settings-icon {
+  background-image: url("data:image/webp;base64,UklGRtYEAABXRUJQVlA4WAoAAAAQAAAAPwAAPwAAQUxQSJUAAAABcB3btpOcYcBsUzRg1mIoB76hh1eU6b47xxze8duJCLVt2zAuQMaMUU4AgBzAcpvYy6d1HztoWiZ32wxeZBbIaIkdyTB7nHsVacbkNiOrXo4cJfdOiX3PEnk2DS4q6R6mGWoaZTbWyLuoVOzylQlLmq121Iq7rVrb/6/S3+16btBzi56b9Nym50Y5t4q5+Te4Xf43AABWUDggGgQAAFAWAJ0BKkAAQAA+PR6MRKIhoREFECADxLYAW/W2n8PVfyQ5uTmeOU9O5c5zfiIdObzE/xH/Aftv7O/6ze530AP276yD0AP2A9N72Sv3U/ZX2b//+8MbU4zHvpA9sX1R7A36tf7nsIegB+sAx6wkGNDOhtffOPWuRU0C4F9VaN8RAhEzt2T3dv2Bb5B2p7eCZ1Te17T42So8001j44EazGY9YUhv8LmLsVr7cAnt49OH5rLPZkn6FCu7sAAA/e9JcPO2lOUw9nn2KED427p6SfpmrCpLBbbpRqh6x+rK+FnbsMSxdnv8SP2v/vx6//xEtK3M3J1vpdb//osubzf8/V+of/SJP8Pv8lZkvmJdirHbNG1AnAGhgBDrq0cjEkjeo7XO46YtJX8vH7XpJshRv9WbQ5PbM3i5Bec1e8u6At6nVDDO5irB1CmZq87myNz+M9+c67lhfAa0IbKvMh1HP2CY9tlA/L3rtKYwIw87KOW4RP/kzG42H+k3rhcJj0D+2CqqZAmuJ8TjVi2lkTrblfyqHPNjdOh1UhpUwJBuJqVlTkzTEcoDoY335gituJ4pGgi2tNijtsPO/aJT/rgvmBIQ9UBLk6fcR40r//4Xrj4FB0qzpMU/WjS1PgiXnuMkp7wT2evC5WYqPsAf//ivbKae998gPm9eI7fhSU+X516pBnp50MOcPqYxxVH6U448Uy7EzsYcZ0xW4JziCYMm8QXDVjN3rLpCrwACV26lKZuF2V+PvbavLw4rjZC39l5H8AWQwUf2F1i7n0j8x4JXxn+7PZOdyQ7vUfdzm8C8UMAfC9nnyFXT/8U5qNbun/FNsfoUN15b/VABbzXN+fSZu6wYMqxp/8Nf3/3eoINn8/+U87kH+1BsM4j6YPdUzEv/4Mq3+fo7hBdqLQAY1xB6HMwn0cnQDjWr6EtvwzpopPE2xC0qf+zq/E34mPYLTUTtT0ZJNL7lEwK8/tBCmUs9uuGj/bqCZJMHwz65dK4vFWIJOxXD6PKxO2H6evTVkJyzquh88h26uxtkN76lagZ/qFMtac4f0oEypjPrK6CjxwfeoyetKsuRp+GpsWKwRlBJ9u4b1FEue/bEIkYW8OKlyQ/mbR//gJYsGwiHGWb/9qI/Op20STQbs2fDN+b6of/x2u/fe4wD9xXqrLBSHDCYHp/RK0urECLlr42Y+6UaBtpI3DFcMwCMCNH/96NxL+92PlMUv33ILCoVygezSorG7nTZgOxdOYI0XfgHdid/ovu+3CspDydPtxw3VaYs/zUFB321lKLHlnSn4/uhb+5QAiSAFqezs0yrFhOfAnNFfUBsAJJpQgu/Ax2uKThR9Hobo9vyNj788IWvpe28EfE4o4B36Qdei/uCQ+Z87XO0LfT+Bsr5pNQusUcAAA==");
+}
+
+#settingsDrawer #rowOpenBlockList .settings-icon,
+#settingsDrawer #btnContextBlock .settings-icon {
+  background-image: url("data:image/webp;base64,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");
+}
+
+#settingsDrawer #rowPrefReset .settings-icon {
+  background-image: url("data:image/webp;base64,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");
+}
+
+#settingsDrawer .theme-ico .ico-moon {
+  display: none;
+}
+
+:root[data-theme=dark] #settingsDrawer .theme-ico .ico-sun {
+  display: none;
+}
+
+:root[data-theme=dark] #settingsDrawer .theme-ico .ico-moon {
+  display: block;
+}
+
+#settingsDrawer .settings-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#settingsDrawer .settings-main-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-main);
+}
+
+#settingsDrawer .settings-profile-row .settings-main-title {
+  font-size: 15.5px;
+  color: var(--text-name);
+}
+
+#settingsDrawer .settings-sub-title {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-muted);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#settingsDrawer .amoled-hint {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--text-muted);
+}
+
+:root[data-theme=dark] #settingsDrawer .amoled-hint {
+  display: none;
+}
+
+:root:not([data-theme=dark]) #rowPrefAmoled {
+  opacity: 0.55;
+}
+
+#settingsDrawer .settings-chevron {
+  display: block;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 2.2;
+}
+
+#settingsDrawer .pm-value {
+  flex: none;
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--primary-blue);
+  padding: 2px 7px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
+}
+
+#settingsDrawer .toggle-switch {
+  box-sizing: border-box;
+  flex: none;
+  position: relative;
+  width: 50px;
+  height: 26px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--sw-off-border);
+  background: var(--sw-off-bg);
+}
+
+#settingsDrawer .toggle-switch::before {
+  content: "OFF";
+  position: absolute;
+  top: 0;
+  right: 4px;
+  line-height: 24px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+#settingsDrawer .toggle-switch.on {
+  background: var(--sw-on-bg);
+  border-color: var(--sw-on-border);
+}
+
+#settingsDrawer .toggle-switch.on::before {
+  content: "ON";
+  right: auto;
+  left: 5px;
+  color: #ffffff;
+}
+
+#settingsDrawer .toggle-switch::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 21px;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: var(--radius-sm);
+  background: var(--sw-knob);
+  border: 1px solid var(--sw-knob-border);
+}
+
+#settingsDrawer .toggle-switch.on::after {
+  left: 26px;
+  border-color: var(--sw-on-border);
+}
+
+:root:not([data-p-bub="1"]) #settingsDrawer #rowChatCompact {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+#settingsDrawer #drawerProfileView.active {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0 24px;
+  background: var(--app-bg);
+}
+
+#settingsDrawer .ep-avatar-wrap {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 14px;
+  align-self: center;
+}
+
+#settingsDrawer #subviewProfileAvatar {
+  width: 88px;
+  height: 88px;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--av-border);
+  border-radius: var(--radius-av-lg);
+  background: var(--av-frame);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+#settingsDrawer #btnTriggerPhotoUpload.ep-cam {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-grad);
+  color: var(--btn-fg);
+}
+
+#settingsDrawer #btnTriggerPhotoUpload.ep-cam svg {
+  width: 15px;
+  height: 15px;
+}
+
+#settingsDrawer .ep-card {
+  background: var(--card-bg);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+#settingsDrawer .ep-row {
+  display: grid;
+  grid-template-columns: 20px 88px minmax(0, 1fr) 14px;
+  column-gap: 8px;
+  align-items: center;
+  min-height: 46px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+}
+
+#settingsDrawer .ep-row:last-child {
+  border-bottom: 0;
+}
+
+#settingsDrawer .ep-ic {
+  display: grid;
+  place-items: center;
+  color: var(--icon-fg);
+}
+
+#settingsDrawer .ep-ic svg,
+#settingsDrawer .ep-chev svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.8;
+  fill: none;
+  stroke: currentColor;
+}
+
+#settingsDrawer .ep-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+#settingsDrawer .ep-chev {
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+#settingsDrawer #drawerProfileView .ep-input {
+  min-width: 0;
+  width: 100%;
+  height: 30px;
+  line-height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-md);
+  background: var(--input-bg);
+  color: var(--text-main);
+  -webkit-text-fill-color: var(--text-main);
+  outline: 0;
+  font: inherit;
+  font-size: 13.5px;
+}
+
+#settingsDrawer #drawerProfileView .ep-input[readonly] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-muted);
+  -webkit-text-fill-color: var(--text-muted);
+}
+
+#settingsDrawer #drawerProfileView .ep-input:focus:not([readonly]) {
+  border-color: var(--border-focus);
+}
+
+#settingsDrawer #drawerProfileView .ep-input:-webkit-autofill,
+#settingsDrawer #drawerProfileView .ep-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset;
+  -webkit-text-fill-color: var(--text-main);
+  caret-color: var(--text-main);
+}
+
+#settingsDrawer .ep-tip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 0;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+#settingsDrawer .ep-tip svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--text-muted);
+}
+
+#settingsDrawer .ep-bottom {
+  padding: 14px 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#settingsDrawer .ep-save {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--hdr-border);
+  border-radius: var(--radius-btn);
+  background: var(--primary-grad);
+  color: var(--on-primary);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#settingsDrawer .ep-save:active {
+  background: var(--primary-blue-hover);
+}
+
+#settingsDrawer .ep-actions {
+  display: flex;
+  gap: 8px;
+}
+
+#settingsDrawer .ep-actions button {
+  flex: 1 1 0;
+  height: 36px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--btn-border);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+#settingsDrawer .ep-actions .ep-logout {
+  background: var(--btn-grad);
+  color: var(--btn-fg);
+}
+
+#settingsDrawer .ep-actions .ep-del {
+  background: var(--danger-grad);
+  border-color: var(--danger-border);
+  color: #ffffff;
+}
+
+#drawerBlockView.active {
+  display: block;
+}
+
+#settingsDrawer #blockedUsersContainer .settings-row {
+  min-height: 50px;
+  justify-content: space-between;
+  padding: 7px 10px;
+}
+
+#settingsDrawer #blockedUsersContainer b {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-name);
+}
+
+#settingsDrawer #blockedUsersContainer .settings-row span {
+  color: var(--text-muted);
+}
+
+#settingsDrawer #blockedUsersContainer .profile-pill-btn {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-btn);
+  background: var(--btn-grad);
+  color: var(--btn-fg);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .user-sheet-modal {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   background: var(--card-bg);
-  border-radius: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  overflow: hidden;
   border-top: 2px solid var(--border-strong);
   z-index: 80;
-  padding: 14px 14px 24px;
+  padding: 14px;
   max-height: 85%;
   overflow-y: auto;
   display: none;
@@ -27,7 +775,7 @@
 
 .profile-input {
   height: 36px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
   font-size: 13.5px;
   font-weight: 400;
   background: var(--input-bg);
@@ -46,12 +794,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
+  height: 36px;
   padding: 0 14px;
   border-radius: var(--radius-btn);
   font-size: 13px;
   font-weight: 700;
-  background: var(--primary-blue);
+  background: var(--primary-grad);
   border: 1px solid var(--hdr-border);
   color: var(--on-primary);
   cursor: pointer;
@@ -62,7 +810,7 @@
 }
 
 .profile-pill-btn.outline {
-  background: var(--btn-bg);
+  background: var(--btn-grad);
   color: var(--btn-fg);
   border: 1px solid var(--btn-border);
 }
@@ -72,8 +820,8 @@
 }
 
 .profile-pill-btn.danger {
-  background: #b81f1f;
-  border-color: #7a1212;
+  background: var(--danger-grad);
+  border-color: var(--danger-border);
   color: #ffffff;
   height: 38px;
 }
@@ -92,7 +840,7 @@
   width: 100%;
   padding: 7px 8px;
   text-align: left;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   border-bottom: 1px solid var(--border-subtle);
   background: var(--card-bg);
 }
@@ -126,7 +874,7 @@
 .fwd-check {
   width: 18px;
   height: 18px;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--input-bg);
   display: grid;
@@ -135,7 +883,7 @@
 }
 
 .fwd-item.sel .fwd-check {
-  background: var(--primary-blue);
+  background: var(--primary-grad);
   border-color: var(--hdr-border);
 }
 
@@ -158,7 +906,7 @@
   width: calc(100% - 32px);
   max-width: 340px;
   max-height: 86dvh;
-  padding: 16px;
+  padding: 14px;
   border: 2px solid var(--border-strong);
   border-radius: var(--acct-card-radius);
   transform: translate(-50%, -50%);
@@ -169,28 +917,22 @@
   display: block;
 }
 
-#deleteAccountModal .del-actions .profile-pill-btn {
-  height: var(--acct-btn-h);
-  border-radius: var(--acct-btn-radius);
-  font-size: var(--acct-btn-fs);
-}
-
 #deleteAccountModal .acct-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 10px;
-  color: var(--danger-text);
+  margin: -14px -14px 10px;
+  padding: 8px 12px;
+  background: var(--danger-grad);
+  color: #ffffff;
+  border-bottom: 1px solid var(--danger-border);
 }
 
 #deleteAccountModal .del-title {
   margin: 0;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
 }
 
 #deleteAccountModal .profile-form-group {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
 }
 
 #deleteAccountError:empty {
@@ -199,436 +941,7 @@
 
 #deleteAccountModal .profile-input {
   height: 36px;
-  border: 1px solid var(--input-border);
-  background: var(--input-bg);
-  border-radius: 0;
   font-size: var(--acct-btn-fs);
-}
-
-#settingsDrawer {
-  position: absolute;
-  top: 50px;
-  right: 8px;
-  bottom: auto;
-  left: auto;
-  max-width: calc(100% - 16px);
-  height: auto;
-  max-height: calc(100% - 66px);
-  box-sizing: border-box;
-  display: none;
-  flex-direction: column;
-  z-index: 70;
-  color: var(--pm-fg);
-  background: var(--card-bg);
-  border: 1px solid var(--border-strong);
-  border-radius: 0;
-  overflow: hidden;
-  font-family: inherit;
-  --pm-fg: var(--text-main);
-  --pm-sub: var(--text-muted);
-  --pm-press: var(--row-active);
-}
-
-#settingsDrawer.active {
-  display: flex;
-}
-
-#settingsDrawer > .drawer-body {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-
-#settingsDrawer > .drawer-header {
-  display: none;
-}
-
-#settingsDrawer:has(#drawerMainView.hidden) > .drawer-header {
-  display: flex;
-  align-items: center;
-  flex: none;
-  margin: 0;
-  background: var(--subbar-bg);
-  color: var(--subbar-fg);
-  border-bottom: 1px solid var(--subbar-border);
-}
-
-#settingsDrawer .drawer-title-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-#settingsDrawer #drawerTitle {
-  margin: 0;
-  font-weight: 700;
-  color: var(--subbar-fg);
-}
-
-#settingsDrawer #btnDrawerBack {
-  padding: 0;
-  border: 1px solid var(--hdr-btn-border);
-  border-radius: var(--radius-btn);
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-}
-
-#settingsDrawer #btnDrawerBack svg,
-#settingsDrawer #btnDrawerClose svg,
-#drawerProfileView .ep-ic svg,
-#drawerProfileView .ep-chev svg {
-  width: 18px;
-  height: 18px;
-  stroke-width: 1.9;
-  fill: none;
-  stroke: currentColor;
-}
-
-#settingsDrawer #btnDrawerClose,
-#settingsDrawer #btnProfileSaveAll,
-#drawerMainView.hidden,
-#drawerProfileView,
-#drawerBlockView,
-#settingsDrawer #drawerMainView > .pg-more,
-#settingsDrawer #rowToggleTheme,
-#rowPrefAmoled {
-  display: none;
-}
-
-#drawerProfileView.active {
-  display: flex;
-  flex-direction: column;
-}
-
-#drawerBlockView.active {
-  display: block;
-}
-
-#drawerMainView[data-page=more] > :not(.pg-more) {
-  display: none;
-}
-
-#settingsDrawer #drawerMainView[data-page=more] > .pg-more {
-  display: block;
-}
-
-#settingsDrawer.chat-context #drawerMainView > :not(#chatContextActions),
-#settingsDrawer[data-ctx=chat]:not(.chat-context):not(.menu-context) #drawerMainView > :not(#chatContextActions) {
-  display: none;
-}
-
-#settingsDrawer.chat-context #chatContextActions,
-#settingsDrawer[data-ctx=chat]:not(.chat-context):not(.menu-context) #chatContextActions {
-  display: block;
-}
-
-#settingsDrawer.menu-context #chatContextActions {
-  display: none;
-}
-
-#settingsDrawer .settings-card {
-  display: block;
-  margin: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-}
-
-#settingsDrawer .settings-sec-label {
-  display: none;
-}
-
-#settingsDrawer .settings-row {
-  display: flex;
-  align-items: center;
-  box-sizing: border-box;
-  width: 100%;
-  margin: 0;
-  background: var(--card-bg);
-  border: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  color: var(--pm-fg);
-  cursor: pointer;
-  user-select: none;
-}
-
-#settingsDrawer .settings-row:active {
-  background: var(--row-active);
-}
-
-#settingsDrawer .settings-icon {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 2px;
-  color: #ffffff;
-}
-
-#settingsDrawer .settings-icon svg {
-  display: block;
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-}
-
-#settingsDrawer .settings-info {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-}
-
-#settingsDrawer .settings-main-title {
-  display: block;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 400;
-}
-
-#settingsDrawer .settings-sub-title {
-  display: none;
-  font-weight: 400;
-}
-
-#settingsDrawer .settings-chevron {
-  display: block;
-  flex: none;
-  margin-left: auto;
-  fill: none;
-  stroke: var(--text-muted);
-  stroke-width: 2;
-}
-
-#settingsDrawer .pm-value {
-  flex: none;
-  margin-left: auto;
-  font-weight: 400;
-  color: var(--text-muted);
-}
-
-#settingsDrawer .amoled-hint {
-  display: none;
-  margin-top: 1px;
-  font-size: 11.5px;
-  line-height: 1.2;
-  color: var(--text-muted);
-}
-
-#settingsDrawer .toggle-switch {
-  box-sizing: border-box;
-  flex: none;
-  position: relative;
-  width: 44px;
-  height: 24px;
-  margin: 0 0 0 auto;
-  padding: 0;
-  border-radius: 4px;
-  border: 1px solid #9aa3ad;
-  background: linear-gradient(#cfd2d6, #e4e6e9);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-#settingsDrawer .toggle-switch.on {
-  background: linear-gradient(#0f7fd0, #2a9df0);
-  border-color: #0066b8;
-}
-
-#settingsDrawer .toggle-switch::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 22px;
-  height: 22px;
-  box-sizing: border-box;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  border-radius: 50%;
-  background: linear-gradient(#ffffff, #e8eaed);
-  border: 1px solid #8b949e;
-}
-
-#settingsDrawer .toggle-switch.on::after {
-  left: 20px;
-  border-color: #0066b8;
-}
-
-#settingsDrawer #blockedUsersContainer .settings-row {
-  min-height: 50px;
-  justify-content: space-between;
-  padding: 6px 10px;
-}
-
-#settingsDrawer #blockedUsersContainer b {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--pm-fg);
-}
-
-#settingsDrawer #blockedUsersContainer .settings-row span {
-  color: var(--pm-sub);
-}
-
-#settingsDrawer #blockedUsersContainer .profile-pill-btn {
-  flex: none;
-  height: 28px;
-  padding: 0 10px;
-  border: 1px solid var(--btn-border);
-  border-radius: var(--radius-btn);
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  font-size: 12px;
-}
-
-#settingsDrawer .ep-avatar-wrap {
-  position: relative;
-  width: 68px;
-  height: 68px;
-  margin: 12px auto;
-  align-self: center;
-  padding: 0;
-}
-
-#settingsDrawer #subviewProfileAvatar {
-  margin: 0;
-  border: 1px solid var(--av-border);
-  border-radius: var(--radius-av);
-  overflow: hidden;
-}
-
-#settingsDrawer #btnTriggerPhotoUpload.ep-cam {
-  position: absolute;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 0;
-}
-
-#settingsDrawer .ep-card {
-  background: none;
-  border: 0;
-  overflow: visible;
-}
-
-#settingsDrawer .ep-row {
-  border: 0;
-  background: transparent;
-}
-
-#settingsDrawer .ep-label {
-  flex: none;
-  color: var(--text-muted);
-}
-
-#settingsDrawer #drawerProfileView .ep-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  border-radius: 0;
-  outline: 0;
-  font: inherit;
-}
-
-#settingsDrawer #drawerProfileView .ep-input:-webkit-autofill,
-#settingsDrawer #drawerProfileView .ep-input:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0 1000px var(--card-bg) inset;
-  -webkit-text-fill-color: var(--pm-fg);
-  caret-color: var(--pm-fg);
-}
-
-#settingsDrawer .ep-tip {
-  cursor: pointer;
-}
-
-#settingsDrawer .ep-bottom {
-  border: 0;
-  margin: 0;
-}
-
-#settingsDrawer .ep-save {
-  padding: 0;
-  border: 1px solid var(--hdr-border);
-  background: var(--primary-blue);
-  color: var(--on-primary);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#settingsDrawer .ep-actions {
-  display: flex;
-}
-
-#settingsDrawer .ep-actions button {
-  flex: 1 1 0;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: inherit;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-#drawerProfileView .ep-actions button svg {
-  display: none;
-}
-
-#settingsDrawer:has(#drawerProfileView.active) #btnDrawerBack {
-  display: none;
-}
-
-:root:not([data-p-bub="1"]) #settingsDrawer #rowChatCompact {
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-#searchResultsView .settings-sec-label {
-  margin: 0;
-  padding: 5px 10px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--subbar-fg);
-  background: var(--subbar-bg);
-  border-bottom: 1px solid var(--subbar-border);
-}
-
-#searchResultsView .chat-card .profile-pill-btn {
-  flex: none;
-  height: 28px;
-  min-width: 0;
-  margin: 0;
-  padding: 0 10px;
-  border: 1px solid var(--hdr-border);
-  border-radius: var(--radius-btn);
-  background: var(--yk-accent);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 26px;
-}
-
-#searchResultsView .chat-card .profile-pill-btn:active {
-  background: var(--yk-accent-press);
-}
-
-#searchResultsView .chat-card .profile-pill-btn:disabled {
-  opacity: 0.65;
 }
 
 #pfpPicker {
@@ -647,12 +960,12 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 360px;
+  max-width: 350px;
   max-height: 100%;
   overflow: hidden;
   margin: 0;
-  padding: 14px;
-  border-radius: 0;
+  padding: 12px;
+  border-radius: var(--radius-xl);
   border: 2px solid var(--border-strong);
   background: var(--card-bg);
   color: var(--text-main);
@@ -662,12 +975,13 @@
 #pfpPicker .pfp-title {
   order: 1;
   text-align: left;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
-  color: var(--text-name);
-  margin: 0 0 12px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--border-subtle);
+  color: var(--hdr-fg);
+  background: var(--hdr-grad);
+  margin: -12px -12px 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--hdr-border);
 }
 
 #pfpPicker .pfp-grid {
@@ -678,7 +992,7 @@
   justify-content: space-evenly;
   align-content: start;
   gap: 8px 0;
-  height: 260px;
+  height: 256px;
   min-height: 0;
   flex: 0 1 auto;
   overflow-y: auto;
@@ -723,10 +1037,10 @@
   gap: 8px;
   width: 100%;
   min-height: 36px;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   border-radius: var(--radius-btn);
   border: 1px solid var(--btn-border);
-  background: var(--btn-bg);
+  background: var(--btn-grad);
   color: var(--btn-fg);
   font: inherit;
   font-size: 13px;
@@ -751,8 +1065,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .profile-pill-btn:hover {
-    opacity: 0.9;
+  #settingsDrawer .settings-row:hover {
+    background: var(--card-hover);
   }
 }
 
@@ -766,62 +1080,20 @@
     width: 440px;
     max-width: calc(100% - 32px);
     max-height: min(82%, 720px);
-    padding: 18px;
+    padding: 16px;
     border: 2px solid var(--border-strong);
   }
 
-  #appShell #settingsDrawer {
-    top: max(12px, calc(var(--cy, 30px) + 20px));
-    right: min(max(12px, calc(100vw - var(--cx, 100vw) - 12px)), calc(100vw - 68px - 280px));
+  #settingsDrawer.menu-context,
+  #settingsDrawer.dp-ctx {
+    left: 0;
+    right: auto;
+    width: var(--inbox-w);
+    border-right: 1px solid var(--border-subtle);
+  }
+
+  #settingsDrawer.chat-context {
+    top: 50px;
+    right: 10px;
   }
 }
-
-#settingsDrawer .settings-icon.ic-blue {
-  background: linear-gradient(#2a93e8, #0d6cc4);
-}
-
-#settingsDrawer .settings-icon.ic-orange {
-  background: linear-gradient(#fba12e, #e67800);
-}
-
-#settingsDrawer .settings-icon.ic-purple {
-  background: linear-gradient(#a45ad6, #7b2fb0);
-}
-
-#settingsDrawer .settings-icon.ic-teal {
-  background: linear-gradient(#1aad9c, #00857a);
-}
-
-#settingsDrawer .settings-icon.ic-red {
-  background: linear-gradient(#e55353, #bf2626);
-}
-
-#settingsDrawer .settings-icon.ic-green {
-  background: linear-gradient(#54b957, #2e8f36);
-}
-
-#settingsDrawer .settings-icon.ic-navy {
-  background: linear-gradient(#3b6ab0, #234680);
-}
-
-#settingsDrawer .settings-icon.ic-grey {
-  background: linear-gradient(#85898f, #5d6166);
-}
-
-/* photo icons */
-#settingsDrawer .settings-icon svg{display:none}
-#settingsDrawer .settings-icon{width:32px;height:32px;align-self:center;background-size:contain;background-repeat:no-repeat;background-position:center}
-#settingsDrawer #rowToggleTheme .settings-icon{background-image:url("data:image/webp;base64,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")}
-#settingsDrawer #rowPrefNotif .settings-icon{background-image:url("data:image/webp;base64,UklGRt4EAABXRUJQVlA4INIEAACwGQCdASpgAGAAPmEsk0akIqGoJXgLMQAMCWgAuOIm/kHT+jD7V+S343dfZyH4Q6LGVf0A9ZniH/lf1H3Ac4B+kX6zdcTzAdAD0AP6T/pusP9ADy1fZK/b/9vfaQeTYNTsojcVZ7da+VJ52RSrM86jSHDXjejbuolGfXa0CJO0olv9byEj8kYDlByLYL24iDbJ/Pi0UooVKEDbfD1J8Tw36sw2m8T8C0Rg8/qEgiNqPIrJr0C8w2vPH8+gssZndScwx2DtJE2au9PsqOYgY7F5Gw7L1LPAAP7+8nQskbToICABjTtEfsy6gCV5t6PJwfBAUud8uNki8SnfGl9Z3z1oTfbBj9iDACcqZ2DWK+dCwcQaktPf0ufZPMvnf4NWf1r57xBAZLWffmEJAO1RjkGtTP/jRAf+O3ngLFN1RffsyGoEXOTbs3cOO/J6+GA7ROF3kte0gvXXeR0FMsXWkxWyFEuGH8Up8ZsJ751Jf824XAXg9TndNUkLEWyD1+31UiG/qvc+Vy5tkYC1XVzbVyE5JoYlfrTmUn3Ko6JsRkofaIVhi+RhX0yHKqcV3WfkiuOePuvJnJnryTd122Wdw5X3y7rhWwuhV5aHKrbCvxW+ETUJv/nK4XxoYyB1hTung4bkTOa8FKEaJuC78bP8RE1RrX8cqhgzjT+T44SUuGSzxS1HNsy6yoHdTwdt3FKGTWaFaXVVxpoF0mhy7JEGDZ3qYws9sIn8oq1gyyz8+auL2JxjE1mRc537FrdSb7aednf/SXbB3Q+FWzslmOlChdSYyvCEkDzTZeI2VAU6hXRfyMOGea2UoZ6IfeuCAf/1+VMbIsEkblwWeleWGPI36xN4K9rbx5LKEjZG7c0vKICEAovX94KkG40YOyK56fG/QwO+XjHj7NXpWfBR5nT3EDXSVmEa5z2BCscBt/b7f8mlWmR0VGja/vgIlfsdPmOOaSRG5jkQKDjePeXFtDaFj/3VW9m192clyWS5/MxAp6a0hbidjp0sI9hja6FFYTcZ1VyFfG5ca6Bmiq1CHAGXHqQOb0pIX+4seNYIg3JEaBpECCHKKylKRtopEzZ4zt9tkquZUSCdi+/Bi/Jq4/A00OJn+rb4wn5md2ksOlWbWiyDLtYVrITGrJ1ZDY9V+hW01QU+4T/J3TMR7vs5442Pd/zqGdWWzHoEOkC/VQBKkHpHPfAd80iOH/HyLqBbniuOOcCJhYB/Yq2pdkHzgeEhNcmysTJyPc/qs0UmEzwGufdpmQJM6HH424HuS+I7ELxhcvsS9q7sRyvb7vNMrs6Q9gAZ7937EE/iVxKk/Ruzg8fQPBKu8uL5fbIClu/6IKWcDKFZd06zbbRcvP2V7McFxYK2R1tikb9RpBkW8ava84+AMadZL1OfUq7bSjiBCw/sgFVerNnRQvXuKJhtIa5mV/62hu0L1PO8Z/ZyOgMh0HsF+osupsSaK38ZhZO8f+UGL/zqzl/tQpgmAf/MbencgYtOnrOrCpM9Txw4PmZHIU3PabkdLYBJOji2k00OhLFgwL4tpw/OtemeIt15FEu6XoU5xcrBumxxtrk838h8xHBYQCNlLA7ZbK1gMS1lZGGE7MSa+m91ZoeKa8JJr5J4oZtV5eyJ8eGLsKQBjR4llaxmbUAA")}
-#settingsDrawer #rowPrefTextSize .settings-icon{background-image:url("data:image/webp;base64,UklGRn4FAABXRUJQVlA4IHIFAAAQGwCdASpgAGAAPmEqkUWkIqGXGoU0QAYEtQM4BbIRW/JfyA7P0FXnfyA/FXqweRjQfq8/b/1H8u+1d5gH6gdKTzAfrZ+3fYA9AD+a/2/rOvQM8sj9qvhE/wH/H9Jf//tMrbvLA0q01DySqF1ossL1JtWhyGqG/javcFID0v1qFE5bifb+85gxgnjr/eBQ3H/Uf1V0Xv4YIw4HSb7d6xYK09HWD8pUIoT3KfvMVhSydsloVTldDdyQklOQrSqaVLGSFwblC4gFAOxgt1yg4Rh9Dy5vuj6QVmGdMP8srTYV/WAA/v7cfz28M4YY183JPCWklxB8KEyP5KwhtvpPLzuWptcKUPj7USkfj6fV0K+nv+8gTx7rE7tVjF9lFXDm4MMEpMMwsY/9si9Dr38v4tFirKsKKc22hxe7Rg8X/X7Co4Gkr2SuGq2DFCWnECUTJgCx2hy8nNVOvnfKFdP2V8UvmsyZPVGL1MO46tkAfRKh+GW2LnTf0mVatCs9dNeve6mK2p5NJevLCL20ACfZ28oHjZuBblNL+I5hIXHcFjXOa/tYE7fftqKMc/krOQ6EvGrWTZFLPlC4kYRof/umoX9PQ/N7nQixykLPgV1RqR+MgOhf1M31F7dLRwyi6ufpZAomgr6L9o6KYhVFG5h6DwvLhP/77ApyTj2dIgrSph8/un3nCnuTebLtN5HE5/jpkB3IqlcJv92sB6n1GW92Je2uVcE8ukj+irFH82DmweFKXsvP5k79rUuvaUf+1Gq55quqBSOb8uOEFQZgeDo82ZA63j/aawjyXk44Qs3Exv3L4aQa266Xd0xYMGC4lvEFnxmT69vJIGv5Id8paRef2t5l1GGIRUN8k+qEM1J7jNbUJY5jmHMkrKj1IPSNRoT+B7miUY84JFOeKHSa08rzgqEx2xle26HMq/w558uDIYOc5ABw0fp3idqipv+6zHXzswqV9fVy6SnZuJYfM3sUUubwUPcGsBzhAIziabbOb/mc5b+F3KHl5mBCuy8+NAcuKSe3U8pPSbiLjd0c5/EOKpvFhwuIro3jDGl4K6Fjahpl3xPC2AW/7K85+8NK11mVzY6d9ITAVcnQzO9orq8Qe1xSkPbq05nLAy2EZA7f0x2dtGq30Hl+YxG9qtTUbkLatcbhpPXZfyvGNmf13eEPHFoMtAhV93kmpB+AVKzo7NsRCoEGgLmC2epEgwtAuqMCwzKBMlbh2P/xiIkBvlQvOTsMZG0ji4dqp3NsKtC6ietYS3PMkO0ffG4wq1JyMf934dE7DCtPBSgDQloKR41x9WPRc1qs11C/lASn+ZnqEnqFxjzj0w7WOCDTf0WF+MNMnES/fMoU01uTUWHNUgQBnxlbAJ3o5Iczdpe5wD2swyboiWI5Q/gH5X6plLXgL4uJ62xMD9a3in5AehlViKVqdu9x1cLV7uX461ksyfYj3AkUXpxCADAHZc7wYnvLCnVbiFnNPXy95akJtrnDGR/kfI1v9sG5bt+RtLe9QaGXo2jUzKR80L0qYNEjD7cuFdq9Lzgpj0s0g2yGjcK/M/p8+ntkydJYd4OTfzuiGhp5deoY54Fxny81A+oE4M3wCyEurlZ2Ynp6Xb0QiqXDw+IOfYuGd8haX3yeEFazsO0Q4InzkPat7mK7t/Tj3oHV8KfwrIrAishOMTxZKurrm5ian3LmwaQygJzMlNrqhm3Pdge5aW8e19OCBtaTD5/nNDRRzcRYyBC/HSMoA0mPr24rC7D3OUgeFi2xaaHYbKUb9EUwkXEiixgfhKhli4lFqL9UUIw2hehkc/Ctz/L79BwT9vftgtAONhdz79BLvh84HREvA7uElBH4QcmnbV5KUw5tKSgAAA==")}
-#settingsDrawer #rowPrefAccent .settings-icon{background-image:url("data:image/webp;base64,UklGRt4EAABXRUJQVlA4INIEAABwGQCdASpgAGAAPmEqkkakIiQhJHM84IAMCWhsIVg3LV9u64kJ3e/yA6IMOX0Tkj5K/gN6sv9J6gH6V9OLzH+bp0gH7R9aj6AH7R+mj+3fwqfun+zPs4UDdlCXxDVGTPvIN9VcCcqgbcw1/WtKj2CH5Rc1dWE9maBjvLSDGErJCT2qPYDkLox3UZdFSeAVlA0EgzB+86mTkkXuAfrWgBrCqEHR2G5iZhRt1dRU+vHtA8SbzFNr6M6h+Js+FaQGckHFK3a7FSX9Gz/ZPAfw0vgNmznXAAD+/vHAn3fAPJGncC5UPz6KpAJOdDLuFtyn9AA0ivw1hyHdf+jy+IkgXsvav72rp6X3fepD/b75hDPJ7MuUBiYBHyC/TwacKxqOM9ftIIsoIi5wh6r0t5tHs43VDGaJikM/VWwG8Ge+/LFM7DdDucEFzuDN9BPFsQFPZJAIPEzfLkqfGO+YcJqmO7VUl1oZsfuFtTWBjHB4dlFJP6xCH4SFGMKFcnTWgSG3VaQK45J1JYhm02etrf1ImqU+1OkWKXTPF2NNBEA4c/91F4lUt3KPN/yf4M8Rc3h6jo0VgpzpImA1kJ7ZTyLhzkpO8v/yCi2nr7etJ1yVDDWtHdpDb3tHVP8JOgrAA78Pc+5yCYF48WlckIex9aPuVF1qfrvEpZnmB54SlLdDQ9Cx9/WMS3Svk9matGv6qZzU3o7vU7iDgw5QNHdvTNVN/h499uJ7qrQumihu5aP9Nrg+nqvubRoUXKapX6OpPqznCmEOxBLTt+9J+m+H8/uRhyBny6zonpn/1+tzyiszYmRu4fipDJcvJTP1WI3b6wql99dUm36CfvMhcTwImlGI9zZXHiUVH79YWhhMsaNwuc4r3ZHkZ4BFQn66KtyqeGXMTEgOelN+sWnxUz0rixlfdvfYWsJz9880wrESvx/nOrIxl6Dz1SxGKgZss7ituSNFG23aj0DJ72bnnVtQLgCxCe/JzfxHtyqJzOsyJz1zvaRG3TqlBeCnx1KkDaI15yotu8ofW6xAfmJUhTATdVx24d5umUFIk9zPwgm14/FE0icR7RUN5zcgVef6PDMCWdwMJLY5SJAxYQg3BODchNl35CvDagZxPMyNdW3zIEpbWM9wlnw9jzE+WPqrnnv98PUsvfUZIO9/6Ziw6cZxFCK7FLiktvWQpOI8H1FyKxbbWAthYaWu0iTM9otd0FtkTiOZiKgQEJqW+Q4seHzf7xpdwNpyHqq/FjHWzZL5wE6pXmq4WPiPB8yXMQZHxEDddxP70mY82sS/xGRMOtafiMkaotkhT7rMPlru8A/VsWb+pjwUtJjQIgbPRZpjmVLY1d/S9fPjQ3OCcB7+hOSpG5HL3ojXA/ccyX5OERHg+EwWiTExANBf0mzD49KVY+sy8e9edYIBe1RT+7/2uwMdACvF8cOu3VLR8ViVgEeiASfge9F+AHv8TQ7cBwc/tYyOteqCWAEW6kJW3ZlIZqA/hDO2PzfopxxvLsEAydGXHO+4NWw+QkXaq9IKcgxCiX80o0FfgEDpVL1BzEgcrfyJeDlEv85TYk9tIcHbctTQoOYxq8K1CapIQuFzJi3/crrD+vKsH9Y0wHm3IkkDO1oe8aWKKAzSKh6XVgcQ3NMzEkMe2JufAAAA")}
-#settingsDrawer #rowPrefReduceMotion .settings-icon{background-image:url("data:image/webp;base64,UklGRqIFAABXRUJQVlA4IJYFAAAQHACdASpgAGAAPmEokUWkIiGhLVRLaIAMCWoIcAF1djL8l6sMNPlPx06cjyXfdFu66f1/2jfOj/L/472p+YBzj/MT+x36Z+63/jf9V7KvoA91XrRfQA/jH989NX9sPhm8nT//3ZHliz5X8PXzyzu8BxRxi3QD9OewZ0kR75QITvtkif/vHMU9CIp4uiR/3QZERWU/4HPBZzr//QYP33klsUVkl3FwTpZV/4e01cbsrwi/nTAJ0AcYQaYYZn0f1r8lLjIHOq0o6HXvilu8IC3hrGwbBwA6xlq4OSOtsdhv6BvecE7Au7UIgAD+/shCPqoNx13G0cwoqYmB0mzRkWb+YrMySwqIxCr/sL+UrIEWrsuBH57wLVjGwGat95f7UT7sccz/6BZXgexWxhgOwOEyXkzqobNPxBRF28CzxTYwi02+ZOny0sXelqCW9PV1KUVYCWAd5DfMG2c5o0YJKhxohIOKHmyZRIUR6hSEJRPzFdHlm0J1obscYNg5dB3NOTBN6aNpwPBbhknJD1MgZKdKRlF/mY378WsVsaWAZkmJj3V9x0F4+3N8getN6cQ8P9BD2Kc4IJcrKTS8Zso7ezQUvunOUrIah6r80/BSwN3VyejEGsnXAsX1lPZf/jHIO0ucHA8uUw4Cx+ixFcalyANh38nhZrfJEs/1j4CfmFuGek0C/qDhUyUbXeCVVn1nA3zUc0Y5LNOa5VqaGCIZS3UuYhxIXuaj+xe/c0Qw7vV+stRLPeVYFwfmaUxjnQhekQc9NeG/sFEp/KlrM2zSzOIXmQ7JogjEjAUePUd3+PS/PyT8jk5D8BmStRtqOvO5++sUmp87oR5dB4evfUngcw/ngya6xU6b6gp8QL84tsoIEfc5o97r/VhY6G89x5sn5RTDr4JYS0P24dl4HzZCX8Y3/evQJAJ8UNK+kn8yD0KxOFdXry0xaAUmrzCcnvmmevWcrW+2L1Q+YLrIuAPAZ3yx9mnXyeq3X5NlAEgye3uJ7PikCWMbpuKoiZbUEExOGSYH83+oIPUh513lJsuJJR6MGx7eSFm3TexLvs1QRmrsbUXE7nSVflVEMClsCnjeDV0B9c1FucyYBtfj9RZ+wBUOuzftBmWNv7+dG6g7+MVRhNQaexyJRmPfNs5HoS41IuKi9z6mIUTlvLE5s9Z6i3uepTrny+Wt26bVJQBBda9ydz0bnsbH8Wv97EVjxXbrqvbYZ/1GIyEx3RGCiAn1pLGzVz/hJfn/8sb3v/P43r0MaCa8Z7qDxYW+X1Da8+AOFj7qdkHB2lRjTkPLiQyf6h8kMNYZeMiP9SmLzYJz1RF+/bc96uRZDS5o9Yr6JQA7IXWIO0VBJgSqeHeiZ76hBrGhYZIedBn4k5EqaeEdQXeoA59Lev/+Knuq7nCBMY/RzApYXrCsGK+nAPIX8SaDVoSyYv5YWkm0ctJCmBHTAUNXvxTEm1vZrUI/wOFr3QZYU+d1pBs3VdMftoxrsRVHpsQ/JWrU759+Rr6VCC6XCmUJl+m7vS7O1pT7mmd6lNf8l/YM/9DlERY2OzRptlnRDycgJvsF9eyMEIVBTvqigNEbv384XLhMzlyN0h1/GHK7jnUe2WvbZzPHXUdQyNvb5Lh7FnEC6ywxn3V7YTrFXMjLePSwnJLfMsfOSjgz0i8Nv9GciXpI7Mgmg44Ji7OlIAKpRxkZxegUWkIw/d2RZjVNrRSjOTXsmmd4L6Ezw3a/LX4Im5QdDeFzs9IDuO43byG4uHD++c5R9iNK/7yNIfe5Z9eIpi3u76HpkZ2z+tG5qBU3EEO7B9Weu2zJ36SR3BVwiQT9OdPcsHH/2ctx3T4Fv5hG+Wqv1Ub9Z34HeblL3lOgCzZqujMETlckQMDE3Y57u8/QzFSZRQNk552/PUxumWci5xcAAA==")}
-#settingsDrawer #rowPrefContrast .settings-icon{background-image:url("data:image/webp;base64,UklGRjYEAABXRUJQVlA4ICoEAABQFACdASpgAGAAPmEqk0YkIqGjK5TqcIAMCWlr21q2D8ojp0G5WVzDRPIr9U8Bk2mMzmR6nA85sl9g+qHw9gqdTsaqUuI5tjx/VmrZG6n+RKQHetfqV8yvCyiKZGLE04W7245EJzRaFC0FDWSesFOM5e8BGzNXOtzsaPWeSIDUGd5BztQw1YYpD7V3suzjInUpLte+0Y4wEUtGLuqX8h2FauUKg1FuD3PUymAA/v8Dkzwsea1HnNcJKtvK60hLoU8UWcFI555sGyW2/o6EtcnCvBTmFnOGlw3Fj77nRwovyTQPpLxlLfqeP3CacuIB/OfRB7dYOloE2LXbXYp7WvaJJ5L+jMcaYysryH+7bTKywPWyN8TJ9OS2UlvYudcUwQJGfW9TpPDDQNAInTv3e+1K2ePaM7ezaHhIY16Is4UX4CpUKnP4Wt/mji+LhyxvexSg10mUQmbYRiwFoVntKpvVyg5xI1V1TB0737cBD66ctOfuN284f7qaxFpx6uZQ4/6iCWvy6im9alFq+eeawE50aXkflsUhD2MWRmDl5One6Vii3/C6F3HK3wZSQuIh+fNu3Ek/GXo/NPczJ1sVCw/N3MuktL695ucSBHRS7OHS6tvLsp5AQ6sw3RDwGJ23sI5AzOLO4hkklbdx2O1TxJEfst+/FxnqFHl5xAXLc5zmlUne/dQXhfyxm158VkBuy2w0Fww/gVU7RB+6jfh2czlJcQBHppBYSQB2CTXYchIUztOicnzl0PiSsJl/eAAdf9wxmm+fy0I7efdx31bH1lHqNj7GYifTdTzTAUpgNGDSotG8xQxgW1IhUhu+dyQY9mPH1ztjFDD5UK/4C8PhndCW054ND/ZLwgFW1tEMI/YjpVgd7xR+NLqfqWN5jTAJD6q1pX9E6Tsb9n2PFrxECIZitvSLX4W1XVdD/jomNeYwGlwps/uq+LlmD2NmZxtm4R2GGfegYumYzGjG8+cL+0v4m8JxQ/vrNKT0RIWdp/3KIfR9pT++pOPiTj+vzwP2dNUA2cPlOs2s6OF18u30X7atp8ccBPz7Ae70SHgdO45o3/t45GbPl2FXREEnUDUMyC4vg804MyAMRBGvkwcT5JwMKhCViLOUT6f3ckuzFq6EWNGg7MY7jh0FVHNmfhFCXsuwTMvjztoM6531ZxinWpGtdBAAvh49dyOV4hCpfvvBgUYUQlpUajkWfh6tngr1uRJgXodmikFdtA61Nho+2oAPPV4ztYirB7nI2OocnbVvLCmOYuVlHifxpdnNBof4hn5G/z2nTEA8z+aGsWLAtfzmqddAPyyNk/9zADbegfIOsSB/9jkvL9vgjD3i8v7BLAnHO/FSm+z8e0TbgqkEYdmqGoyjSOj4AnNT3wc0OniEe6en5CWsonFFR3NeBV8PomOTuyHJ5Ix0AAAA")}
-#settingsDrawer #rowPrefCompactList .settings-icon{background-image:url("data:image/webp;base64,UklGRogDAABXRUJQVlA4IHwDAACQFACdASpgAGAAPmEokUWkIigXil1EgAYEsoBnyUAogHyAbwBtMGSAbyTjD/iKDDlHPFnASpOaZ5J3zg+xN6Utzsa3k5orytYQzvp28X+uX9Hv3te2KdJfbayuaKkacPhSMGNWcn/vP7sBR2byinMgnAVKOANrr2fzpxB6cJOyhXWFiRth/4clMzeQ/Dvo4iC8nnPQHhazG7XC+neSAZrjxa0OCsHANPx08pV5YAD+/bjayx2AxLm0MvYrZuTft+hjVaEBXtrCV82M4u1wBB4VTPuyTBbD5MG3rez1ORtcm21cTWLLvcqxdR4Dyvqo6mhklh5pIX8Eoui4ObjW2pjNVutZKqOxSQhN2tS67j2XMR/UXCLFG8fCNoUsVRKbkuEj4oISKqTtwWbnDlMGq00gUnEEZ+dqfPnePMdw7GMGiCxClrJa5CNOjnyE+YAgmA1OGkJ2YBRn2byT9P/8hOpslwXHEfgG5tcAG3PSdffYzVtSBXmFej4H5cfTWeFIklv0AsLtWhekfxOjhiQIjWkcmgTeuz+KOQRzr3bOd5brK5HrK7t9AXAUEzr86tf7c6pAs4HqAU/P+QJ59IM8SWilj5mus93vxELtYb5z5DT/pXtpfxGtRV50ub/CuXc/X2uEk7/0cFDJV2vn4WX826vzf65zthQFcQogj8MgCNqsCnYVG8y+UF6D5y3tdqCN1h7UJFcxCGL/RAlpGJKxu1q15ltI6Rr/0pXMzcD2CaCrMZu/KRrat+P4TSsbsk1NaaoeIS1pz3TxzoPeVR6nFLP16DkDUuzJtbvZXKuKTd1lDr7ogoTJ0pj3ModfZf8uLvCc66AkyE1dYwvzvzaEfN0fng3iWEHRkkZls1s0/hXG5FbA17XAWEZSe4qGyAF0AMqGkDZtFI8vMXqlZTTnuIQXpfVqeaXHQxLJ9bvE6X4bLp05V7Rcc1jxr52KPvlgam/9gQfqMBtNEj3gldY7glFmzliswiH2WAhdecG8TOFiLkykJRcaj59Mll42FveSXDOUzLVC3Klq0Mw2pmXiweFxIOG8tkXcCwwZKH8ZA2yQh1qs5xfntI/GwgY4m+nPRjtL26gxxtAKKgQTL1eIhLM4VYlcSCmw40lqXDxcUgDc8+lG6tuAZUQvD0qY7O3kNOnLXRDxxm7muXg/uBGSNd75xLS8uS37CwKUQAAA")}
-#settingsDrawer #rowPrefBubbles .settings-icon{background-image:url("data:image/webp;base64,UklGRogDAABXRUJQVlA4IHwDAACQFACdASpgAGAAPmEokUWkIigXil1EgAYEsoBnyUAogHyAbwBtMGSAbyTjD/iKDDlHPFnASpOaZ5J3zg+xN6Utzsa3k5orytYQzvp28X+uX9Hv3te2KdJfbayuaKkacPhSMGNWcn/vP7sBR2byinMgnAVKOANrr2fzpxB6cJOyhXWFiRth/4clMzeQ/Dvo4iC8nnPQHhazG7XC+neSAZrjxa0OCsHANPx08pV5YAD+/bjayx2AxLm0MvYrZuTft+hjVaEBXtrCV82M4u1wBB4VTPuyTBbD5MG3rez1ORtcm21cTWLLvcqxdR4Dyvqo6mhklh5pIX8Eoui4ObjW2pjNVutZKqOxSQhN2tS67j2XMR/UXCLFG8fCNoUsVRKbkuEj4oISKqTtwWbnDlMGq00gUnEEZ+dqfPnePMdw7GMGiCxClrJa5CNOjnyE+YAgmA1OGkJ2YBRn2byT9P/8hOpslwXHEfgG5tcAG3PSdffYzVtSBXmFej4H5cfTWeFIklv0AsLtWhekfxOjhiQIjWkcmgTeuz+KOQRzr3bOd5brK5HrK7t9AXAUEzr86tf7c6pAs4HqAU/P+QJ59IM8SWilj5mus93vxELtYb5z5DT/pXtpfxGtRV50ub/CuXc/X2uEk7/0cFDJV2vn4WX826vzf65zthQFcQogj8MgCNqsCnYVG8y+UF6D5y3tdqCN1h7UJFcxCGL/RAlpGJKxu1q15ltI6Rr/0pXMzcD2CaCrMZu/KRrat+P4TSsbsk1NaaoeIS1pz3TxzoPeVR6nFLP16DkDUuzJtbvZXKuKTd1lDr7ogoTJ0pj3ModfZf8uLvCc66AkyE1dYwvzvzaEfN0fng3iWEHRkkZls1s0/hXG5FbA17XAWEZSe4qGyAF0AMqGkDZtFI8vMXqlZTTnuIQXpfVqeaXHQxLJ9bvE6X4bLp05V7Rcc1jxr52KPvlgam/9gQfqMBtNEj3gldY7glFmzliswiH2WAhdecG8TOFiLkykJRcaj59Mll42FveSXDOUzLVC3Klq0Mw2pmXiweFxIOG8tkXcCwwZKH8ZA2yQh1qs5xfntI/GwgY4m+nPRjtL26gxxtAKKgQTL1eIhLM4VYlcSCmw40lqXDxcUgDc8+lG6tuAZUQvD0qY7O3kNOnLXRDxxm7muXg/uBGSNd75xLS8uS37CwKUQAAA")}
-#settingsDrawer #rowPrefHaptics .settings-icon{background-image:url("data:image/webp;base64,UklGRqIFAABXRUJQVlA4IJYFAAAQHACdASpgAGAAPmEokUWkIiGhLVRLaIAMCWoIcAF1djL8l6sMNPlPx06cjyXfdFu66f1/2jfOj/L/472p+YBzj/MT+x36Z+63/jf9V7KvoA91XrRfQA/jH989NX9sPhm8nT//3ZHliz5X8PXzyzu8BxRxi3QD9OewZ0kR75QITvtkif/vHMU9CIp4uiR/3QZERWU/4HPBZzr//QYP33klsUVkl3FwTpZV/4e01cbsrwi/nTAJ0AcYQaYYZn0f1r8lLjIHOq0o6HXvilu8IC3hrGwbBwA6xlq4OSOtsdhv6BvecE7Au7UIgAD+/shCPqoNx13G0cwoqYmB0mzRkWb+YrMySwqIxCr/sL+UrIEWrsuBH57wLVjGwGat95f7UT7sccz/6BZXgexWxhgOwOEyXkzqobNPxBRF28CzxTYwi02+ZOny0sXelqCW9PV1KUVYCWAd5DfMG2c5o0YJKhxohIOKHmyZRIUR6hSEJRPzFdHlm0J1obscYNg5dB3NOTBN6aNpwPBbhknJD1MgZKdKRlF/mY378WsVsaWAZkmJj3V9x0F4+3N8getN6cQ8P9BD2Kc4IJcrKTS8Zso7ezQUvunOUrIah6r80/BSwN3VyejEGsnXAsX1lPZf/jHIO0ucHA8uUw4Cx+ixFcalyANh38nhZrfJEs/1j4CfmFuGek0C/qDhUyUbXeCVVn1nA3zUc0Y5LNOa5VqaGCIZS3UuYhxIXuaj+xe/c0Qw7vV+stRLPeVYFwfmaUxjnQhekQc9NeG/sFEp/KlrM2zSzOIXmQ7JogjEjAUePUd3+PS/PyT8jk5D8BmStRtqOvO5++sUmp87oR5dB4evfUngcw/ngya6xU6b6gp8QL84tsoIEfc5o97r/VhY6G89x5sn5RTDr4JYS0P24dl4HzZCX8Y3/evQJAJ8UNK+kn8yD0KxOFdXry0xaAUmrzCcnvmmevWcrW+2L1Q+YLrIuAPAZ3yx9mnXyeq3X5NlAEgye3uJ7PikCWMbpuKoiZbUEExOGSYH83+oIPUh513lJsuJJR6MGx7eSFm3TexLvs1QRmrsbUXE7nSVflVEMClsCnjeDV0B9c1FucyYBtfj9RZ+wBUOuzftBmWNv7+dG6g7+MVRhNQaexyJRmPfNs5HoS41IuKi9z6mIUTlvLE5s9Z6i3uepTrny+Wt26bVJQBBda9ydz0bnsbH8Wv97EVjxXbrqvbYZ/1GIyEx3RGCiAn1pLGzVz/hJfn/8sb3v/P43r0MaCa8Z7qDxYW+X1Da8+AOFj7qdkHB2lRjTkPLiQyf6h8kMNYZeMiP9SmLzYJz1RF+/bc96uRZDS5o9Yr6JQA7IXWIO0VBJgSqeHeiZ76hBrGhYZIedBn4k5EqaeEdQXeoA59Lev/+Knuq7nCBMY/RzApYXrCsGK+nAPIX8SaDVoSyYv5YWkm0ctJCmBHTAUNXvxTEm1vZrUI/wOFr3QZYU+d1pBs3VdMftoxrsRVHpsQ/JWrU759+Rr6VCC6XCmUJl+m7vS7O1pT7mmd6lNf8l/YM/9DlERY2OzRptlnRDycgJvsF9eyMEIVBTvqigNEbv384XLhMzlyN0h1/GHK7jnUe2WvbZzPHXUdQyNvb5Lh7FnEC6ywxn3V7YTrFXMjLePSwnJLfMsfOSjgz0i8Nv9GciXpI7Mgmg44Ji7OlIAKpRxkZxegUWkIw/d2RZjVNrRSjOTXsmmd4L6Ezw3a/LX4Im5QdDeFzs9IDuO43byG4uHD++c5R9iNK/7yNIfe5Z9eIpi3u76HpkZ2z+tG5qBU3EEO7B9Weu2zJ36SR3BVwiQT9OdPcsHH/2ctx3T4Fv5hG+Wqv1Ub9Z34HeblL3lOgCzZqujMETlckQMDE3Y57u8/QzFSZRQNk552/PUxumWci5xcAAA==")}
-#settingsDrawer #rowPrefAmoled .settings-icon{background-image:url("data:image/webp;base64,UklGRs4EAABXRUJQVlA4IMIEAABQFgCdASpgAGAAPmEokkakIiGhKPM8SIAMCUAWyaGfQ4fZ9fzZPTpoD1rzvvMA/UDpU+YfzavQZ55nUsbz75AFHzx+v8hnKrat1AlUCPzz/c7P1DwEhPO4S+99TzRUBMqMqLYTmsg1q9ZG//ZIB/RRdJFl8p6J8oYFsMMOtrstz9puqi82B2kOFcJ2AlVMsXuujuvggKF1ulHBUy49vtahDtyK4eq824fjzFAYxFk4OzQ8nxSz5z1/UNZgAP7+nL5C4ANGJkS/avSEfMo+ybJdQ/az0HBTz3dxup7Ut3KJRdznhnb/3RklIf0MLcQqy1Th+aW1GuOWPprC8Qprqb244m0A1OPxVNBXIAO/4rUAJ+vQ53KY2J+aWvVs9lI/790AXcmjbv1qT5omD+KLHOs8obiOXWYDQR3DOJz7JNUWIu3GOjXTTeK8ROYcdHgaYL/3rhdxWOytyf+3vuaLUOuYe+93yeFGIW+680CxcQwe/i7h+lG/1tyqx3LLt9fDN9rD+x5GMYuwSFrqyjw/KLTlq8wxwvjKe/hQNLNMXAyGrRm+MX/CfP+y5ethHXRBtLQwhS5sZTfsTjxpzun4Pxyiu+eOfLJ7DMMuKfvXyDJGLzUxevHe/f87u+NMOlX+rZ66Tjmp3huxZmBmtu6zeqd3cGkmq4oKJu4nHh7mYnW15wgY749uDOmL9VPqQ5e8r0WcOov9xu2Dwg2YBL7OBMol6w0Mc3nxWxdEadILUmHldBQYDjQSG4Z/bFD5eTA9qNV4X6Kosz3H8bNG1+sSJvLm+4OPjHzfbxQxdlKHyVi+QaSDchqoV/WG2jISFRyUMSzKDjTH0Y0amhhdblJlsMPd2zDjgXfjeVY1S9Ha1JOAo8RCzWE2LCT87XZPsGzd4tri82im0kLpBUyaegQ4ZvXmn83WutcYitB7QZQthqhNCNcOi62ewVAoTfpyB/HxsAMONYl7NZTSNRnkpzr210gWFcTqmMoyWUQRGib6PZzxL8hOwEvjPQd9LcZjJOI0swVNz9K+HkF4/+KVi1OAkx3k7Xw6IqRlZFwJmMlrdF7L3R89NoSMdM4vftp8mPgTGvt6cclyH6yzox21gpWSe9hqGG5rxlRXI5L2Q1GPLeHe2OvJSlnoBVtT/TPzsVV8zcbkrBe3H7Ux3bftn2/bySipCQ7FQ+GLkMNLv1durTlKGuwnPud7PpFEjIobTZsv0eLZ9YrXm5hPsarSP35ICfXpgBZLs0OMjfQkwUOFnHoNuMxj5yd6ck9LR6ELFmwK9QKk5rZ0MWJ3Bu2mQuBo24hfVUuc6G5TB8d8cTbRGmwkgVu44LsQV11YBDvde/cPX/af8f7danFFqn0KwHYVHeHTuq4PsDncBR13AYHnQt67X9mPt2VfUxegOVqQL5Sn9gf4+pbheA0ffsJmysLmdhe+6jjqS5yFioOCKFw3MeCnX7WLsTsaALlIBMvcAkwYWAl3Pd5tLQhZcM5FFurGHMKslawdJetxTLmH8dSeqbeJI7s3/Ydqiov1Kemnqgn0BqzK8cT8N5ar7YxolgDZ335KQyTXJgd6Z9yOu37uVJmZTFXJWYOPSjNnNAGSxE3P4mGyCsgM/oo8PH//U36l1nhzgAA=")}
-#settingsDrawer #rowOpenBlockList .settings-icon{background-image:url("data:image/webp;base64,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")}
-#settingsDrawer #rowPrefReset .settings-icon{background-image:url("data:image/webp;base64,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")}
-#settingsDrawer #rowChatAvatars .settings-icon{background-image:url("data:image/webp;base64,UklGRjYEAABXRUJQVlA4ICoEAABQFACdASpgAGAAPmEqk0YkIqGjK5TqcIAMCWlr21q2D8ojp0G5WVzDRPIr9U8Bk2mMzmR6nA85sl9g+qHw9gqdTsaqUuI5tjx/VmrZG6n+RKQHetfqV8yvCyiKZGLE04W7245EJzRaFC0FDWSesFOM5e8BGzNXOtzsaPWeSIDUGd5BztQw1YYpD7V3suzjInUpLte+0Y4wEUtGLuqX8h2FauUKg1FuD3PUymAA/v8Dkzwsea1HnNcJKtvK60hLoU8UWcFI555sGyW2/o6EtcnCvBTmFnOGlw3Fj77nRwovyTQPpLxlLfqeP3CacuIB/OfRB7dYOloE2LXbXYp7WvaJJ5L+jMcaYysryH+7bTKywPWyN8TJ9OS2UlvYudcUwQJGfW9TpPDDQNAInTv3e+1K2ePaM7ezaHhIY16Is4UX4CpUKnP4Wt/mji+LhyxvexSg10mUQmbYRiwFoVntKpvVyg5xI1V1TB0737cBD66ctOfuN284f7qaxFpx6uZQ4/6iCWvy6im9alFq+eeawE50aXkflsUhD2MWRmDl5One6Vii3/C6F3HK3wZSQuIh+fNu3Ek/GXo/NPczJ1sVCw/N3MuktL695ucSBHRS7OHS6tvLsp5AQ6sw3RDwGJ23sI5AzOLO4hkklbdx2O1TxJEfst+/FxnqFHl5xAXLc5zmlUne/dQXhfyxm158VkBuy2w0Fww/gVU7RB+6jfh2czlJcQBHppBYSQB2CTXYchIUztOicnzl0PiSsJl/eAAdf9wxmm+fy0I7efdx31bH1lHqNj7GYifTdTzTAUpgNGDSotG8xQxgW1IhUhu+dyQY9mPH1ztjFDD5UK/4C8PhndCW054ND/ZLwgFW1tEMI/YjpVgd7xR+NLqfqWN5jTAJD6q1pX9E6Tsb9n2PFrxECIZitvSLX4W1XVdD/jomNeYwGlwps/uq+LlmD2NmZxtm4R2GGfegYumYzGjG8+cL+0v4m8JxQ/vrNKT0RIWdp/3KIfR9pT++pOPiTj+vzwP2dNUA2cPlOs2s6OF18u30X7atp8ccBPz7Ae70SHgdO45o3/t45GbPl2FXREEnUDUMyC4vg804MyAMRBGvkwcT5JwMKhCViLOUT6f3ckuzFq6EWNGg7MY7jh0FVHNmfhFCXsuwTMvjztoM6531ZxinWpGtdBAAvh49dyOV4hCpfvvBgUYUQlpUajkWfh6tngr1uRJgXodmikFdtA61Nho+2oAPPV4ztYirB7nI2OocnbVvLCmOYuVlHifxpdnNBof4hn5G/z2nTEA8z+aGsWLAtfzmqddAPyyNk/9zADbegfIOsSB/9jkvL9vgjD3i8v7BLAnHO/FSm+z8e0TbgqkEYdmqGoyjSOj4AnNT3wc0OniEe6en5CWsonFFR3NeBV8PomOTuyHJ5Ix0AAAA")}
-#settingsDrawer #rowChatBubbles .settings-icon{background-image:url("data:image/webp;base64,UklGRogDAABXRUJQVlA4IHwDAACQFACdASpgAGAAPmEokUWkIigXil1EgAYEsoBnyUAogHyAbwBtMGSAbyTjD/iKDDlHPFnASpOaZ5J3zg+xN6Utzsa3k5orytYQzvp28X+uX9Hv3te2KdJfbayuaKkacPhSMGNWcn/vP7sBR2byinMgnAVKOANrr2fzpxB6cJOyhXWFiRth/4clMzeQ/Dvo4iC8nnPQHhazG7XC+neSAZrjxa0OCsHANPx08pV5YAD+/bjayx2AxLm0MvYrZuTft+hjVaEBXtrCV82M4u1wBB4VTPuyTBbD5MG3rez1ORtcm21cTWLLvcqxdR4Dyvqo6mhklh5pIX8Eoui4ObjW2pjNVutZKqOxSQhN2tS67j2XMR/UXCLFG8fCNoUsVRKbkuEj4oISKqTtwWbnDlMGq00gUnEEZ+dqfPnePMdw7GMGiCxClrJa5CNOjnyE+YAgmA1OGkJ2YBRn2byT9P/8hOpslwXHEfgG5tcAG3PSdffYzVtSBXmFej4H5cfTWeFIklv0AsLtWhekfxOjhiQIjWkcmgTeuz+KOQRzr3bOd5brK5HrK7t9AXAUEzr86tf7c6pAs4HqAU/P+QJ59IM8SWilj5mus93vxELtYb5z5DT/pXtpfxGtRV50ub/CuXc/X2uEk7/0cFDJV2vn4WX826vzf65zthQFcQogj8MgCNqsCnYVG8y+UF6D5y3tdqCN1h7UJFcxCGL/RAlpGJKxu1q15ltI6Rr/0pXMzcD2CaCrMZu/KRrat+P4TSsbsk1NaaoeIS1pz3TxzoPeVR6nFLP16DkDUuzJtbvZXKuKTd1lDr7ogoTJ0pj3ModfZf8uLvCc66AkyE1dYwvzvzaEfN0fng3iWEHRkkZls1s0/hXG5FbA17XAWEZSe4qGyAF0AMqGkDZtFI8vMXqlZTTnuIQXpfVqeaXHQxLJ9bvE6X4bLp05V7Rcc1jxr52KPvlgam/9gQfqMBtNEj3gldY7glFmzliswiH2WAhdecG8TOFiLkykJRcaj59Mll42FveSXDOUzLVC3Klq0Mw2pmXiweFxIOG8tkXcCwwZKH8ZA2yQh1qs5xfntI/GwgY4m+nPRjtL26gxxtAKKgQTL1eIhLM4VYlcSCmw40lqXDxcUgDc8+lG6tuAZUQvD0qY7O3kNOnLXRDxxm7muXg/uBGSNd75xLS8uS37CwKUQAAA")}

@@ -63,7 +63,7 @@
   }
 
   window.__nyGlide = function () {
-    return function () {};
+    return undefined;
   };
 
   var backBtn = document.getElementById("btnChatBack");

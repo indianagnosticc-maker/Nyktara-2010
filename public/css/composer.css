@@ -26,9 +26,9 @@
   height: 36px;
   min-height: 36px;
   max-height: 112px;
-  padding: 7px 8px;
+  padding: 7px 9px;
   border: 1px solid var(--input-border);
-  border-radius: 0;
+  border-radius: var(--radius-md);
   background: var(--input-bg);
   font: inherit;
   font-size: 14px;
@@ -85,13 +85,11 @@
   height: 36px;
   border-radius: var(--radius-btn);
   border: 1px solid var(--btn-border);
-  background: var(--btn-bg);
+  background: var(--btn-grad);
   color: var(--btn-fg);
   display: grid;
   place-items: center;
   flex: none;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.1));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-sm);
 }
 
 .composer-btn:active {
@@ -105,14 +103,14 @@
 }
 
 .send-action-btn {
-  background: var(--btn-bg);
+  background: var(--btn-grad);
   color: var(--text-muted);
   border: 1px solid var(--btn-border);
-  opacity: 0.6;
+  opacity: 0.72;
 }
 
 .send-action-btn.can-send {
-  background: var(--primary-blue);
+  background: var(--primary-grad);
   border-color: var(--hdr-border);
   color: var(--on-primary);
   opacity: 1;
@@ -200,7 +198,7 @@
   height: 24px;
   border-radius: var(--radius-btn);
   border: 1px solid var(--btn-border);
-  background: var(--btn-bg);
+  background: var(--btn-grad);
   display: grid;
   place-items: center;
   color: var(--btn-fg);
@@ -248,7 +246,7 @@
   font-size: 18px;
   border-right: 1px solid var(--border-subtle);
   background: var(--surface-subtle);
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .emoji-tab:last-child {
@@ -279,7 +277,7 @@
   place-items: center;
   font-size: 23px;
   line-height: 1;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
 }
 
 .emoji-item:active {
@@ -325,7 +323,7 @@
   height: 34px;
   border: 1px solid var(--btn-border);
   border-radius: var(--radius-btn);
-  background: var(--btn-bg);
+  background: var(--btn-grad);
   color: var(--btn-fg);
   font-size: 15px;
   font-weight: 700;
@@ -341,12 +339,12 @@
 .fmt-dot {
   width: 16px;
   height: 16px;
-  border-radius: 0;
+  border-radius: 50%;
   border: 1px solid rgba(0, 0, 0, 0.25);
 }
 
 #btnFmt.on {
-  background: var(--primary-blue);
+  background: var(--primary-grad);
   border-color: var(--hdr-border);
   color: var(--on-primary);
 }

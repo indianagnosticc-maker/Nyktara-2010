@@ -3,8 +3,8 @@
   z-index: 92;
   height: 44px;
   overflow: hidden;
-  border-radius: 0;
-  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-strong);
   background: var(--card-bg);
 }
 
@@ -12,11 +12,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 42px;
-  padding: 0 4px;
+  height: 40px;
+  padding: 0 5px;
 }
 
-.ny-em {
+.ny-em,
+.ny-more {
   display: grid;
   place-items: center;
   flex: none;
@@ -31,38 +32,33 @@
   cursor: pointer;
 }
 
-.ny-em.on,
 .ny-em:active,
 .ny-more:active {
   background: var(--row-active);
-  border-color: var(--border-subtle);
+  border-color: var(--border-strong);
+}
+
+.ny-em.on {
+  background: var(--primary-blue-light);
+  border-color: var(--primary-blue);
 }
 
 .ny-more {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  padding: 0;
+  background: var(--btn-grad);
   border: 1px solid var(--btn-border);
-  border-radius: var(--radius-btn);
-  background: var(--btn-bg);
-  color: var(--btn-fg);
-  cursor: pointer;
 }
 
 .ny-more svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: none;
-  stroke: currentColor;
+  stroke: var(--btn-fg);
   stroke-width: 2;
 }
 
 .ny-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
   grid-auto-rows: 38px;
   justify-items: center;
   align-items: center;
@@ -90,10 +86,11 @@
   padding: 0 5px;
   border: 1px solid var(--border-subtle);
   outline: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   color: var(--text-main);
   background: var(--surface-subtle);
   cursor: pointer;
+  font-size: 11px;
 }
 
 .ny-chip.on {
@@ -102,7 +99,7 @@
 }
 
 .ny-chip-em {
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1;
 }
 
@@ -111,20 +108,21 @@
   place-items: center;
   width: 16px;
   height: 16px;
-  border-radius: var(--radius-av);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--av-border);
   object-fit: cover;
   font-size: 9px;
   background: var(--av-bg);
-  color: #ffffff;
 }
 
 .ny-count {
   font-size: 11px;
+  font-weight: 700;
   padding-right: 2px;
 }
 
 :root[data-p-bub="1"] .messages-container .chat-message-row.has-react {
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 :root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble:has(> .ny-chips) {
@@ -134,7 +132,7 @@
 
 :root[data-p-bub="1"] .messages-container .chat-message-row .msg-bubble > .ny-chips {
   position: absolute;
-  bottom: -20px;
+  bottom: -18px;
   left: 4px;
   z-index: 3;
   display: flex;
@@ -167,23 +165,12 @@
   height: 21px;
   min-width: 28px;
   padding: 0 5px;
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
   background: var(--card-bg);
   color: var(--text-main);
   font-size: 11px;
   line-height: 1;
-}
-
-:root[data-p-bub="1"] .messages-container .msg-bubble > .ny-chips .ny-chip-em {
-  font-size: 13px;
-}
-
-:root[data-p-bub="1"] .messages-container .msg-bubble > .ny-chips .ny-chip-em .ny-emoji {
-  width: 14px;
-  height: 14px;
-  vertical-align: -2px;
-  margin: 0;
 }
 
 .ny-emoji {
@@ -200,10 +187,12 @@
   vertical-align: middle;
 }
 
-.ny-chip-em .ny-emoji {
-  width: 17px;
-  height: 17px;
-  vertical-align: -3px;
+.ny-chip-em .ny-emoji,
+:root[data-p-bub="1"] .messages-container .msg-bubble > .ny-chips .ny-chip-em .ny-emoji {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin: 0;
 }
 
 .msg-text .ny-emoji {
@@ -219,8 +208,8 @@
 
 .msg-bubble.emo.emo-2 > .msg-text .ny-emoji,
 .msg-bubble.emo > .msg-text:has(.ny-emoji:nth-of-type(2)) .ny-emoji {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
 }
 
 .msg-bubble.emo.emo-3 > .msg-text .ny-emoji,
