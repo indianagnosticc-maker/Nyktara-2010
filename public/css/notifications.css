@@ -1,26 +1,16 @@
 #ynWrap {
-  --bg: #fff;
-  --fg: #0b1230;
-  --sub: #27324f;
-  --mut: #5b6685;
-  --line: #e8e9f0;
-  --bd: #e6e7ef;
+  --bg: var(--card-bg);
+  --fg: var(--text-main);
+  --sub: var(--text-main);
+  --mut: var(--text-muted);
+  --line: var(--border-subtle);
+  --bd: var(--border-strong);
   position: fixed;
   top: calc(env(safe-area-inset-top, 0px) + 280px);
-  right: 10px;
+  right: 8px;
   z-index: 99999;
-  font-family: Roboto, system-ui, sans-serif;
+  font-family: var(--font-main);
   text-align: left;
-  transition: none;
-}
-
-:root[data-theme=dark] #ynWrap {
-  --bg: #1c1c1e;
-  --fg: #fff;
-  --sub: #dcdfe8;
-  --mut: #9aa0b4;
-  --line: #303034;
-  --bd: #333338;
 }
 
 #ynWrap button {
@@ -29,32 +19,23 @@
   padding: 0;
   font: inherit;
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 }
 
 #ynBub {
   position: relative;
   display: block;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  transition: opacity .24s ease;
-  animation: ynIn .3s ease;
-}
-
-#ynBub:active {
-  transform: scale(.9975);
 }
 
 #ynWrap.gone #ynBub {
-  opacity: 0;
-  pointer-events: none;
+  display: none;
 }
 
 #ynWrap.drag #ynBub {
-  transform: scale(1.08);
   cursor: grabbing;
 }
 
@@ -67,126 +48,88 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-av);
+  border: 1px solid var(--av-border);
   overflow: hidden;
-  background: #7c86a8;
-  color: #fff;
-  font-weight: 600;
+  background: var(--av-bg);
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .yn-av img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
+  border-radius: var(--radius-av);
   object-fit: cover;
   object-position: center;
 }
 
 #ynBub .yn-av {
-  width: 48px;
-  height: 48px;
-  box-sizing: border-box;
-  background-clip: padding-box;
-  border: 0;
-  box-shadow: 0 8px 22px rgba(16, 20, 44, .24), 0 2px 6px rgba(16, 20, 44, .12);
+  width: 44px;
+  height: 44px;
+  padding: 1px;
+  background: var(--av-frame);
+  border: 2px solid var(--primary-blue);
 }
 
 #ynBub b {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #c4000f;
+  top: -3px;
+  right: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 0;
+  background: #c92020;
+  border: 1px solid #ffffff;
 }
 
 #ynCard {
   position: absolute;
   box-sizing: border-box;
   background: var(--bg);
-  box-shadow: 0 14px 40px rgba(16, 20, 44, .16), 0 2px 8px rgba(16, 20, 44, .06);
-  opacity: 0;
-  visibility: hidden;
-  transform: scale(.86);
-  transition: opacity .18s ease, transform .24s cubic-bezier(.4, 0, .2, 1), visibility 0s .24s;
-  will-change: transform, opacity;
+  border: 1px solid var(--bd);
+  border-radius: 0;
+  display: none;
 }
 
 #ynWrap.open #ynCard {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity .24s ease, transform .38s cubic-bezier(.22, 1, .36, 1);
+  display: block;
 }
 
 #ynCard.one {
-  right: 59px;
-  top: 1px;
+  right: 52px;
+  top: 0;
   width: max-content;
   min-width: 180px;
-  max-width: min(260px, calc(100vw - 70px));
-  height: 46px;
-  border-radius: 23px;
-  padding: 0 12px 0 9px;
-  transform-origin: 100% 50%;
+  max-width: min(260px, calc(100vw - 68px));
+  height: 44px;
+  padding: 0 8px;
 }
 
 #ynCard.many {
   right: 0;
-  top: 59px;
-  width: 264px;
-  max-width: calc(100vw - 28px);
-  border-radius: 20px;
-  padding: 3px 10px;
-  transform-origin: calc(100% - 24px) 0;
-}
-
-#ynCard.many::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  right: 18px;
-  width: 12px;
-  height: 12px;
-  background: var(--bg);
-  border-radius: 2px;
-  transform: rotate(45deg);
+  top: 50px;
+  width: 260px;
+  max-width: calc(100vw - 20px);
+  padding: 0;
 }
 
 #ynWrap.left #ynCard.one {
   right: auto;
-  left: 59px;
-  transform-origin: 0 50%;
+  left: 52px;
 }
 
 #ynWrap.left #ynCard.many {
   right: auto;
   left: 0;
-  transform-origin: 24px 0;
-}
-
-#ynWrap.left #ynCard.many::before {
-  right: auto;
-  left: 18px;
 }
 
 #ynWrap.up #ynCard.many {
   top: auto;
-  bottom: 59px;
-  transform-origin: calc(100% - 24px) 100%;
-}
-
-#ynWrap.up.left #ynCard.many {
-  transform-origin: 24px 100%;
-}
-
-#ynWrap.up #ynCard.many::before {
-  top: auto;
-  bottom: -5px;
+  bottom: 50px;
 }
 
 .yn-list {
@@ -198,27 +141,27 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   width: 100%;
-  height: 60px;
+  height: 54px;
+  padding: 0 8px;
   color: var(--fg);
   text-align: left;
+  border-bottom: 1px solid var(--line);
 }
 
-.yn-row + .yn-row::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 56px;
-  right: 0;
-  height: 1px;
-  background: var(--line);
+#ynWrap .yn-row:last-child {
+  border-bottom: 0;
+}
+
+#ynWrap .yn-row:active {
+  background: var(--row-active);
 }
 
 .yn-txt {
   flex: 1;
   min-width: 0;
-  line-height: 17px;
+  line-height: 16px;
 }
 
 .yn-txt strong {
@@ -226,7 +169,9 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-name);
 }
 
 .yn-txt span {
@@ -234,138 +179,87 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--sub);
 }
 
 .yn-row small {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--mut);
 }
 
 .yn-row i {
   flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #c4000f;
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: #c92020;
 }
 
 .yn-row svg {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: var(--mut);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-width: 2;
 }
 
 #ynCard.one .yn-row {
-  height: 46px;
-  gap: 9px;
+  height: 42px;
+  gap: 8px;
+  padding: 0;
 }
 
 #ynCard.one .yn-av {
-  width: 32px;
-  height: 32px;
-}
-
-#ynCard.one .yn-txt {
-  line-height: 15px;
-}
-
-#ynCard.one .yn-txt strong {
-  font-size: 11.5px;
-  font-weight: 700;
-}
-
-#ynCard.one .yn-txt span {
-  font-size: 11.5px;
-  color: var(--fg);
-}
-
-#ynCard.one svg {
-  width: 14px;
-  height: 14px;
+  width: 30px;
+  height: 30px;
 }
 
 #ynCard.many .yn-row {
-  height: 52px;
-  gap: 10px;
+  height: 50px;
 }
 
 #ynCard.many .yn-av {
-  width: 38px;
-  height: 38px;
-}
-
-#ynCard.many .yn-row + .yn-row::before {
-  left: 48px;
+  width: 34px;
+  height: 34px;
 }
 
 #ynDim {
   position: fixed;
   inset: 0;
   z-index: 99997;
-  background: rgba(0, 0, 0, .78);
+  background: rgba(0, 0, 0, 0.72);
   touch-action: none;
-  animation: ynFade .22s ease;
 }
 
 #ynX {
   position: fixed;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 36px);
-  width: 64px;
-  height: 64px;
-  margin-left: -32px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 32px);
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
   box-sizing: border-box;
-  border-radius: 50%;
-  border: 2px solid #fff;
+  border-radius: 0;
+  border: 2px solid #ffffff;
+  background: #222222;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 99998;
   pointer-events: none;
-  transition: transform .18s, background .18s, border-color .18s;
-  animation: ynFade .22s ease;
 }
 
 #ynX svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   fill: none;
-  stroke: #fff;
-  stroke-width: 2.4;
-  stroke-linecap: round;
+  stroke: #ffffff;
+  stroke-width: 2.2;
 }
 
 #ynX.on {
-  background: #c4000f;
-  border-color: #c4000f;
-  transform: scale(1.2);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #ynBub {
-    animation: none;
-  }
-
-  #ynCard {
-    transition: none !important;
-  }
-}
-
-@keyframes ynIn {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes ynFade {
-  from {
-    opacity: 0;
-  }
+  background: #b81f1f;
+  border-color: #ffffff;
 }

@@ -293,11 +293,7 @@ try {
         item.count = (prev ? prev.count : 0) + 1;
         item.ms = item.ms || Date.now();
         items[item.chatId] = item;
-        var hadBubble = !!wrap;
         render();
-        if (hadBubble && bubble.animate) {
-          bubble.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 320, easing: "ease-out" });
-        }
         if (window.yukiSysNotify) window.yukiSysNotify(item.name, item.text, item.chatId);
       },
 

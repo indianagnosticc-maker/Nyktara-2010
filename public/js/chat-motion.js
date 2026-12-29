@@ -62,46 +62,8 @@
     new ResizeObserver(scheduleDockPad).observe(dock);
   }
 
-  window.__nyGlide = function (box) {
-    if (isReduced()) return;
-    var rows = [].slice.call(box.querySelectorAll(".chat-message-row"));
-    var tops = new Map(
-      rows.map(function (row) {
-        return [row, row.getBoundingClientRect().top];
-      })
-    );
-
-    return function () {
-      if (
-        !rows.some(function (row) {
-          return !row.isConnected;
-        }) ||
-        [].some.call(box.querySelectorAll(".chat-message-row"), function (row) {
-          return !tops.has(row);
-        })
-      ) {
-        return;
-      }
-
-      var boxRect = box.getBoundingClientRect();
-      rows.forEach(function (row) {
-        if (!row.isConnected) return;
-        var rect = row.getBoundingClientRect();
-        if (rect.bottom < boxRect.top - 120 || rect.top > boxRect.bottom + 120) return;
-
-        var delta = tops.get(row) - rect.top;
-        if (Math.abs(delta) >= 2 && Math.abs(delta) < 500) {
-          row.getAnimations().forEach(function (anim) {
-            if (anim.id === "ny-slide" || anim.id === "ny-glide") anim.cancel();
-          });
-          var anim = row.animate(
-            [{ transform: "translate3d(0," + delta.toFixed(2) + "px,0)" }, { transform: "translate3d(0,0,0)" }],
-            { duration: 200, easing: "cubic-bezier(.22,1,.36,1)" }
-          );
-          anim.id = "ny-glide";
-        }
-      });
-    };
+  window.__nyGlide = function () {
+    return function () {};
   };
 
   var backBtn = document.getElementById("btnChatBack");

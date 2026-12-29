@@ -59,78 +59,21 @@ try {
         buttons.forEach(function (btn) {
           var label = btn.querySelector(".nl");
           if (label) {
-            label.style.maxWidth = btn.classList.contains("on") ? label.scrollWidth + 4 + "px" : "0px";
+            label.style.maxWidth = "";
           }
         });
       }
 
-      function isReduced() {
-        return (
-          document.documentElement.getAttribute("data-p-rm") === "1" ||
-          (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)
-        );
-      }
-
-      function moveBubble(animate) {
+      function moveBubble() {
         var active = nav.querySelector("button.on");
+        syncLabels();
         if (!active || !active.offsetWidth) {
           nav.classList.remove("has-bubble");
           lastRect = null;
           return;
         }
-
-        if (!animate || !lastRect || isReduced()) {
-          nav.classList.add("bb-init");
-          syncLabels();
-          void nav.offsetWidth;
-          paint(measureBtn(active));
-          nav.classList.add("has-bubble");
-          requestAnimationFrame(function () {
-            nav.classList.remove("bb-init");
-          });
-          return;
-        }
-
-        var saved = buttons.map(function (btn) {
-          var sp = btn.querySelector(".nl");
-          if (!sp) return null;
-          var cs = getComputedStyle(sp);
-          return { sp: sp, mw: cs.maxWidth, ml: cs.marginLeft, op: cs.opacity };
-        });
-
-        nav.classList.add("bb-measure");
-        saved.forEach(function (item) {
-          if (item) {
-            item.sp.style.marginLeft = "";
-            item.sp.style.opacity = "";
-          }
-        });
-        syncLabels();
-        var targetRect = measureBtn(active);
-
-        saved.forEach(function (item) {
-          if (item) {
-            item.sp.style.maxWidth = item.mw;
-            item.sp.style.marginLeft = item.ml;
-            item.sp.style.opacity = item.op;
-          }
-        });
-        void nav.offsetWidth;
-        nav.classList.remove("bb-measure");
-        void nav.offsetWidth;
-        saved.forEach(function (item) {
-          if (item) {
-            item.sp.style.marginLeft = "";
-            item.sp.style.opacity = "";
-          }
-        });
-
-        syncLabels();
-        paint(targetRect);
-
-        nav.classList.remove("jelly");
-        void nav.offsetWidth;
-        nav.classList.add("jelly");
+        paint(measureBtn(active));
+        nav.classList.add("has-bubble");
       }
 
       function scheduleMove() {

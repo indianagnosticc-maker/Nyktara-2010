@@ -1,6 +1,5 @@
 (() => {
   const QUICK = ["❤️", "👍", "🔥", "🥰"];
-  const EASE = "cubic-bezier(.22,1,.36,1)";
   let box = null;
 
   const isReduced = () =>
@@ -14,12 +13,7 @@
     const el = box;
     if (!el) return;
     box = null;
-    el.style.pointerEvents = "none";
-    if (isReduced()) return el.remove();
-    el.animate(
-      [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.85)" }],
-      { duration: 180, easing: "ease", fill: "forwards" }
-    ).onfinish = () => el.remove();
+    el.remove();
   }
 
   function show({ app, menu, left, top, mine, current, pick }) {
@@ -28,14 +22,13 @@
       Math.max(10, Math.min(mine ? left + menu.offsetWidth - w : left, app.clientWidth - w - 10));
     const width = 216;
     const x = placeX(width);
-    const y = top - 56;
+    const y = top - 52;
 
     const popup = (box = makeEl("div", "ny-react"));
     Object.assign(popup.style, {
       left: x + "px",
       top: y + "px",
       width: width + "px",
-      transformOrigin: mine ? "bottom right" : "bottom left",
     });
 
     const makeEmojiBtn = (emoji) => {
@@ -54,32 +47,12 @@
     popup.append(bar);
     app.append(popup);
 
-    if (!isReduced()) {
-      popup.animate(
-        [{ opacity: 0, transform: "scale(.88)" }, { opacity: 1, transform: "none" }],
-        { duration: 220, easing: EASE }
-      );
-      [...bar.children].forEach((child, i) => {
-        child.animate(
-          [{ opacity: 0, transform: "scale(.8)" }, { opacity: 1, transform: "none" }],
-          { duration: 180, delay: 25 + i * 20, easing: EASE, fill: "backwards" }
-        );
-      });
-    }
-
-    const morph = (from, to) => {
-      Object.assign(popup.style, to);
-      if (!isReduced()) popup.animate([from, to], { duration: 360, easing: EASE });
-    };
-    const fadeIn = (node) =>
-      isReduced() || node.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
-
     const closedStyle = {
       width: width + "px",
-      height: "48px",
+      height: "44px",
       left: x + "px",
       top: y + "px",
-      borderRadius: "24px",
+      borderRadius: "0px",
     };
 
     more.onclick = () => {
@@ -92,10 +65,8 @@
       less.setAttribute("aria-label", "Show fewer");
       less.innerHTML = '<svg viewBox="0 0 24 24"><path d="m7 14 5-5 5 5"/></svg>';
       less.onclick = () => {
-        const from = { ...openStyle };
         popup.replaceChildren(bar);
-        morph(from, closedStyle);
-        fadeIn(bar);
+        Object.assign(popup.style, closedStyle);
         menu.classList.add("open");
       };
 
@@ -104,25 +75,13 @@
         width: w + "px",
         height: "230px",
         left: placeX(w) + "px",
-        top: Math.max(64, Math.min(y, app.clientHeight - 242)) + "px",
-        borderRadius: "18px",
+        top: Math.max(58, Math.min(y, app.clientHeight - 242)) + "px",
+        borderRadius: "0px",
       };
 
       popup.replaceChildren(grid, less);
       menu.classList.remove("open");
       Object.assign(popup.style, openStyle);
-      if (isReduced()) return;
-
-      const dx = x - parseFloat(openStyle.left);
-      const dy = y - parseFloat(openStyle.top);
-      popup.animate(
-        [
-          { clipPath: `inset(${dy}px ${w - width - dx}px ${230 - 48 - dy}px ${dx}px round 24px)` },
-          { clipPath: "inset(0px 0px 0px 0px round 18px)" },
-        ],
-        { duration: 180, easing: EASE }
-      );
-      fadeIn(grid);
     };
   }
 
@@ -154,39 +113,9 @@
 
     const scroller = bubble.closest(".messages-container") || bubble.parentElement;
     const pinned = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 4;
-    const before = getComputedStyle(row).marginBottom;
-    const old = bubble.querySelector(":scope > .ny-chips");
-    const had = new Set([...(old?.querySelectorAll(".ny-chip") || [])].map((c) => c.dataset.em));
-    old?.remove();
-
+    bubble.querySelector(":scope > .ny-chips")?.remove();
     chipsCorner(row, msg);
-    const keepBottom = () => {
-      if (pinned) scroller.scrollTo({ top: scroller.scrollHeight, behavior: "instant" });
-    };
-    keepBottom();
-
-    if (isReduced() || !row.isConnected) return;
-
-    bubble.querySelectorAll(":scope > .ny-chips > .ny-chip").forEach((chip) => {
-      if (!had.has(chip.dataset.em)) {
-        chip.animate(
-          [{ opacity: 0, transform: "scale(.4)" }, { opacity: 1, transform: "none" }],
-          { duration: 280, easing: EASE }
-        );
-      }
-    });
-
-    const after = getComputedStyle(row).marginBottom;
-    if (before === after) return;
-    const move = row.animate([{ marginBottom: before }, { marginBottom: after }], {
-      duration: 220,
-      easing: EASE,
-    });
-    const follow = () => {
-      keepBottom();
-      if (move.playState === "running") requestAnimationFrame(follow);
-    };
-    follow();
+    if (pinned) scroller.scrollTo({ top: scroller.scrollHeight, behavior: "instant" });
   }
 
   function chipsPlain(row, msg, uid, person) {
@@ -223,54 +152,12 @@
     bubble.__stop?.();
     const scroller = bubble.closest(".messages-container") || bubble.parentElement;
     const pinned = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 4;
-    const fromH = bubble.offsetHeight;
-    const old = bubble.querySelector(":scope > .ny-chips");
-    const had = new Set([...(old?.querySelectorAll(".ny-chip") || [])].map((c) => c.dataset.em));
-    old?.remove();
-
+    bubble.querySelector(":scope > .ny-chips")?.remove();
     bubble.style.removeProperty("width");
     bubble.__fit = null;
     chipsPlain(row, msg, uid, person);
     window.__nyFit?.();
-    if (isReduced() || !bubble.isConnected) return;
-
-    const toH = bubble.offsetHeight;
-    const fresh = bubble.querySelector(":scope > .ny-chips");
-    fresh?.querySelectorAll(".ny-chip").forEach((chip) => {
-      if (!had.has(chip.dataset.em)) {
-        chip.animate(
-          [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "none" }],
-          { duration: 280, easing: EASE }
-        );
-      }
-    });
-
-    const setProp = (k, v) => bubble.style.setProperty(k, v);
-    const prevPos = bubble.style.position;
-    setProp("box-sizing", "border-box");
-    setProp("overflow", "hidden");
-    if (getComputedStyle(bubble).position === "static") setProp("position", "relative");
-
-    let raf = 0;
-    const start = performance.now();
-    const done = () => {
-      cancelAnimationFrame(raf);
-      bubble.__stop = null;
-      ["box-sizing", "overflow", "height"].forEach((k) => bubble.style.removeProperty(k));
-      bubble.style.position = prevPos;
-    };
-
-    const frame = (now) => {
-      const t = Math.min(1, Math.max(0, (now - start) / 260));
-      const eased = 1 - Math.pow(1 - t, 3);
-      setProp("height", fromH + (toH - fromH) * eased + "px");
-      if (pinned) scroller.scrollTo({ top: scroller.scrollHeight, behavior: "instant" });
-      if (t < 1) raf = requestAnimationFrame(frame);
-      else done();
-    };
-
-    bubble.__stop = done;
-    frame(start);
+    if (pinned) scroller.scrollTo({ top: scroller.scrollHeight, behavior: "instant" });
   }
 
   const isBubbleMode = () => document.documentElement.dataset.pBub === "1";

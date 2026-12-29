@@ -372,10 +372,7 @@ function patchList(container, items) {
       if (oldTop === undefined || !el.animate) return;
       const dy = oldTop - el.getBoundingClientRect().top;
       if (Math.abs(dy) > 1 && Math.abs(dy) < 900) {
-        el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], {
-          duration: 340,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        });
+        return;
       }
     });
   } catch (err) {
@@ -562,64 +559,9 @@ function setTheme(theme, instant) {
   root.classList.add("no-theme-anim");
   let usedTransition = false;
 
-  if (!instant && !reduced && document.startViewTransition) {
-    try {
-      usedTransition = true;
-      const srcEl = window.__themeSrc && Date.now() - window.__themeSrc.t < 1500 ? window.__themeSrc.el : null;
-      const rect = srcEl && srcEl.getBoundingClientRect();
-      const cx = rect && rect.width ? rect.left + rect.width / 2 : innerWidth - 80;
-      const cy = rect && rect.width ? rect.top + rect.height / 2 : 40;
-      const vt = document.startViewTransition(applyTheme);
-
-      vt.ready
-        .then(() => {
-          let vw = innerWidth;
-          let vh = innerHeight;
-          try {
-            const probe = document.createElement("div");
-            probe.style.cssText =
-              "position:fixed;left:0;top:0;width:100lvw;height:100lvh;visibility:hidden;pointer-events:none";
-            document.body.appendChild(probe);
-            const pr = probe.getBoundingClientRect();
-            probe.remove();
-            vw = Math.max(vw, pr.width, document.documentElement.clientWidth);
-            vh = Math.max(vh, pr.height, document.documentElement.clientHeight);
-            if (window.visualViewport) {
-              vw = Math.max(vw, visualViewport.width);
-              vh = Math.max(vh, visualViewport.height);
-            }
-          } catch (err) {
-            console.warn(err);
-          }
-
-          const radius = Math.hypot(Math.max(cx, vw - cx), Math.max(cy, vh - cy)) + 2;
-          const size = Math.ceil((radius * 2) / .7);
-          const grad = "radial-gradient(circle closest-side, #000 70%, transparent 100%)";
-          const frame = (sz, x, y) => ({
-            maskImage: grad,
-            webkitMaskImage: grad,
-            maskRepeat: "no-repeat",
-            webkitMaskRepeat: "no-repeat",
-            maskSize: sz + "px " + sz + "px",
-            webkitMaskSize: sz + "px " + sz + "px",
-            maskPosition: x + "px " + y + "px",
-            webkitMaskPosition: x + "px " + y + "px",
-          });
-
-          root.animate([frame(0, cx, cy), frame(size, cx - size / 2, cy - size / 2)], {
-            duration: 600,
-            easing: "ease-in-out",
-            fill: "both",
-            pseudoElement: "::view-transition-new(root)",
-          });
-        })
-        .catch(() => {});
-
-      vt.finished.then(finish, finish);
-    } catch {
-      applyTheme();
-      finish();
-    }
+  if (false) {
+    applyTheme();
+    finish();
   } else {
     applyTheme();
     requestAnimationFrame(() => requestAnimationFrame(finish));
@@ -1903,7 +1845,7 @@ function openChatView(uid, profile = null) {
     $("chatHeaderTitle").textContent = "Updates";
     $("chatHeaderSubtitle").textContent = "Official announcements";
     $("chatHeaderAvatar").innerHTML =
-      `<img src="${UPDATES_PFP}" alt="Updates" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+      `<img src="${UPDATES_PFP}" alt="Updates" style="width:100%;height:100%;object-fit:cover;border-radius:0">`;
     $("chatHeaderAvatar").style.background = "#0d0d0d";
     clearSearchStateDeferred();
     setChannelComposer(true);
@@ -2749,29 +2691,7 @@ function popIncoming(rows) {
     return;
   }
 
-  rows.forEach((row) => {
-    const sliding = row.getAnimations().some((a) => a.id === "ny-slide");
-    if (sliding) {
-      const wrap = row.querySelector(".msg-bubble-wrap") || row;
-      wrap.animate?.([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 160,
-        easing: "ease-out",
-        fill: "backwards",
-      });
-      return;
-    }
-
-    if (row.animate) {
-      const anim = row.animate(
-        [
-          { opacity: 0, transform: "translate3d(0,10px,0)" },
-          { opacity: 1, transform: "translate3d(0,0,0)" },
-        ],
-        { duration: 240, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }
-      );
-      anim.id = "ny-slide";
-    }
-  });
+  return;
 }
 
 let _seenMarkKey = "";
@@ -3352,17 +3272,7 @@ function setComposerBar(bar, show) {
   );
   bar.classList.toggle("show", show);
   window.__nySyncDockPad?.();
-  if (barRM()) return;
-
-  const timing = { duration: 260, easing: "cubic-bezier(.22,1,.36,1)" };
-  kids.forEach((k, i) => {
-    const d = oldTops[i] - k.getBoundingClientRect().top;
-    if (Math.abs(d) > 1) {
-      const anim = k.animate([{ transform: "translate3d(0," + d + "px,0)" }, { transform: "none" }], timing);
-      anim.id = "ny-slide";
-    }
-  });
-  if (show) bar.animate([{ opacity: 0, transform: "translate3d(0,12px,0)" }, { opacity: 1, transform: "none" }], timing);
+  return;
 }
 
 function clearComposerMode() {
@@ -4237,23 +4147,15 @@ msgsBox.addEventListener("click", (e) => {
     const prevIcon = iconEl;
 
     if (prevWrap) {
-      prevWrap.style.transition = animate ? "transform 0.42s cubic-bezier(0.22, 1.25, 0.36, 1)" : "none";
-      prevWrap.style.transform = "translate3d(0,0,0)";
-      setTimeout(() => {
-        prevWrap.style.transition = "";
-        prevWrap.style.transform = "";
-        prevWrap.style.willChange = "";
-      }, animate ? 440 : 0);
+      prevWrap.style.transition = "none";
+      prevWrap.style.transform = "";
+      prevWrap.style.willChange = "";
     }
     if (prevIcon) {
-      prevIcon.style.transition = "opacity .2s ease";
-      prevIcon.style.opacity = "0";
+      prevIcon.remove();
     }
     if (prevRow) {
-      setTimeout(() => {
-        prevRow.classList.remove("swiping");
-        if (prevIcon) prevIcon.remove();
-      }, animate ? 260 : 0);
+      prevRow.classList.remove("swiping");
     }
 
     row = wrap = iconEl = null;
@@ -5632,49 +5534,7 @@ window.__nyChatJump = (function () {
     shift = Math.max(0, Math.min(shift, box.clientHeight));
     const totalShift = Math.min(box.clientHeight, shift + residualY);
 
-    if (
-      totalShift < 1 ||
-      document.documentElement.getAttribute("data-p-rm") === "1" ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      if (reason === "typing") {
-        $("typingIndicator")?.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 140,
-          easing: "ease-out",
-          fill: "backwards",
-        });
-      }
-      return;
-    }
-
-    const boxRect = box.getBoundingClientRect();
-    const visible = [...box.children]
-      .slice(-30)
-      .filter((el) => el.id !== "typingIndicator")
-      .filter((el) => {
-        const rect = el.getBoundingClientRect();
-        return rect.height && rect.bottom > boxRect.top - totalShift && rect.top < boxRect.bottom + totalShift;
-      });
-
-    visible.forEach((el) => {
-      el.getAnimations().forEach((a) => {
-        if (a.id === "ny-slide") a.cancel();
-      });
-      const anim = el.animate(
-        [{ transform: "translate3d(0," + totalShift.toFixed(2) + "px,0)" }, { transform: "translate3d(0,0,0)" }],
-        { duration: 260, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" }
-      );
-      anim.id = "ny-slide";
-    });
-
-    if (reason === "typing") {
-      $("typingIndicator")?.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 120,
-        delay: 140,
-        easing: "ease-out",
-        fill: "backwards",
-      });
-    }
+    return;
   }
 
   function scrollToBottom(smooth = true, reason) {
@@ -6080,17 +5940,8 @@ window.__nyChatJump = (function () {
     shade.className = "dp-shade";
     wrap.prepend(shade);
 
-    let closing = false;
     function close() {
-      if (closing) return;
-      closing = true;
-      const cs = getComputedStyle(box);
-      const fromBox = { transform: cs.transform, opacity: cs.opacity };
-      const fromShade = getComputedStyle(shade).opacity;
-      box.getAnimations().concat(shade.getAnimations()).forEach((a) => a.cancel());
-      const t = timing(420, "cubic-bezier(.45,0,.2,1)");
-      shade.animate([{ opacity: fromShade }, { opacity: 0 }], t);
-      box.animate([fromBox, { opacity: 1, offset: .6 }, closedFrame], t).onfinish = () => wrap.remove();
+      wrap.remove();
     }
 
     wrap.addEventListener("click", (e) => {
@@ -6098,21 +5949,6 @@ window.__nyChatJump = (function () {
     });
 
     document.body.appendChild(wrap);
-    const btnRect = $("btnHeaderProfile").getBoundingClientRect();
-    box.style.transformOrigin =
-      btnRect.left + btnRect.width / 2 - box.offsetLeft + "px " +
-      (btnRect.top + btnRect.height / 2 - box.offsetTop) + "px";
-
-    const img = box.querySelector("img");
-    box.style.opacity = shade.style.opacity = "0";
-    Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 120))]).then(() =>
-      requestAnimationFrame(() => {
-        if (closing || !wrap.isConnected) return;
-        const t = timing(560, "cubic-bezier(.22,1,.36,1)");
-        shade.animate([{ opacity: 0 }, { opacity: 1 }], t);
-        box.animate([closedFrame, { opacity: 1, offset: .3 }, openFrame], t);
-      })
-    );
   };
 
   window.__yMyPage = () => myPage();
@@ -6290,7 +6126,6 @@ window.__nyChatJump = (function () {
   const track = $("panesTrack");
 
   const order = { home: 0, groups: 1, square: 2 };
-  const ease = "cubic-bezier(0.3, 0.7, 0.2, 1)";
   let currentTab = "home";
   let cancelSlide = null;
 
@@ -6340,22 +6175,7 @@ window.__nyChatJump = (function () {
     groupsView.hidden = !toGroups;
     panesWrap.style.display = toGroups ? "none" : "";
 
-    if (instant || !incoming.animate || isReduced()) return;
     scrollBody.scrollTop = 0;
-    scrollBody.style.overflowX = "clip";
-    const anim = incoming.animate(
-      [{ transform: "translate3d(" + dir * 28 + "%,0,0)", opacity: .4 }, { transform: "translate3d(0,0,0)", opacity: 1 }],
-      { duration: 220, easing: ease }
-    );
-    const done = () => {
-      cancelSlide = null;
-      anim.cancel();
-      scrollBody.style.overflowX = "";
-    };
-    cancelSlide = done;
-    anim.onfinish = () => {
-      if (cancelSlide === done) done();
-    };
   }
 
   nav.addEventListener("click", (e) => {
@@ -6603,113 +6423,17 @@ window.__nyChatJump = (function () {
       p.classList.remove("in");
       p.classList.add("out");
       clearInterval(K);
-      setTimeout(() => {
-        p.remove();
-        if (C) document.getElementById("botNav")?.classList.remove("profile-dock-open")
-      }, 560)
+      p.remove();
+      if (C) document.getElementById("botNav")?.classList.remove("profile-dock-open");
     }
     function B(y) {}let U = null, F = null;
     function se(y) {
       if (q === y) return;
-      F?.cancel?.();
-      const T = p.querySelector(".pc-card");
-      const G = T?.getBoundingClientRect();
-      const N = p.querySelector(".pc-card .pc-bg");
-      const O = p.querySelector(".pc-card .pc-av > img");
-      const le = p.querySelector(".pc-card .pc-bg > img");
-      const Z = y ? O?.getBoundingClientRect() : N?.getBoundingClientRect();
-      if (y && Z && Z.width > 0 && Z.height > 0) U = {
-        left: Z.left,
-        top: Z.top,
-        width: Z.width,
-        height: Z.height
-      };
       q = y;
       p.querySelector(".pc-pop")?.remove();
-      p.classList.add("pc-flight");
+      p.classList.remove("pc-flight");
       p.classList.toggle("tall", y);
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        const X = y ? N?.getBoundingClientRect() : U;
-        const fe = y ? O : le;
-        if (!Z || !X || !fe || !Z.width || !Z.height || !X.width || !X.height || !fe.src || !fe.animate) {
-          p.classList.remove("pc-flight");
-          requestAnimationFrame(re);
-          return
-        }
-        const we = X.left - Z.left, d = X.top - Z.top;
-        const h = X.width / Z.width, f = X.height / Z.height;
-        const k = G;
-        const M = T?.getBoundingClientRect();
-        const L = y && k && M ? Math.max(0, k.top - M.top) : 0;
-        const W = d + L * .5;
-        const Q = new Image;
-        Q.src = fe.currentSrc || fe.src;
-        Object.assign(Q.style, {
-          position: "fixed",
-          left: Z.left + "px",
-          top: Z.top + "px",
-          width: Z.width + "px",
-          height: Z.height + "px",
-          margin: "0",
-          padding: "0",
-          display: "block",
-          objectFit: "cover",
-          objectPosition: y ? "center" : "50% 30%",
-          borderRadius: y ? "50%" : "24px",
-          zIndex: "2147483000",
-          pointerEvents: "none",
-          transformOrigin: "top left",
-          transform: "translate3d(0,0,0) scale(1)",
-          willChange: "transform,border-radius",
-          backfaceVisibility: "hidden",
-          boxShadow: "0 4px 18px rgba(0,0,0,.14)"
-        });
-        document.body.appendChild(Q);
-        if (N) N.style.setProperty("opacity", "0", "important");
-        if (O) O.style.setProperty("opacity", "0", "important");
-        const ee = Q.animate(y ? [{
-          transform: "translate3d(0,0,0) scale(1)",
-          borderRadius: "50%",
-          offset: 0,
-          easing: "cubic-bezier(.16,1,.3,1)"
-        }, {
-          transform: `translate3d(${we}px,${W}px,0) scale(${h},${f})`,
-          borderRadius: "24px",
-          offset: .5,
-          easing: "linear"
-        }, {
-          transform: `translate3d(${we}px,${d}px,0) scale(${h},${f})`,
-          borderRadius: "24px",
-          offset: 1
-        }] : [{
-          transform: "translate3d(0,0,0) scale(1)",
-          borderRadius: "24px",
-          offset: 0,
-          easing: "cubic-bezier(.16,1,.3,1)"
-        }, {
-          transform: `translate3d(${we}px,${W}px,0) scale(${h},${f})`,
-          borderRadius: "50%",
-          offset: .5,
-          easing: "cubic-bezier(.22,1,.36,1)"
-        }, {
-          transform: `translate3d(${we}px,${d}px,0) scale(${h},${f})`,
-          borderRadius: "50%",
-          offset: 1
-        }], { duration: 620, easing: "linear", fill: "forwards" });
-        F = ee;
-        const ne = () => {
-          Q.remove();
-          if (N) N.style.removeProperty("opacity");
-          if (O) O.style.removeProperty("opacity");
-          if (F === ee) {
-            F = null;
-            p.classList.remove("pc-flight")
-          }
-        };
-        ee.onfinish = ne;
-        ee.oncancel = ne;
-        requestAnimationFrame(re)
-      }))
+      requestAnimationFrame(re);
     }
     function ve() {
       p.querySelector(".pc-pop")?.remove();
@@ -7456,7 +7180,7 @@ window.__nyChatJump = (function () {
 
   const style = document.createElement("style");
   style.textContent =
-    ".groups-lock-notice{display:block;margin:10px 0;padding:11px 13px;border:1px solid rgba(239,68,68,.24);border-radius:10px;background:rgba(239,68,68,.09);color:#ef4444;font-size:13px;line-height:1.5;font-weight:500}";
+    ".groups-lock-notice{display:block;margin:10px;padding:10px;border:1px solid var(--danger-text);border-radius:0;background:var(--surface-subtle);color:var(--danger-text);font-size:12.5px;line-height:1.45;font-weight:400}";
   document.head.appendChild(style);
 
   const root = makeEl("div");
@@ -9749,18 +9473,7 @@ ${g}
   const rootBoost = ":root:root:root:root:root:root:root:root";
   const style = document.createElement("style");
   style.id = "pcCircle";
-  style.textContent = `@media (max-width:899px){
-${rootBoost} #appShell .pc-wrap .pc-card{transform-origin:50% 100%;clip-path:none}
-${rootBoost} #appShell .pc-wrap.in .pc-card{animation:yRise .85s cubic-bezier(.16,1,.3,1) both}
-${rootBoost} #appShell .pc-wrap.out .pc-card{animation:yDrop .52s cubic-bezier(.4,0,.2,1) both}
-}
-@keyframes yRise{from{transform:translateY(100%)}to{transform:none}}
-@keyframes yDrop{from{transform:none}to{transform:translateY(104%)}}
-${rootBoost} #appShell .pc-wrap .pc-card .pc-bg{transform:none!important;filter:none!important;opacity:0!important;clip-path:circle(32px at var(--ax,48px) var(--ay,72px));transition:clip-path .7s cubic-bezier(.32,.72,0,1),opacity .2s ease .4s!important}
-${rootBoost} #appShell .pc-wrap.tall .pc-card .pc-bg{opacity:1!important;clip-path:circle(100% at 50% 50%);transition:clip-path .7s cubic-bezier(.32,.72,0,1),opacity .15s ease!important}
-${rootBoost} #appShell .pc-wrap .pc-card .pc-av>img{filter:none!important;transition:opacity .2s ease .25s!important}
-${rootBoost} #appShell .pc-wrap.tall .pc-card .pc-av>img{opacity:0;transition-delay:0s!important}
-:root[data-p-rm="1"]:root:root:root:root:root:root:root #appShell .pc-wrap :is(.pc-card,.pc-bg){transition:none!important}`;
+  style.textContent = "";
   document.head.appendChild(style);
 })();
 
@@ -9788,7 +9501,7 @@ ${rootBoost} #appShell .pc-wrap.tall .pc-card .pc-av>img{opacity:0;transition-de
       "min-height": "0",
       "max-height": "none",
       "aspect-ratio": "auto",
-      "border-radius": Math.min(V, re) / 2 * Math.min(1, I * 1.6) + "px",
+      "border-radius": "0px",
       overflow: "hidden",
       opacity: String(1 - n(q * 1.4 - .3, 0, 1)),
       filter: "none",
@@ -9821,7 +9534,7 @@ ${rootBoost} #appShell .pc-wrap.tall .pc-card .pc-av>img{opacity:0;transition-de
         transform: "translate3d(" + U.toFixed(2) + "px," + F.toFixed(2) + "px,0)",
         "text-align": I > .5 ? "center" : "left",
         "z-index": "4",
-        "text-shadow": I < .5 ? "0 1px 8px rgba(0,0,0,.55)" : "none",
+        "text-shadow": "none",
         transition: "none",
         "pointer-events": "none"
       })
@@ -9926,9 +9639,9 @@ ${rootBoost} #appShell .pc-wrap.tall .pc-card .pc-av>img{opacity:0;transition-de
         "touch-action": "none",
         contain: "layout paint",
         "will-change": "clip-path",
-        transition: "transform .45s cubic-bezier(.22,1,.36,1)"
+        transition: "none"
       });
-      const ie = parseFloat(getComputedStyle(Y).borderBottomLeftRadius) || 28;
+      const ie = 0;
       t(de, {
         position: "absolute",
         right: "auto",
@@ -10082,12 +9795,12 @@ ${rootBoost} #appShell .pc-wrap.tall .pc-card .pc-av>img{opacity:0;transition-de
       }
       if (v.pull) t(R, { translate: "0 " + v.pull + "px" });
       else R.style.removeProperty("translate");
-      t(R, { "clip-path": "inset(" + ee + "px 0 0 0 round " + D.rad + "px)" });
+      t(R, { "clip-path": "none" });
       const ke = e(Ae / j, 1, ce), J = e(Ee + Ae / 2, j / 2, ce);
       const me = e(j / 2, D.rad, ce) + "px ", ye = e(j / 2, 0, ce) + "px";
       t(Y, {
         transform: "translate3d(" + (H - H * ke) / 2 + "px," + (ee + J - j * ke / 2) + "px,0) scale(" + ke + ")",
-        "clip-path": "inset(0 " + e((H - j) / 2, 0, ce) + "px round " + me + me + ye + " " + ye + ")"
+        "clip-path": "none"
       });
       Se.style.opacity = String(ce);
       R.style.setProperty("--pcq", ce.toFixed(3));
@@ -10139,7 +9852,7 @@ ${rootBoost} #appShell .pc-wrap.tall .pc-card .pc-av>img{opacity:0;transition-de
     const _ = (R, Y) => {
       if (!p || Y.closest(".pc-sheet-wrap, .pc-pop, .pc-x, .pc-btns, .pc-chip") || !Y.closest(".pc-card")) return false;
       cancelAnimationFrame(v.raf);
-      t(p.c, { transition: "transform .45s cubic-bezier(.22,1,.36,1)" });
+      t(p.c, { transition: "none" });
       re = true;
       A = ve = z = false;
       K = U = R;
@@ -10198,11 +9911,11 @@ ${rootBoost} #appShell .pc-wrap.tall .pc-card .pc-av>img{opacity:0;transition-de
         }
         v.pull = 0;
         t(p.c, {
-          transition: "translate .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1)"
+          transition: "none"
         });
         S();
         setTimeout(() => {
-          if (p) t(p.c, { transition: "transform .45s cubic-bezier(.22,1,.36,1)" })
+          if (p) t(p.c, { transition: "none" })
         }, 460)
       }
       q(se < -.35 ? 1 : se > .35 ? 0 : v.p > .5 ? 1 : 0)
