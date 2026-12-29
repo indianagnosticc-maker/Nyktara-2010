@@ -720,8 +720,10 @@ span.pc-b[data-plat=reddit] {
 
 .pc-sh-top {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  text-align: center;
+  gap: 8px;
   margin: 34px 0 14px;
 }
 
