@@ -6454,7 +6454,7 @@ window.__nyChatJump = (function () {
       p.appendChild(T);
       {
         const G = p.getBoundingClientRect(), N = p.querySelector(b ? ".pc-linkbtn" : ".pc-dots").getBoundingClientRect();
-        T.style.right = Math.max(10, G.right - N.right) + "px";
+        T.style.right = "10px";
         const O = N.top - G.top - 20, le = G.bottom - N.bottom - 20, Z = T.scrollHeight;
         const X = Z <= O || Z > le && O > le;
         T.style.top = X ? "auto" : N.bottom - G.top + 10 + "px";

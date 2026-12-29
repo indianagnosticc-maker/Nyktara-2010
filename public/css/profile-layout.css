@@ -436,6 +436,8 @@ span.pc-b[data-plat=reddit] {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-sm);
 }
 
 .pc-main {
@@ -445,6 +447,8 @@ span.pc-b[data-plat=reddit] {
   background: var(--primary-blue);
   border-color: var(--hdr-border);
   color: var(--on-primary);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-sm);
 }
 
 .pc-btns.pc-linkbtn .pc-main {
@@ -1032,6 +1036,8 @@ span.pc-b[data-plat=reddit] {
   color: var(--on-primary);
   font-size: 13.5px;
   font-weight: 700;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.1));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), var(--shadow-sm);
 }
 
 .pc-save:active {
