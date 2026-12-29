@@ -732,13 +732,6 @@ svg {
   font-weight: 700;
 }
 
-#hdrPop,
-#btnHdrHome,
-#btnSearchToSlide,
-#btnSlideToSearch {
-  display: none;
-}
-
 .chat-skel {
   display: flex;
   flex-direction: column;

@@ -203,11 +203,18 @@ const esc = (val) =>
     "'": "&#39;",
   })[ch]);
 
-const PRESET_PFPS = Array.isArray(window.PRESET_PFPS) && window.PRESET_PFPS.length ? window.PRESET_PFPS : [];
+const DEFAULT_PRESET_PFPS = Array.from({ length: 28 }, (_, i) => `/avatar-${i + 1}.jpg`);
+const getPresetPfps = () =>
+  Array.isArray(window.PRESET_PFPS) && window.PRESET_PFPS.length ? window.PRESET_PFPS : DEFAULT_PRESET_PFPS;
+const PRESET_PFPS = getPresetPfps();
 
 const pfpSrc = (val) => {
-  const m = /^preset:(\d+)$/.exec(val || "");
-  return m ? PRESET_PFPS[(+m[1] - 1) % PRESET_PFPS.length] || PRESET_PFPS[0] : val;
+  const raw = typeof val === "string" ? val.trim() : "";
+  if (!raw) return "";
+  const m = /^preset:(\d+)$/.exec(raw);
+  if (!m) return raw;
+  const list = getPresetPfps();
+  return list[(+m[1] - 1) % list.length] || list[0];
 };
 window.pfpSrc = pfpSrc;
 
@@ -219,7 +226,7 @@ const pfpHash = (str) => {
 };
 
 const presetIdxFor = (target) => {
-  const total = PRESET_PFPS.length;
+  const total = getPresetPfps().length;
   if (typeof target === "string") return (pfpHash(target) % total) + 1;
   try {
     if (target && typeof currentProfile !== "undefined" && target === currentProfile) {
@@ -237,7 +244,10 @@ const presetIdxFor = (target) => {
   return (pfpHash(target && (target.uid || target.username || target.display)) % total) + 1;
 };
 
-const pfpFallback = (target) => PRESET_PFPS[presetIdxFor(target) - 1];
+const pfpFallback = (target) => {
+  const list = getPresetPfps();
+  return list[presetIdxFor(target) - 1] || list[0];
+};
 window.pfpFallback = pfpFallback;
 
 const PFP_FORCE_FROM = Date.UTC(2026, 11, 12, 4, 0, 0);
@@ -1434,9 +1444,10 @@ function renderDirectsList() {
     const bgColor = getAvColor(prof.username || name);
     const isPinned = pinned.includes(conv.otherUid);
     const isMuted = muted.includes(conv.otherUid);
-    const avatarHtml = prof.photoURL
-      ? `<img src="${esc(pfpSrc(prof.photoURL))}" data-pfp-key="${esc(conv.otherUid)}" alt="Avatar" ${PFP_ERR}>`
-      : `<img src="${pfpFallback(prof)}" alt="Avatar">`;
+    const resolvedPhoto = prof.photoURL ? pfpSrc(prof.photoURL) : "";
+    const avatarHtml = resolvedPhoto
+      ? `<img src="${esc(resolvedPhoto)}" data-pfp-key="${esc(conv.otherUid)}" alt="Avatar" ${PFP_ERR}>`
+      : `<img src="${esc(pfpFallback(prof))}" data-pfp-key="${esc(conv.otherUid)}" alt="Avatar" ${PFP_ERR}>`;
 
     const peerSeenTs = conv.data.seenAt && conv.data.seenAt[conv.otherUid];
     const peerSeenMs = toMs(peerSeenTs);
@@ -9570,7 +9581,9 @@ ${g}
   });
   document.addEventListener("error", m => {
     const v = m.target;
-    if (v.tagName === "IMG" && v.closest(".pc-wrap")) v.style.setProperty("visibility", "hidden", "important")
+    if (v.tagName === "IMG" && v.closest(".pc-wrap") && !v.getAttribute("onerror")) {
+      v.style.setProperty("visibility", "hidden", "important");
+    }
   }, true);
   const w = () => {
     try {
@@ -9600,374 +9613,13 @@ ${g}
   }
 
   function g(m) {
-    const v = { p: 0, pull: 0, raf: 0 };
-    let p = null;
-    const C = () => {
-      const R = m.querySelector(".pc-card");
-      if (!R || R.dataset.hx) return;
-      const Y = R.querySelector(".pc-bg"), de = R.querySelector(".pc-id"), te = R.querySelector(".pc-scroll"), ge = R.querySelector(".pc-btns");
-      if (!Y || !de || !te || !ge) return;
-      R.dataset.hx = "1";
-      R.appendChild(de);
-      const Se = document.createElement("div");
-      Se.className = "pc-dock";
-      te.querySelectorAll(":scope > .pc-meta, :scope > .pc-chips").forEach(ue => ue.classList.contains("pc-meta") ? Se.prepend(ue) : Se.append(ue));
-      R.appendChild(Se);
-      R.querySelectorAll(".pc-head, .pc-sp").forEach(ue => t(ue, { display: "none" }));
-      Y.querySelectorAll("img, .pc-ph").forEach(u);
-      p = {
-        c: R,
-        cover: Y,
-        title: de,
-        scroll: te,
-        btns: ge,
-        dock: Se,
-        shade: l(Y)
-      };
-      p.shade.style.transition = "none";
-      if (window.ResizeObserver) new ResizeObserver(() => S()).observe(R);
-      S()
-    };
-    const E = R => {
-      const { c: Y, cover: de, title: te, scroll: ge, btns: Se } = p;
-      const ue = R + "|" + ge.textContent.length + "|" + te.textContent.length + "|" + ge.children.length;
-      if (p.m && p.mKey === ue) return p.m;
-      const H = ge.querySelector(".pc-bio"), D = te.querySelector(".pc-user"), j = te.querySelector(".pc-name");
-      t(Y, {
-        overflow: "hidden",
-        "min-height": "0",
-        "touch-action": "none",
-        contain: "layout paint",
-        "will-change": "clip-path",
-        transition: "none"
-      });
-      const ie = 0;
-      t(de, {
-        position: "absolute",
-        right: "auto",
-        bottom: "auto",
-        margin: "0",
-        padding: "0",
-        "min-height": "0",
-        "max-height": "none",
-        "aspect-ratio": "auto",
-        overflow: "hidden",
-        opacity: "1",
-        visibility: "visible",
-        cursor: "pointer",
-        transform: "none",
-        filter: "none",
-        transition: "none",
-        "clip-path": "none",
-        "mask-image": "none",
-        "-webkit-mask-image": "none",
-        "will-change": "transform,clip-path",
-        "transform-origin": "0 0"
-      });
-      t(te, {
-        display: "flex",
-        "flex-direction": "column",
-        "align-items": "flex-start",
-        "text-align": "left",
-        position: "absolute",
-        left: "0",
-        top: "0",
-        margin: "0",
-        padding: "0",
-        width: "max-content",
-        "max-width": R - 36 + "px",
-        "z-index": "4",
-        "pointer-events": "none",
-        transition: "none",
-        "will-change": "transform"
-      });
-      t(Y.querySelector(".pc-body"), { position: "static", padding: "0", height: "auto" });
-      t(Se, {
-        position: "absolute",
-        left: "auto",
-        right: "14px",
-        top: "14px",
-        bottom: "auto",
-        margin: "0",
-        "z-index": "7"
-      });
-      t(ge, {
-        position: "absolute",
-        left: "0",
-        right: "0",
-        padding: "0 16px",
-        margin: "0",
-        "max-height": "none",
-        overflow: "hidden auto",
-        transition: "none",
-        "touch-action": "none",
-        "z-index": "3"
-      });
-      if (j && !p.nB) {
-        j.style.removeProperty("font-size");
-        p.nB = parseFloat(getComputedStyle(j).fontSize) || 19
-      }
-      const Ce = le => le && t(le, {
-        height: "auto",
-        opacity: "1",
-        overflow: "hidden",
-        "white-space": "nowrap"
-      });
-      const ce = le => le && t(le, {
-        height: "0px",
-        width: "0px",
-        opacity: "0",
-        overflow: "hidden",
-        "white-space": "nowrap"
-      });
-      const Ae = () => {
-        let le = 0;
-        for (const Z of ge.children) if (Z.offsetHeight) le = Math.max(le, Z.offsetTop - (Z.offsetParent === ge ? 0 : ge.offsetTop) + Z.offsetHeight);
-        return le
-      };
-      if (H) t(H, { "white-space": "pre-wrap" });
-      if (j) t(j, { "font-size": "17px" });
-      ce(D);
-      if (H) t(H, { height: "0px", opacity: "0", overflow: "hidden" });
-      const Ee = te.offsetHeight || 22, y = te.offsetWidth || 120, T = Ae();
-      if (H) t(H, { height: "auto", opacity: "1" });
-      const G = Ae();
-      if (j) t(j, { "font-size": p.nB + "px" });
-      if (D) {
-        t(D, { width: "auto", height: "auto", opacity: "1" })
-      }
-      const N = te.offsetHeight || 44, O = D ? D.offsetHeight : 0;
-      p.m = {
-        th17: Ee,
-        tw17: y,
-        thBn: N - O,
-        userNat: O,
-        n0: T,
-        bioNat: Math.max(0, G - T),
-        nameEl: j,
-        usr: D,
-        bio: H,
-        dh: p.dock.offsetHeight,
-        rad: ie
-      };
-      if (D) t(D, {
-        position: "absolute",
-        left: "0",
-        top: "100%",
-        "white-space": "nowrap"
-      });
-      if (H) t(H, { height: "auto" });
-      p.m.nameH = j ? j.offsetHeight : 24;
-      t(te, { "transform-origin": "0 0" });
-      p.mKey = ue;
-      return p.m
-    };
-    const S = () => {
-      if (!p || !p.c.isConnected) return;
-      const { c: R, cover: Y, title: de, scroll: te, btns: ge, shade: Se } = p, ue = m.clientHeight || innerHeight, H = R.clientWidth;
-      if (!H) return;
-      const D = E(H);
-      const j = Math.round(Math.min(H, ue * .52)), ie = n(v.p, 0, 1), Ce = n(ie / .7, 0, 1), ce = Ce * Ce * (3 - 2 * Ce), Ae = 94, Ee = 49;
-      const y = n((ie - .25) / .75, 0, 1), T = D.dh ? D.dh + 30 : 0;
-      const G = Ee + Ae + 14, N = G + D.nameH + 4;
-      const O = Math.min(ue - 40, j + T);
-      const le = Math.min(ue - 40, D.bioNat ? Math.max(O, j + 6 + D.bioNat + T) : O);
-      const Z = Math.min(O, N + (T || 24));
-      const X = (O - Z) / .7, fe = (le - O) / .3, we = X > 0 && fe > 0 ? 2 * X * fe / (X + fe) : 0;
-      const d = ie < .7 ? Ce : (ie - .7) / .3, h = ie < .7 ? Z : O, f = ie < .7 ? O : le;
-      const k = ie < .7 ? 0 : we * .3, M = ie < .7 ? we * .7 : 0, L = d * d, W = L * d;
-      R.dataset.p = ie;
-      const Q = (2 * W - 3 * L + 1) * h + (W - 2 * L + d) * k + (-2 * W + 3 * L) * f + (W - L) * M, ee = le - Q;
-      const ne = H + "|" + le + "|" + j;
-      if (p.k !== ne || p.km !== D) {
-        p.k = ne;
-        p.km = D;
-        t(R, { height: le + "px", "max-height": le + "px" });
-        t(Y, {
-          left: "0",
-          top: "0",
-          width: "100%",
-          height: j + "px",
-          "border-radius": "0"
-        });
-        t(te, { top: j + 6 + "px", bottom: D.dh + 24 + "px" });
-        if (D.nameEl) t(D.nameEl, { "font-size": p.nB + "px" })
-      }
-      if (v.pull) t(R, { translate: "0 " + v.pull + "px" });
-      else R.style.removeProperty("translate");
-      t(R, { "clip-path": "none" });
-      const ke = e(Ae / j, 1, ce), J = e(Ee + Ae / 2, j / 2, ce);
-      const me = e(j / 2, D.rad, ce) + "px ", ye = e(j / 2, 0, ce) + "px";
-      t(Y, {
-        transform: "translate3d(" + (H - H * ke) / 2 + "px," + (ee + J - j * ke / 2) + "px,0) scale(" + ke + ")",
-        "clip-path": "none"
-      });
-      Se.style.opacity = String(ce);
-      R.style.setProperty("--pcq", ce.toFixed(3));
-      const xe = e(17 / p.nB, 1, ce), he = D.tw17;
-      t(de, {
-        transform: "translate3d(" + e((H - he) / 2, 18, ce) + "px," + (ee + e(G, j - D.nameH - D.userNat - 14, ce)) + "px,0) scale(" + xe + ")"
-      });
-      if (D.usr) t(D.usr, { opacity: String(y) });
-      if (D.bio) t(D.bio, { opacity: String(y) });
-      const pe = e(N - j - 6, 0, ce);
-      t(te, {
-        transform: "translate3d(0," + (ee + pe) + "px,0)",
-        "clip-path": "inset(0 0 " + Math.max(0, ee + pe) + "px 0)"
-      });
-      [ge, R.querySelector(".pc-grab"), R.querySelector(".pc-x")].forEach(Le => t(Le, { translate: "0 " + ee + "px", transition: "none" }))
-    };
-    const I = (() => {
-      const R = .32, Y = .72, de = 0, te = 1, ge = 3 * R, Se = 3 * (de - R) - ge, ue = 1 - ge - Se, H = 3 * Y, D = 3 * (te - Y) - H, j = 1 - H - D;
-      const ie = Ae => ((ue * Ae + Se) * Ae + ge) * Ae, Ce = Ae => ((j * Ae + D) * Ae + H) * Ae, ce = Ae => (3 * ue * Ae + 2 * Se) * Ae + ge;
-      return Ae => {
-        let Ee = Ae;
-        for (let y = 0; y < 8; y++) {
-          const T = ie(Ee) - Ae;
-          if (Math.abs(T) < 1e-5) break;
-          const G = ce(Ee);
-          if (Math.abs(G) < 1e-6) break;
-          Ee -= T / G
-        }
-        return Ce(n(Ee, 0, 1))
-      }
-    })();
-    const q = R => {
-      cancelAnimationFrame(v.raf);
-      if (a()) {
-        v.p = R;
-        S();
-        return
-      }
-      const Y = v.p, de = performance.now(), te = 420 + 380 * Math.abs(R - Y);
-      const ge = Se => {
-        const ue = n((Se - de) / te, 0, 1);
-        v.p = Y + (R - Y) * (1 - Math.pow(1 - ue, 3));
-        S();
-        if (ue < 1) v.raf = requestAnimationFrame(ge)
-      };
-      v.raf = requestAnimationFrame(ge)
-    };
-    let K = 0, ae = 0, V = 0, re = false, A = false, B = 0, U = 0, F = 0, se = 0, ve = false, z = false;
-    const _ = (R, Y) => {
-      if (!p || Y.closest(".pc-sheet-wrap, .pc-pop, .pc-x, .pc-btns, .pc-chip") || !Y.closest(".pc-card")) return false;
-      cancelAnimationFrame(v.raf);
-      t(p.c, { transition: "none" });
-      re = true;
-      A = ve = z = false;
-      K = U = R;
-      ae = v.p;
-      V = p.scroll.scrollTop;
-      F = performance.now();
-      se = 0;
-      return true
-    };
-    const oe = R => {
-      const Y = R - K, de = performance.now();
-      se = (R - U) / Math.max(1, de - F);
-      U = R;
-      F = de;
-      if (!A && Math.abs(Y) < 6) return;
-      A = true;
-      if (z) return;
-      v.pull = 0;
-      const te = p.scroll;
-      if (ae > .9 && te.scrollHeight > te.clientHeight + 1 && (Y < 0 || V > 0)) {
-        ve = true;
-        te.scrollTop = V - Y;
-        return
-      }
-      if (ae < .01 && Y > 0) {
-        v.p = 0;
-        v.pull = Y;
-        S();
-        return
-      }
-      if (Y < -22 && ae < .5) {
-        z = true;
-        w();
-        q(1);
-        return
-      }
-      if (Y > 22 && ae > .5) {
-        z = true;
-        w();
-        q(0);
-        return
-      }
-      v.p = n(ae - Y / 300, 0, 1);
-      S()
-    };
-    const be = () => {
-      if (!re) return;
-      re = false;
-      if (!A) return;
-      B = performance.now() + 350;
-      if (ve || z) return;
-      if (v.pull) {
-        if (v.pull > 70 || se > .6) {
-          m._close?.();
-          return
-        }
-        v.pull = 0;
-        t(p.c, {
-          transition: "none"
-        });
-        S();
-        setTimeout(() => {
-          if (p) t(p.c, { transition: "none" })
-        }, 460)
-      }
-      q(se < -.35 ? 1 : se > .35 ? 0 : v.p > .5 ? 1 : 0)
-    };
-    m.addEventListener("touchstart", R => _(R.touches[0].clientY, R.target), { passive: true });
-    m.addEventListener("touchmove", R => {
-      if (!re) return;
-      R.preventDefault();
-      oe(R.touches[0].clientY)
-    }, { passive: false });
-    m.addEventListener("touchend", be);
-    m.addEventListener("touchcancel", be);
-    m.addEventListener("mousedown", R => {
-      if (R.button || !_(R.clientY, R.target)) return;
-      const Y = te => oe(te.clientY), de = () => {
-        removeEventListener("mousemove", Y);
-        removeEventListener("mouseup", de);
-        be()
-      };
-      addEventListener("mousemove", Y);
-      addEventListener("mouseup", de)
-    });
-    m.addEventListener("click", R => {
-      const Y = R.target.closest(".pc-bg");
-      if (performance.now() < B || Y) {
-        R.stopPropagation();
-        R.preventDefault()
-      }
-      if (Y && performance.now() >= B) {
-        w();
-        q(v.p > .5 ? 0 : 1)
-      }
-    }, true);
-    m.addEventListener("dragstart", R => R.preventDefault());
-    m.addEventListener("wheel", R => {
-      if (!p || R.target.closest(".pc-sheet-wrap, .pc-pop")) return;
-      R.preventDefault();
-      if (R.deltaY > 0) {
-        if (v.p < .5) q(1);
-        else p.scroll.scrollTop += R.deltaY
-      } else if (p.scroll.scrollTop > 0) p.scroll.scrollTop += R.deltaY;
-      else if (v.p > .5) q(0)
-    }, { passive: false });
     m.classList.add("hx");
-    C();
-    new MutationObserver(() => {
-      C();
-      S();
-      const R = m.querySelector(".pc-sheet");
-      if (R) b(R)
-    }).observe(m, { childList: true, subtree: true });
-    if (window.ResizeObserver) new ResizeObserver(S).observe(m)
+    const initSheet = () => {
+      const sheet = m.querySelector(".pc-sheet");
+      if (sheet) b(sheet);
+    };
+    initSheet();
+    new MutationObserver(initSheet).observe(m, { childList: true, subtree: true });
   }
 
   function b(m) {

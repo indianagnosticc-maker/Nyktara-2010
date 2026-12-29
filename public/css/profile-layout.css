@@ -78,7 +78,7 @@
 }
 
 .pc-wrap.nav-origin.tall .pc-card {
-  height: calc(100% - 16px);
+  height: auto;
 }
 
 .pc-card.pc-lean {
@@ -90,19 +90,6 @@
 }
 
 .pc-bg {
-  position: relative;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  max-height: calc(var(--pc-h, 100dvh) * 0.4);
-  overflow: hidden;
-  background: var(--surface-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  flex: none;
-  z-index: 0;
-}
-
-.pc-wrap:not(.tall) .pc-bg {
   display: none;
 }
 
@@ -212,8 +199,9 @@
 
 .pc-head {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
   position: relative;
   min-width: 0;
 }
@@ -221,18 +209,15 @@
 .pc-av {
   position: relative;
   flex: none;
-  width: 64px;
-  height: 64px;
-  margin: 0 0 8px;
+  width: 76px;
+  height: 76px;
+  margin: 0;
   padding: 1px;
   border-radius: var(--radius-av);
   border: 1px solid var(--av-border);
   background: var(--av-frame);
   overflow: hidden;
-}
-
-.pc-wrap.tall .pc-av {
-  display: none;
+  display: block;
 }
 
 .pc-av img {
@@ -244,9 +229,9 @@
 }
 
 .pc-id {
+  flex: 1;
   min-width: 0;
-  width: 100%;
-  padding-right: 36px;
+  padding-right: 42px;
 }
 
 .pc-name {
@@ -261,24 +246,21 @@
 }
 
 .pc-user {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-muted);
   margin-top: 2px;
+  overflow-wrap: anywhere;
 }
 
 .pc-scroll {
-  overflow-y: auto;
-  max-height: max(96px, min(28vh, 220px));
+  overflow: visible;
+  max-height: none;
   margin-top: 10px;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-}
-
-.pc-scroll::-webkit-scrollbar {
-  display: none;
 }
 
 .pc-scroll.pc-e0,
@@ -427,8 +409,9 @@ span.pc-b[data-plat=reddit] {
 
 .pc-btns.pc-linkbtn {
   position: absolute;
-  left: 8px;
-  top: 8px;
+  left: auto;
+  right: 12px;
+  top: 12px;
   margin: 0;
   width: 34px;
   z-index: 7;
@@ -437,8 +420,10 @@ span.pc-b[data-plat=reddit] {
 .pc-main,
 .pc-dots {
   flex: none;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: 36px;
   height: 34px;
   padding: 0;
@@ -446,13 +431,23 @@ span.pc-b[data-plat=reddit] {
   border: 1px solid var(--btn-border);
   background: var(--btn-bg);
   color: var(--btn-fg);
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .pc-main {
+  width: auto;
+  min-width: 34px;
+  padding: 0 12px;
   background: var(--primary-blue);
   border-color: var(--hdr-border);
   color: var(--on-primary);
+}
+
+.pc-btns.pc-linkbtn .pc-main {
+  width: 34px;
+  padding: 0;
 }
 
 .pc-main:active {
@@ -464,7 +459,7 @@ span.pc-b[data-plat=reddit] {
 }
 
 .pc-main span {
-  display: none;
+  display: inline;
 }
 
 .pc-btns svg {

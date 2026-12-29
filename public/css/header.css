@@ -274,10 +274,14 @@
 #screenInbox #appHeader > .hdr-title > span,
 #appHeader > .hdr-sep,
 .inbox-scroll-body:has(> #searchResultsView.active) > .panes-wrapper,
-#btnToggleSearch,
-#btnToggleSlide,
-.hdr-ind,
-#screenInbox #appHeader .header-actions > #btnGroupAdd {
+#screenInbox #appHeader .header-actions > #btnHdrHome,
+#screenInbox #appHeader .header-actions > #btnToggleSearch,
+#screenInbox #appHeader .header-actions > #btnToggleSlide,
+#screenInbox #appHeader .header-actions > #btnGroupAdd,
+#btnSearchToSlide,
+#btnSlideToSearch,
+#hdrPop,
+.hdr-ind {
   display: none;
 }
 
