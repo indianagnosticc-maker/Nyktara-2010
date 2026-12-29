@@ -1323,6 +1323,9 @@ span.pc-b[data-plat=reddit] {
   width: 68px;
   height: 68px;
   margin: 0 auto 12px;
+  position: relative;
+  left: auto;
+  transform: none;
 }
 
 #settingsDrawer.dp-ctx #drawerProfileView #subviewProfileAvatar {
