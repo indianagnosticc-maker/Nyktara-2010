@@ -33,7 +33,7 @@
   height: auto;
   max-height: calc(100% - 16px);
   overflow: hidden;
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   border: 2px solid var(--border-strong);
   background: var(--card-bg);
   color: var(--text-main);
@@ -47,11 +47,13 @@
   --pcT: var(--text-main);
   --pcM: var(--text-muted);
   --pcq: 0;
+  overflow-y: auto;
 }
 
 .pc-wrap.in .pc-card {
   display: flex;
   transform: none;
+  animation: nyRise var(--ny-sheet-in) var(--ny-ease-enter) backwards;
 }
 
 .pc-wrap.out .pc-card {
@@ -545,6 +547,8 @@ span.pc-b[data-plat=reddit] {
 
 .pc-lrow span {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .pc-lrow:active {
@@ -616,6 +620,7 @@ span.pc-b[data-plat=reddit] {
 
 .pc-sheet-wrap.on .pc-sheet {
   display: block;
+  animation: nyRise var(--ny-sheet-in) var(--ny-ease-enter) backwards;
 }
 
 .pc-handle {
@@ -704,17 +709,7 @@ span.pc-b[data-plat=reddit] {
   background: var(--row-active);
 }
 
-.pc-smenu button svg {
-  width: 17px;
-  height: 17px;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-}
-
-.pc-smenu button.red,
-.pc-smenu button.red svg {
+.pc-smenu button.red {
   color: var(--ed);
 }
 
@@ -1642,4 +1637,42 @@ span.pc-b[data-plat=reddit] {
   .pc-dots {
     cursor: pointer;
   }
+}
+
+.pc-smenu button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  box-sizing: border-box;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 3px;
+  color: #ffffff;
+}
+
+.pc-smenu button:nth-of-type(5n+1) svg {
+  background: linear-gradient(#2a93e8, #0d6cc4);
+}
+
+.pc-smenu button:nth-of-type(5n+2) svg {
+  background: linear-gradient(#fba12e, #e67800);
+}
+
+.pc-smenu button:nth-of-type(5n+3) svg {
+  background: linear-gradient(#a45ad6, #7b2fb0);
+}
+
+.pc-smenu button:nth-of-type(5n+4) svg {
+  background: linear-gradient(#1aad9c, #00857a);
+}
+
+.pc-smenu button:nth-of-type(5n+5) svg {
+  background: linear-gradient(#54b957, #2e8f36);
+}
+
+.pc-smenu button.red svg {
+  background: linear-gradient(#e55353, #bf2626);
+  color: #ffffff;
 }

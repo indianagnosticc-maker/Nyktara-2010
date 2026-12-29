@@ -3,6 +3,7 @@
   z-index: 20;
   overflow: clip;
   background: var(--app-bg);
+  transition: transform var(--ny-chat-out) var(--ny-ease-enter);
 }
 
 #screenChat::after {
@@ -11,6 +12,7 @@
 
 .device-wrapper.in-chat #screenChat {
   transform: translateX(0);
+  transition-duration: var(--ny-chat-in);
 }
 
 .chat-top-header {
@@ -28,6 +30,7 @@
   padding: 0 8px;
   flex: none;
   z-index: 35;
+  box-shadow: var(--shadow-md);
 }
 
 .chat-back-btn {
@@ -223,6 +226,7 @@
   color: var(--bubble-incoming-text);
   word-break: break-word;
   font-synthesis: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow-sm);
 }
 
 .chat-message-row.is-mine .msg-bubble {
@@ -472,10 +476,11 @@
   border: 1px solid var(--border-subtle);
   background: var(--surface-subtle);
   padding: 2px 8px;
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   font-size: 11px;
   font-weight: 700;
   color: var(--text-muted);
+  box-shadow: var(--shadow-sm);
 }
 
 .msg-bubble-wrap > .dc-av,
@@ -569,7 +574,7 @@
   width: max-content;
   height: 17px;
   padding: 0 5px;
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   background: rgba(0, 0, 0, 0.65);
   color: #ffffff;
   font-size: 10px;
@@ -622,16 +627,16 @@
   align-items: flex-end;
 }
 
-:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row .msg-bubble-wrap {
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .messages-container:not(.no-av) .chat-message-row.dc-row .msg-bubble-wrap {
   position: relative;
   padding-left: 36px;
 }
 
-:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row.is-mine .msg-bubble-wrap {
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .messages-container:not(.no-av) .chat-message-row.dc-row.is-mine .msg-bubble-wrap {
   padding-left: 0;
 }
 
-:root[data-p-bub="1"]:not([data-p-mav="0"]) .chat-message-row.dc-row .msg-bubble-wrap > .dc-av {
+:root[data-p-bub="1"]:not([data-p-mav="0"]) .messages-container:not(.no-av) .chat-message-row.dc-row .msg-bubble-wrap > .dc-av {
   display: grid;
   position: absolute;
   left: 0;
@@ -764,7 +769,7 @@
   padding: 0;
   background: transparent;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--radius-lg);
   color: var(--text-main);
   text-align: left;
 }

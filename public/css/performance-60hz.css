@@ -1,17 +1,5 @@
-:root[data-p-60hz="1"] {
-  --ny-scrim-dur: 0ms;
-  --ny-sheet-in: 0ms;
-  --ny-sheet-out: 0ms;
-  --ny-pane-dur: 0ms;
-  --ny-chat-in: 0ms;
-  --ny-chat-out: 0ms;
-  --ny-tap-dur: 0ms;
-}
-
 :root[data-p-60hz="1"] *,
 :root[data-p-60hz="1"] *::before,
 :root[data-p-60hz="1"] *::after {
-  transition-duration: 0ms;
-  animation-duration: 0ms;
   scroll-behavior: auto;
 }

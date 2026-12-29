@@ -1,14 +1,14 @@
 :root {
   --font-main: Arial, Helvetica, Verdana, sans-serif;
-  --ny-ease-enter: linear;
+  --ny-ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ny-ease-exit: linear;
-  --ny-scrim-dur: 0ms;
-  --ny-sheet-in: 0ms;
-  --ny-sheet-out: 0ms;
-  --ny-pane-dur: 0ms;
-  --ny-chat-in: 0ms;
-  --ny-chat-out: 0ms;
-  --ny-tap-dur: 0ms;
+  --ny-scrim-dur: 200ms;
+  --ny-sheet-in: 280ms;
+  --ny-sheet-out: 220ms;
+  --ny-pane-dur: 240ms;
+  --ny-chat-in: 280ms;
+  --ny-chat-out: 230ms;
+  --ny-tap-dur: 120ms;
   --spring: linear;
   --smooth: linear;
   --anim-speed: 0s;
@@ -16,17 +16,17 @@
   --msg-gap-in: 2px;
   --msg-gap-out: 8px;
   --tail-r: 2px;
-  --bub-r: 2px;
+  --bub-r: 12px;
   --radius-xl: 0px;
-  --radius-lg: 2px;
-  --radius-md: 2px;
-  --radius-sm: 2px;
-  --radius-full: 2px;
-  --radius-av: 0px;
-  --radius-btn: 2px;
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-full: 8px;
+  --radius-av: 4px;
+  --radius-btn: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 2px 5px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 6px 18px rgba(0, 0, 0, 0.3);
   --glow-blue: none;
   --search-shadow: none;
   --bg-canvas: #d8d8d8;
@@ -171,9 +171,9 @@
   --av-frame: #1f1f1f;
   --input-bg: #141414;
   --input-border: #555555;
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 2px 5px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 6px 18px rgba(0, 0, 0, 0.8);
   --glow-blue: none;
   --search-shadow: none;
   color-scheme: dark;
@@ -349,7 +349,7 @@
 }
 
 :root[data-p-bub="1"] {
-  --bub-r: 2px;
+  --bub-r: 12px;
   --tail-r: 2px;
   --msg-gap-in: 4px;
   --msg-gap-out: 10px;
@@ -912,4 +912,12 @@ html.yuki-locked #appShell > *:not(#authScreen):not(#appToast) {
   to {
     transform: rotate(360deg);
   }
+}
+
+@keyframes nyRise {
+  from { opacity: 0; transform: translateY(32px); }
+}
+
+@keyframes nyPop {
+  from { opacity: 0; transform: scale(0.94); }
 }
